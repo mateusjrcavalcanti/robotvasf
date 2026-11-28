@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@source "../**";
+
+:root {
+  --radius: 0.625rem;
+
+  /* Tema escuro oficial: Dracula atual. */
+  --dracula-bg: #282a36;
+  --dracula-panel: #21222c;
+  --dracula-panel-strong: #191a21;
+  --dracula-border: #44475a;
+  --dracula-muted: #6272a4;
+  --dracula-fg: #f8f8f2;
+  --dracula-purple: #bd93f9;
+  --dracula-cyan: #8be9fd;
+  --dracula-green: #50fa7b;
+  --dracula-orange: #ffb86c;
+  --dracula-red: #ff5555;
+  --dracula-pink: #ff79c6;
+  --dracula-yellow: #f1fa8c;
+  --dracula-muted-text: #a3adcf;
+  --file-close-bg: #ff5f57;
+  --file-close-foreground: #701b1a;
+
+  /* Paleta RobotVASF: usada integralmente apenas no tema claro. */
+  --robotvasf-navy: #064b91;
+  --robotvasf-river: #0877be;
+  --robotvasf-teal: #008f8c;
+  --robotvasf-caatinga: #65a744;
+  --robotvasf-sun: #f2a000;
+  --robotvasf-sky: #82c3e3;
+  --robotvasf-sand: #e8d6b7;
+  --robotvasf-warm-white: #faf7ef;
+
+  /* Tokens semanticos usados pela UI. No dark eles preservam Dracula. */
+  --brand-navy: var(--dracula-purple);
+  --brand-river: var(--dracula-cyan);
+  --brand-teal: var(--dracula-green);
+  --brand-caatinga: var(--dracula-green);
+  --brand-sun: var(--dracula-orange);
+  --brand-sky: var(--dracula-cyan);
+  --brand-sand: var(--dracula-panel);
+  --brand-warm-white: var(--dracula-bg);
+  --brand-solid-foreground: var(--dracula-panel-strong);
+  --status-solid-foreground: var(--dracula-panel-strong);
+  --button-hover-bg: var(--dracula-border);
+  --button-hover-fg: var(--dracula-purple);
+  --brand-wordmark: linear-gradient(
+    90deg,
+    var(--dracula-purple),
+    var(--dracula-cyan) 48%,
+    var(--dracula-green)
+  );
+  --blockly-workspace: var(--dracula-bg);
+  --blockly-toolbox: var(--dracula-panel);
+  --blockly-toolbox-selected: #30313d;
+  --blockly-toolbox-foreground: var(--dracula-fg);
+  --blockly-flyout: var(--dracula-panel);
+  --blockly-grid: var(--dracula-border);
+  --blockly-scrollbar: var(--dracula-border);
+  --blockly-insertion: var(--dracula-purple);
+  --blockly-cursor: var(--dracula-fg);
+  --play-background: #16a34a;
+  --play-border: #15803d;
+  --play-foreground: #ffffff;
+  --spw-toolbox-width: 82px;
+
+  --background: var(--dracula-bg);
+  --foreground: var(--dracula-fg);
+  --card: var(--dracula-panel);
+  --card-foreground: var(--dracula-fg);
+  --popover: var(--dracula-panel);
+  --popover-foreground: var(--dracula-fg);
+  --primary: var(--dracula-purple);
+  --primary-foreground: var(--dracula-panel-strong);
+  --secondary: var(--dracula-panel-strong);
+  --secondary-foreground: var(--dracula-fg);
+  --muted: var(--dracula-panel);
+  --muted-foreground: var(--dracula-muted);
+  --accent: var(--dracula-cyan);
+  --accent-foreground: var(--dracula-panel-strong);
+  --destructive: var(--dracula-red);
+  --border: var(--dracula-border);
+  --input: var(--dracula-border);
+  --ring: var(--dracula-orange);
+  --font-sour-gummy: "Sour Gummy", "Inter", system-ui, sans-serif;
+  --font-geist-sans: Inter, system-ui, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --brand-navy: var(--robotvasf-navy);
+  --brand-river: var(--robotvasf-river);
+  --brand-teal: var(--robotvasf-teal);
+  --brand-caatinga: var(--robotvasf-caatinga);
+  --brand-sun: var(--robotvasf-sun);
+  --brand-sky: var(--robotvasf-sky);
+  --brand-sand: var(--robotvasf-sand);
+  --brand-warm-white: var(--robotvasf-warm-white);
+  --brand-solid-foreground: #ffffff;
+  --status-solid-foreground: #123043;
+  --button-hover-bg: color-mix(in srgb, var(--robotvasf-river) 14%, white);
+  --button-hover-fg: var(--robotvasf-navy);
+  --brand-wordmark: linear-gradient(
+    90deg,
+    var(--brand-navy),
+    var(--brand-river) 48%,
+    var(--brand-teal)
+  );
+  --blockly-workspace: #f1f2f4;
+  --blockly-toolbox: var(--robotvasf-warm-white);
+  --blockly-toolbox-selected: #e4f1f7;
+  --blockly-toolbox-foreground: #123043;
+  --blockly-flyout: #ffffff;
+  --blockly-grid: #ced2d8;
+  --blockly-scrollbar: var(--robotvasf-river);
+  --blockly-insertion: var(--robotvasf-teal);
+  --blockly-cursor: var(--robotvasf-navy);
+
+  --background: var(--robotvasf-warm-white);
+  --foreground: #123043;
+  --card: #ffffff;
+  --card-foreground: #123043;
+  --popover: #ffffff;
+  --popover-foreground: #123043;
+  --primary: var(--brand-navy);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-sand);
+  --secondary-foreground: #123043;
+  --muted: #f1e7d4;
+  --muted-foreground: #526775;
+  --accent: var(--brand-river);
+  --accent-foreground: #ffffff;
+  --destructive: #b3261e;
+  --border: var(--blockly-workspace);
+  --input: var(--border);
+  --ring: var(--brand-sun);
+}
+
+@theme inline {
+  --color-interaction-hover: var(--blockly-toolbox-selected);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}

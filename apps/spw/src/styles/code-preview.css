@@ -1,0 +1,16 @@
+.spw-python-dialog {
+  --python-surface: var(--dracula-bg);
+  --python-chrome: var(--dracula-panel);
+  --python-border: var(--dracula-border);
+  --python-foreground: var(--dracula-fg);
+  --python-muted: var(--dracula-muted-text);
+  --python-literal: var(--dracula-purple);
+  --python-string: var(--dracula-yellow);
+  --python-keyword: var(--dracula-pink);
+  --python-icon: var(--dracula-cyan);
+}
+
+.spw-python-dialog [data-slot="dialog-close"][data-state="open"]:not(:hover) {
+  background-color: transparent;
+  color: var(--python-foreground);
+}

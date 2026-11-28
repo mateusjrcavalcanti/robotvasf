@@ -1,0 +1,292 @@
+{
+  "categories": [
+    { "id": "display", "name": "Tela", "colour": "#FF79C6" },
+    { "id": "sensors", "name": "Sensores", "colour": "#00BCD4" },
+    { "id": "devices", "name": "Dispositivos", "colour": "#FF5555" },
+    { "id": "events", "name": "Eventos", "colour": "#FFC107" },
+    { "id": "control", "name": "Controle", "colour": "#FF9800" }
+  ],
+  "blocks": [
+    {
+      "type": "module_temperature",
+      "category": "sensors",
+      "colour": "#00BCD4",
+      "message0": "temperatura do modulo %1",
+      "args": [{ "kind": "module_address", "name": "ADDRESS", "moduleKind": "environment" }],
+      "shape": "value",
+      "outputType": "Number",
+      "runtime": {
+        "import": "sensors.environment",
+        "alias": "environment",
+        "call": "get_temperature({ADDRESS})"
+      }
+    },
+    {
+      "type": "module_humidity",
+      "category": "sensors",
+      "colour": "#00BCD4",
+      "message0": "umidade do modulo %1",
+      "args": [{ "kind": "module_address", "name": "ADDRESS", "moduleKind": "environment" }],
+      "shape": "value",
+      "outputType": "Number",
+      "runtime": {
+        "import": "sensors.environment",
+        "alias": "environment",
+        "call": "get_humidity({ADDRESS})"
+      }
+    },
+    {
+      "type": "module_semaphore",
+      "category": "devices",
+      "colour": "#FF5555",
+      "message0": "semáforo %1 vermelho %2 amarelo %3 verde %4",
+      "args": [
+        { "kind": "module_address", "name": "ADDRESS", "moduleKind": "semaphore" },
+        { "kind": "checkbox", "name": "RED", "checked": true },
+        { "kind": "checkbox", "name": "YELLOW", "checked": false },
+        { "kind": "checkbox", "name": "GREEN", "checked": false }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "devices.semaphore",
+        "alias": "semaphore",
+        "call": "set_colors({ADDRESS}, red={RED}, yellow={YELLOW}, green={GREEN})",
+        "boolFields": ["RED", "YELLOW", "GREEN"]
+      }
+    },
+    {
+      "type": "display_show_text",
+      "category": "display",
+      "colour": "#FF79C6",
+      "message0": "exibir texto %1",
+      "args": [{ "kind": "value_string", "name": "TEXT" }],
+      "shape": "statement",
+      "runtime": {
+        "import": "devices.display",
+        "alias": "display",
+        "call": "show_text({TEXT})"
+      }
+    },
+    {
+      "type": "display_show_image",
+      "category": "display",
+      "colour": "#FF79C6",
+      "message0": "exibir imagem %1",
+      "args": [{ "kind": "value_string", "name": "FILE" }],
+      "shape": "statement",
+      "runtime": {
+        "import": "devices.display",
+        "alias": "display",
+        "call": "show_image({FILE})"
+      }
+    },
+    {
+      "type": "display_play_video",
+      "category": "display",
+      "colour": "#FF79C6",
+      "message0": "reproduzir video %1 repetir %2",
+      "args": [
+        { "kind": "value_string", "name": "FILE" },
+        { "kind": "checkbox", "name": "LOOP", "checked": false }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "devices.display",
+        "alias": "display",
+        "call": "play_video({FILE}, loop={LOOP})",
+        "boolFields": ["LOOP"]
+      }
+    },
+    {
+      "type": "display_clear",
+      "category": "display",
+      "colour": "#FF79C6",
+      "message0": "limpar tela",
+      "args": [],
+      "shape": "statement",
+      "runtime": {
+        "import": "devices.display",
+        "alias": "display",
+        "call": "clear()"
+      }
+    },
+    {
+      "type": "display_set_position_preset",
+      "category": "display",
+      "colour": "#FF79C6",
+      "message0": "definir posição %1",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "POS",
+          "options": [
+            ["Superior Esquerdo", "superior_esquerdo"],
+            ["Superior Centro", "superior_centro"],
+            ["Superior Direito", "superior_direito"],
+            ["Meio Esquerdo", "meio_esquerdo"],
+            ["Centro", "centro"],
+            ["Meio Direito", "meio_direito"],
+            ["Inferior Esquerdo", "inferior_esquerdo"],
+            ["Inferior Centro", "inferior_centro"],
+            ["Inferior Direito", "inferior_direito"]
+          ]
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "devices.display",
+        "alias": "display",
+        "call": "set_position(\"{POS}\")"
+      }
+    },
+    {
+      "type": "display_set_position_custom",
+      "category": "display",
+      "colour": "#FF79C6",
+      "message0": "definir posição X %1 Y %2",
+      "args": [
+        { "kind": "value_number", "name": "X" },
+        { "kind": "value_number", "name": "Y" }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "devices.display",
+        "alias": "display",
+        "call": "set_position(\"livre\", x={X}, y={Y})"
+      }
+    },
+    {
+      "type": "display_set_size",
+      "category": "display",
+      "colour": "#FF79C6",
+      "message0": "definir tamanho da imagem/video %1 x %2",
+      "args": [
+        { "kind": "value_number", "name": "WIDTH" },
+        { "kind": "value_number", "name": "HEIGHT" }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "devices.display",
+        "alias": "display",
+        "call": "set_size(width={WIDTH}, height={HEIGHT})"
+      }
+    },
+    {
+      "type": "control_wait",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "esperar %1 segundos",
+      "args": [{ "kind": "value_number", "name": "DURATION" }],
+      "shape": "statement",
+      "runtime": {
+        "import": "system",
+        "alias": "system",
+        "call": "wait({DURATION})"
+      }
+    },
+    {
+      "type": "control_stop",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "parar programa",
+      "args": [],
+      "shape": "statement",
+      "runtime": {
+        "import": "system",
+        "alias": "system",
+        "call": "stop()"
+      }
+    },
+    {
+      "type": "event_when_program_starts",
+      "category": "events",
+      "colour": "#FFC107",
+      "message0": "quando o programa iniciar",
+      "args": [],
+      "shape": "hat",
+      "nextStatement": null,
+      "runtime": null
+    },
+    {
+      "type": "event_when_timer_greater_than",
+      "category": "events",
+      "colour": "#FFC107",
+      "message0": "quando timer > %1 faça %2",
+      "args": [
+        { "kind": "value_number", "name": "VALUE" },
+        { "kind": "statement", "name": "DO" }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "control_repeat",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "repetir %1 vezes %2",
+      "args": [
+        { "kind": "value_number", "name": "TIMES" },
+        { "kind": "statement", "name": "DO" }
+      ],
+      "shape": "statement",
+      "runtime": null
+    },
+    {
+      "type": "control_forever",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "para sempre %1",
+      "args": [{ "kind": "statement", "name": "DO" }],
+      "shape": "statement",
+      "runtime": null
+    },
+    {
+      "type": "control_if",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "se %1 entao %2",
+      "args": [
+        { "kind": "value_boolean", "name": "COND" },
+        { "kind": "statement", "name": "DO" }
+      ],
+      "shape": "statement",
+      "runtime": null
+    },
+    {
+      "type": "control_if_else",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "se %1 entao %2 senão %3",
+      "args": [
+        { "kind": "value_boolean", "name": "COND" },
+        { "kind": "statement", "name": "DO" },
+        { "kind": "statement", "name": "ELSE" }
+      ],
+      "shape": "statement",
+      "runtime": null
+    },
+    {
+      "type": "control_wait_until",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "esperar até %1",
+      "args": [{ "kind": "value_boolean", "name": "COND" }],
+      "shape": "statement",
+      "runtime": null
+    },
+    {
+      "type": "operator_is_between",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "valor %1 entre %2 e %3",
+      "args": [
+        { "kind": "value_number", "name": "VALUE" },
+        { "kind": "value_number", "name": "LOW" },
+        { "kind": "value_number", "name": "HIGH" }
+      ],
+      "shape": "value",
+      "outputType": "Boolean",
+      "runtime": null
+    }
+  ]
+}

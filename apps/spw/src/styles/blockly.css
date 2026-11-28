@@ -1,0 +1,222 @@
+.blocklySvg,
+.blocklyDiv,
+.blocklyWidgetDiv,
+.blocklyToolboxDiv,
+.blocklyToolbox,
+.blocklyFlyout,
+.blocklyTooltipDiv,
+.blocklyCodeButton,
+.blocklyPlayButton,
+.blocklyToolboxCategoryLabel,
+.blocklyToolbox .blocklyTreeLabel,
+.blocklyToolbox .blocklyTreeLabel *,
+.blocklyFlyout .blocklyTreeLabel,
+.blocklyFlyout .blocklyTreeLabel *,
+.blocklyToolboxDiv *,
+.blocklyFlyout *,
+.blocklySvg *,
+.blocklyDiv * {
+  font-family: var(--font-sour-gummy), var(--font-geist-sans), system-ui, sans-serif !important;
+}
+
+.blocklyToolboxCategory {
+  margin-top: 10px;
+}
+
+:is(.blocklyToolboxDiv, .blocklyToolbox)
+  :is(
+    .blocklyTreeRow,
+    .blocklyTreeSelected,
+    .blocklyToolboxCategory,
+    .blocklyToolboxSelected,
+    .spw-toolbox-row
+  ),
+:is(.blocklyToolboxDiv, .blocklyToolbox)
+  :is(
+    .blocklyTreeRow,
+    .blocklyTreeSelected,
+    .blocklyToolboxCategory,
+    .blocklyToolboxSelected,
+    .spw-toolbox-row
+  )
+  * {
+  cursor: pointer !important;
+}
+
+.blocklyPlayControl {
+  cursor: pointer;
+}
+
+.blocklyPlayControl circle {
+  fill: var(--play-background);
+  stroke: var(--play-border);
+  stroke-width: 1.5;
+}
+
+.blocklyPlayControl path {
+  fill: var(--play-foreground);
+  pointer-events: none;
+}
+
+.blocklyPlayControl:hover circle,
+.blocklyPlayControl:focus-visible circle {
+  fill: var(--play-border);
+}
+
+.blocklyToolboxDiv,
+.blocklyToolbox {
+  background: var(--blockly-toolbox) !important;
+  border-right: 1px solid var(--border) !important;
+  color: var(--blockly-toolbox-foreground) !important;
+  overflow-x: hidden !important;
+  padding: 8px 0 !important;
+  width: var(--spw-toolbox-width) !important;
+}
+
+.blocklyToolboxDiv .blocklyTreeRoot,
+.blocklyToolbox .blocklyToolboxCategoryGroup {
+  padding: 0 !important;
+}
+
+.blocklyToolboxDiv .blocklyTreeRow,
+.blocklyToolbox .blocklyToolboxCategory,
+.blocklyToolbox .spw-toolbox-row {
+  background: transparent !important;
+  border-left: 0 !important;
+  border-radius: 10px !important;
+  color: var(--blockly-toolbox-foreground) !important;
+  height: 68px !important;
+  line-height: 1.1 !important;
+  margin: 0 auto 4px !important;
+  min-height: 68px !important;
+  padding: 0 !important;
+  position: relative !important;
+  width: 60px !important;
+}
+
+.blocklyToolboxDiv .blocklyTreeRow:hover,
+.blocklyToolbox .blocklyToolboxCategory:hover {
+  background: var(--blockly-toolbox-selected) !important;
+}
+
+.blocklyToolboxDiv .blocklyTreeSelected,
+.blocklyToolbox .blocklyToolboxSelected {
+  background: var(--blockly-toolbox-selected) !important;
+  box-shadow: inset 0 0 0 1px rgba(248, 248, 242, 0.04) !important;
+}
+
+.blocklyToolboxDiv .blocklyTreeLabel,
+.blocklyToolbox .blocklyToolboxCategoryLabel,
+.blocklyToolbox .spw-toolbox-label {
+  color: var(--blockly-toolbox-foreground) !important;
+  display: block !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+  white-space: normal !important;
+}
+
+.blocklyToolboxDiv .spw-toolbox-row::before,
+.blocklyToolbox .spw-toolbox-row::before {
+  background: var(--spw-toolbox-dot, #bd93f9);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--spw-toolbox-dot, #bd93f9) 22%, transparent);
+  content: "";
+  height: 19px;
+  left: 50%;
+  position: absolute;
+  top: 15px;
+  transform: translateX(-50%);
+  width: 19px;
+}
+
+.blocklyToolboxDiv .blocklyTreeRowContentContainer,
+.blocklyToolbox .blocklyTreeRowContentContainer {
+  align-items: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  justify-content: flex-end !important;
+  padding: 0 2px 10px !important;
+}
+
+.blocklyToolboxDiv .spw-toolbox-motores,
+.blocklyToolbox .spw-toolbox-motores {
+  --spw-toolbox-dot: #4a90e2;
+}
+
+.blocklyToolboxDiv .spw-toolbox-som,
+.blocklyToolbox .spw-toolbox-som {
+  --spw-toolbox-dot: #673ab7;
+}
+
+.blocklyToolboxDiv .spw-toolbox-display,
+.blocklyToolbox .spw-toolbox-display {
+  --spw-toolbox-dot: #ff79c6;
+}
+
+.blocklyToolboxDiv .spw-toolbox-events,
+.blocklyToolbox .spw-toolbox-events {
+  --spw-toolbox-dot: #ffc107;
+}
+
+.blocklyToolboxDiv .spw-toolbox-control,
+.blocklyToolbox .spw-toolbox-control {
+  --spw-toolbox-dot: #ff9800;
+}
+
+.blocklyToolboxDiv .spw-toolbox-devices,
+.blocklyToolbox .spw-toolbox-devices {
+  --spw-toolbox-dot: #ff5555;
+}
+
+.blocklyToolboxDiv .spw-toolbox-variaveis,
+.blocklyToolbox .spw-toolbox-variaveis {
+  --spw-toolbox-dot: #ff5722;
+}
+
+.blocklyToolboxDiv .spw-toolbox-sensors,
+.blocklyToolbox .spw-toolbox-sensors {
+  --spw-toolbox-dot: #00bcd4;
+}
+
+.blocklyToolboxDiv .spw-toolbox-operadores,
+.blocklyToolbox .spw-toolbox-operadores {
+  --spw-toolbox-dot: #4caf50;
+}
+
+.blocklyToolboxDiv .spw-toolbox-meus-blocos,
+.blocklyToolbox .spw-toolbox-meus-blocos {
+  --spw-toolbox-dot: #f44336;
+}
+
+.blocklyToolboxDiv .blocklyTreeIcon,
+.blocklyToolboxDiv .blocklyTreeIconClosed,
+.blocklyToolboxDiv .blocklyTreeIconOpen,
+.blocklyToolboxDiv .blocklyTreeIconNone,
+.blocklyToolbox .blocklyToolboxCategoryIcon,
+.blocklyToolbox .spw-toolbox-icon,
+.blocklyToolbox .categoryBubble {
+  display: none !important;
+}
+
+.blocklyFlyoutLabelText,
+.blocklyFlyout .blocklyText.blocklyFlyoutLabelText {
+  fill: var(--blockly-toolbox-foreground) !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+}
+
+.blocklyFlyoutLabel > text,
+.blocklyFlyout .blocklyFlyoutLabel text {
+  fill: var(--blockly-toolbox-foreground) !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+}
+
+.blocklyMainBackground {
+  stroke: var(--blockly-grid);
+}
