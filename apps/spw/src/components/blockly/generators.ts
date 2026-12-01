@@ -5,6 +5,8 @@ import { catalog } from "./block-catalog";
 
 import { parseModuleAddress } from "./module-options";
 
+const builtinProcedureDefinition = pythonGenerator.forBlock.procedures_defnoreturn;
+const builtinProcedureCall = pythonGenerator.forBlock.procedures_callreturn;
 type PythonGenerator = typeof pythonGenerator;
 type GeneratorDefinitions = { definitions_: Record<string, string> };
 
@@ -45,6 +47,7 @@ function substituteCall(
         if (name === "ADDRESS") {
           return String(parseModuleAddress(fieldValue));
         }
+        if (name === "CHANNEL") return String(Number(fieldValue));
         const field = block.getField(name);
         if (field && field instanceof Blockly.FieldDropdown) {
           return JSON.stringify(String(fieldValue));
@@ -84,6 +87,9 @@ export function generateEventDrivenPython(workspace: Blockly.Workspace): string 
       }
     }
 
+    importRuntime(pythonGenerator, "system", "system");
+    const globalNames = workspace.getVariableMap().getAllVariables().map(variable => pythonGenerator.getVariableName(variable.getId()));
+    const globalLine = globalNames.length ? "    global " + globalNames.join(", ") + "\n" : "";
     const coroutines: string[] = [];
     const coroutineNames: string[] = [];
     let startCount = 0;
@@ -99,7 +105,7 @@ export function generateEventDrivenPython(workspace: Blockly.Workspace): string 
         let body = nextBlock ? (pythonGenerator.blockToCode(nextBlock) as string) : "";
         body = body.trim() ? body.replace(/^/gm, "    ") : "    pass\n";
 
-        coroutines.push(`async def ${name}():\n${body}`);
+        coroutines.push(`async def ${name}():\n${globalLine}${body}`);
       } else if (block.type === "event_when_timer_greater_than") {
         timerCount++;
         const name = `on_timer_${timerCount}`;
@@ -110,7 +116,7 @@ export function generateEventDrivenPython(workspace: Blockly.Workspace): string 
 
         const limit = value(block, pythonGenerator, "VALUE", "0");
         const body = statements(block, pythonGenerator, "DO");
-        const code = `async def ${name}():\n    while True:\n        if time.monotonic() > ${limit}:\n${body.replace(/^/gm, "            ")}        system.wait(0.1)\n`;
+        const code = `async def ${name}():\n${globalLine}    while system.elapsed() <= ${limit}:\n        await system.wait(0.02)\n${body.replace(/^/gm, "    ")}`;
         coroutines.push(code);
       }
     }
@@ -125,10 +131,10 @@ export function generateEventDrivenPython(workspace: Blockly.Workspace): string 
 
     const mainBody =
       coroutineNames.length > 0
-        ? `async def main():\n    await asyncio.gather(\n${coroutineNames.map((n) => `        ${n}(),`).join("\n")}\n    )\n`
-        : `async def main():\n    pass\n`;
+        ? `async def main():\n    system.prepare()\n    await asyncio.gather(\n${coroutineNames.map((n) => `        ${n}(),`).join("\n")}\n    )\n`
+        : `async def main():\n    system.prepare()\n`;
 
-    const entrypoint = `if __name__ == "__main__":\n    try:\n        asyncio.run(main())\n    except KeyboardInterrupt:\n        pass\n`;
+    const entrypoint = `if __name__ == "__main__":\n    try:\n        asyncio.run(main())\n    except (KeyboardInterrupt, system.StopProgram):\n        pass\n    finally:\n        system.cleanup()\n`;
 
     return `${imports.join("\n")}\n\n${coroutines.join("\n\n")}\n\n${mainBody}\n${entrypoint}`;
   } finally {
@@ -150,11 +156,29 @@ export function registerPythonGenerators() {
       const call = `${runtime.alias}.${body}`;
 
       if (blockDef.shape === "value") {
-        return [call, Order.NONE] as [string, number];
+        importRuntime(generator, "system", "system");
+        return [`(await system.invoke(${call.replace("(", ", ")})`, Order.ATOMIC] as [string, number];
       }
-      return `${call}\n`;
+      if (blockDef.type === "control_wait") return `await ${call}\n`;
+      if (blockDef.type === "control_stop") return `${call}\n`;
+      importRuntime(generator, "system", "system");
+      return `await system.invoke(${call.replace("(", ", ")}\n`;
     };
   }
+
+  for (const type of ["procedures_defnoreturn", "procedures_defreturn"]) {
+    g[type] = (block, generator) => {
+      const result = builtinProcedureDefinition(block, generator);
+      const name = generator.getProcedureName(block.getFieldValue("NAME"));
+      const definitions = (generator as unknown as GeneratorDefinitions).definitions_;
+      if (definitions["%" + name]) definitions["%" + name] = definitions["%" + name].replace(/^def /, "async def ");
+      return result;
+    };
+  }
+  g.procedures_callreturn = (block, generator) => {
+    const result = builtinProcedureCall(block, generator) as [string, number];
+    return [`(await ${result[0]})`, Order.ATOMIC];
+  };
 
   // Manual generators (override auto-gen for complex blocks)
   g.event_when_program_starts = () => "# Program start\n";
@@ -163,14 +187,16 @@ export function registerPythonGenerators() {
     importRuntime(generator as PythonGenerator, "system", "system");
     const limit = value(block, generator as PythonGenerator, "VALUE", "0");
     const body = statements(block, generator as PythonGenerator, "DO");
-    return `while True:\n    if time.monotonic() > ${limit}:\n${body.replace(/^/gm, "    ")}    system.wait(0.1)\n`;
+    return `while system.elapsed() <= ${limit}:\n    await system.wait(0.02)\n${body}`;
   };
 
-  g.control_repeat = (block, generator) =>
-    `for _ in range(int(${value(block, generator as PythonGenerator, "TIMES", "0")})):\n${statements(block, generator as PythonGenerator, "DO")}`;
+  g.control_repeat = (block, generator) => {
+    importRuntime(generator as PythonGenerator, "system", "system");
+    return `for _ in range(int(${value(block, generator as PythonGenerator, "TIMES", "0")})):\n${statements(block, generator as PythonGenerator, "DO")}    await system.wait(0.001)\n`;
+  };
   g.control_forever = (block, generator) => {
     importRuntime(generator as PythonGenerator, "system", "system");
-    return `while True:\n${statements(block, generator as PythonGenerator, "DO")}    system.wait(0.01)\n`;
+    return `while True:\n${statements(block, generator as PythonGenerator, "DO")}    await system.wait(0.01)\n`;
   };
   g.control_if = (block, generator) =>
     `if ${value(block, generator as PythonGenerator, "COND", "False")}:\n${statements(block, generator as PythonGenerator, "DO")}`;
@@ -178,7 +204,7 @@ export function registerPythonGenerators() {
     `if ${value(block, generator as PythonGenerator, "COND", "False")}:\n${statements(block, generator as PythonGenerator, "DO")}else:\n${statements(block, generator as PythonGenerator, "ELSE")}`;
   g.control_wait_until = (block, generator) => {
     importRuntime(generator as PythonGenerator, "system", "system");
-    return `while not (${value(block, generator as PythonGenerator, "COND", "False")}):\n    system.wait(0.05)\n`;
+    return `while not (${value(block, generator as PythonGenerator, "COND", "False")}):\n    await system.wait(0.05)\n`;
   };
 
   g.operator_is_between = (block, generator) => {

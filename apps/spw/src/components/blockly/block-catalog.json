@@ -2,11 +2,161 @@
   "categories": [
     { "id": "display", "name": "Tela", "colour": "#FF79C6" },
     { "id": "sensors", "name": "Sensores", "colour": "#00BCD4" },
-    { "id": "devices", "name": "Dispositivos", "colour": "#FF5555" },
     { "id": "events", "name": "Eventos", "colour": "#FFC107" },
-    { "id": "control", "name": "Controle", "colour": "#FF9800" }
+    { "id": "control", "name": "Controle", "colour": "#FF9800" },
+    { "id": "ser_data", "name": "Dados SER", "colour": "#607D8B" }
   ],
   "blocks": [
+    {
+      "type": "native_imu_orientation", "category": "sensors", "colour": "#00BCD4",
+      "message0": "orientação %1 em graus",
+      "args": [{ "kind": "dropdown", "name": "SENSOR", "options": [["direção", "heading_deg"], ["rolagem", "roll_deg"], ["inclinação", "pitch_deg"]] }],
+      "shape": "value", "outputType": "Number",
+      "runtime": { "import": "native.imu", "alias": "imu", "call": "get_value({SENSOR})" }
+    },
+    {
+      "type": "native_imu_acceleration", "category": "sensors", "colour": "#00BCD4",
+      "message0": "aceleração no eixo %1 em m/s²",
+      "args": [{ "kind": "dropdown", "name": "AXIS", "options": [["X", "0"], ["Y", "1"], ["Z", "2"]] }],
+      "shape": "value", "outputType": "Number",
+      "runtime": { "import": "native.imu", "alias": "imu", "call": "get_value(\"acceleration_m_s2\", int({AXIS}))" }
+    },
+    {
+      "type": "native_imu_gyroscope", "category": "sensors", "colour": "#00BCD4",
+      "message0": "giroscópio no eixo %1 em graus/s",
+      "args": [{ "kind": "dropdown", "name": "AXIS", "options": [["X", "0"], ["Y", "1"], ["Z", "2"]] }],
+      "shape": "value", "outputType": "Number",
+      "runtime": { "import": "native.imu", "alias": "imu", "call": "get_value(\"gyroscope_deg_s\", int({AXIS}))" }
+    },
+    {
+      "type": "native_microphone_peak", "category": "sensors", "colour": "#00BCD4",
+      "message0": "pico da última gravação do microfone", "args": [], "shape": "value", "outputType": "Number",
+      "runtime": { "import": "native.microphone", "alias": "microphone", "call": "peak()" }
+    },
+    {
+      "type": "native_microphone_capture", "category": "control", "colour": "#FF9800",
+      "message0": "gravar microfone por %1 segundos", "args": [{ "kind": "value_number", "name": "SECONDS" }], "shape": "statement",
+      "runtime": { "import": "native.microphone", "alias": "microphone", "call": "record({SECONDS})" }
+    },
+    {
+      "type": "native_speaker_play", "category": "control", "colour": "#FF9800",
+      "message0": "reproduzir áudio WAV %1", "args": [{ "kind": "value_string", "name": "FILE" }], "shape": "statement",
+      "runtime": { "import": "native.speaker", "alias": "speaker", "call": "play_file({FILE})" }
+    },
+    {
+      "type": "native_speaker_tone", "category": "control", "colour": "#FF9800",
+      "message0": "reproduzir tom de teste", "args": [], "shape": "statement",
+      "runtime": { "import": "native.speaker", "alias": "speaker", "call": "play_test_tone()" }
+    },
+    {
+      "type": "module_light",
+      "category": "sensors",
+      "colour": "#00BCD4",
+      "message0": "luminosidade do módulo %1",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "environment"
+        }
+      ],
+      "shape": "value",
+      "outputType": "Number",
+      "runtime": {
+        "import": "modules.ambiental",
+        "alias": "environment",
+        "call": "get_light({ADDRESS})"
+      }
+    },
+    {
+      "type": "module_infrared",
+      "category": "sensors",
+      "colour": "#00BCD4",
+      "message0": "infravermelho do módulo %1 canal %2",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "infravermelho"
+        },
+        {
+          "kind": "infrared_channel",
+          "name": "CHANNEL"
+        }
+      ],
+      "shape": "value",
+      "outputType": "Boolean",
+      "runtime": {
+        "import": "modules.infravermelho",
+        "alias": "infrared",
+        "call": "detected({ADDRESS}, {CHANNEL})"
+      }
+    },
+    {
+      "type": "module_stepper_move",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "mover motor do módulo %1 em %2 passos",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "motor_de_passo"
+        },
+        {
+          "kind": "value_number",
+          "name": "VALUE"
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "modules.motor_de_passo",
+        "alias": "motors",
+        "call": "move_steps({ADDRESS}, {VALUE})"
+      }
+    },
+    {
+      "type": "module_stepper_stop",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "parar motor do módulo %1",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "motor_de_passo"
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "modules.motor_de_passo",
+        "alias": "motors",
+        "call": "stop_stepper({ADDRESS})"
+      }
+    },
+    {
+      "type": "module_servo_position",
+      "category": "control",
+      "colour": "#FF9800",
+      "message0": "posicionar servo do módulo %1 em %2 graus",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "servomotor"
+        },
+        {
+          "kind": "value_number",
+          "name": "VALUE"
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "modules.servomotor",
+        "alias": "motors",
+        "call": "position_servo({ADDRESS}, {VALUE})"
+      }
+    },
     {
       "type": "module_temperature",
       "category": "sensors",
@@ -16,7 +166,7 @@
       "shape": "value",
       "outputType": "Number",
       "runtime": {
-        "import": "sensors.environment",
+        "import": "modules.ambiental",
         "alias": "environment",
         "call": "get_temperature({ADDRESS})"
       }
@@ -30,28 +180,9 @@
       "shape": "value",
       "outputType": "Number",
       "runtime": {
-        "import": "sensors.environment",
+        "import": "modules.ambiental",
         "alias": "environment",
         "call": "get_humidity({ADDRESS})"
-      }
-    },
-    {
-      "type": "module_semaphore",
-      "category": "devices",
-      "colour": "#FF5555",
-      "message0": "semáforo %1 vermelho %2 amarelo %3 verde %4",
-      "args": [
-        { "kind": "module_address", "name": "ADDRESS", "moduleKind": "semaphore" },
-        { "kind": "checkbox", "name": "RED", "checked": true },
-        { "kind": "checkbox", "name": "YELLOW", "checked": false },
-        { "kind": "checkbox", "name": "GREEN", "checked": false }
-      ],
-      "shape": "statement",
-      "runtime": {
-        "import": "devices.semaphore",
-        "alias": "semaphore",
-        "call": "set_colors({ADDRESS}, red={RED}, yellow={YELLOW}, green={GREEN})",
-        "boolFields": ["RED", "YELLOW", "GREEN"]
       }
     },
     {
@@ -62,7 +193,7 @@
       "args": [{ "kind": "value_string", "name": "TEXT" }],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "show_text({TEXT})"
       }
@@ -75,7 +206,7 @@
       "args": [{ "kind": "value_string", "name": "FILE" }],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "show_image({FILE})"
       }
@@ -91,7 +222,7 @@
       ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "play_video({FILE}, loop={LOOP})",
         "boolFields": ["LOOP"]
@@ -105,7 +236,7 @@
       "args": [],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "clear()"
       }
@@ -134,7 +265,7 @@
       ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "set_position(\"{POS}\")"
       }
@@ -150,7 +281,7 @@
       ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "set_position(\"livre\", x={X}, y={Y})"
       }
@@ -166,7 +297,7 @@
       ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "set_size(width={WIDTH}, height={HEIGHT})"
       }
@@ -287,6 +418,8 @@
       "shape": "value",
       "outputType": "Boolean",
       "runtime": null
-    }
+    },
+    {"type": "ser_data_read", "category": "ser_data", "colour": "#607D8B", "message0": "entrada SPW canal %1 ou %2", "args": [{"kind": "value_string", "name": "CHANNEL"}, {"kind": "value_string", "name": "DEFAULT"}], "shape": "value", "runtime": {"import": "data", "alias": "ser_data", "call": "read({CHANNEL}, {DEFAULT})"}},
+    {"type": "ser_data_publish", "category": "ser_data", "colour": "#607D8B", "message0": "enviar ao SPW canal %1 valor %2", "args": [{"kind": "value_string", "name": "CHANNEL"}, {"kind": "value_string", "name": "VALUE"}], "shape": "statement", "runtime": {"import": "data", "alias": "ser_data", "call": "publish({CHANNEL}, {VALUE})"}}
   ]
 }

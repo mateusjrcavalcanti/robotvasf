@@ -1,0 +1,11 @@
+[Unit]
+Description=Check RobotVASF SER application updates
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=30min
+RandomizedDelaySec=3min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

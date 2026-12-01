@@ -2,3 +2,15 @@ node_modules/
 dist/
 .venv/
 __pycache__/
+*.py[cod]
+output/
+*.md
+/artifacts/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/ser-desktop.local.mk
+
+/ser.local.mk

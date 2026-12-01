@@ -270,7 +270,13 @@ export function useEditorSession() {
   }
 
   const activeDocument = state.documents.find((document) => document.id === state.selectedId)!;
+  function updateAssets(id: string, assets: NonNullable<EditorDocument["assets"]>) {
+    commit(previous => ({ ...previous, documents: previous.documents.map(document =>
+      document.id === id ? { ...document, assets } : document) }));
+    persistDraft();
+  }
   return {
+    updateAssets,
     documents: state.documents,
     activeDocument,
     projects: state.projects,

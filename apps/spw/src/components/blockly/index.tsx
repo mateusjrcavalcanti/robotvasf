@@ -8,6 +8,8 @@ import { toolbox } from "./toolbox";
 
 import type { EditorDocument, WorkspaceJson } from "../../lib/project";
 import { addPlayControl } from "./play-control";
+import { catalog } from "./block-catalog";
+import { isModuleAvailable, moduleAddressOptions } from "./module-options";
 
 type BlocklyEditorProps = {
   document: EditorDocument;
@@ -15,6 +17,7 @@ type BlocklyEditorProps = {
   onCodeChange: (id: string, code: string, workspace: WorkspaceJson) => void;
   onPaletteWidthChange: (width: number) => void;
   onExecute: () => void;
+  executeDisabled?: boolean;
   onReady?: (capture: (() => WorkspaceSnapshot | null) | null) => void;
 };
 
@@ -67,6 +70,7 @@ export function BlocklyEditor(props: BlocklyEditorProps) {
     };
     callbacks.current.onReady?.(capture);
     const disposePlayControl = addPlayControl(workspace, () => {
+      if (callbacks.current.executeDisabled) return;
       capture();
       callbacks.current.onExecute();
     });
@@ -74,6 +78,28 @@ export function BlocklyEditor(props: BlocklyEditorProps) {
       if (!event.isUiEvent) capture();
     };
     workspace.addChangeListener(listener);
+    const refreshModules = () => {
+      Blockly.Events.disable();
+      try {
+        for (const block of workspace.getAllBlocks(false)) {
+          const definition = catalog.blocks.find(item => item.type === block.type);
+          for (const argument of definition?.args ?? []) {
+            if (argument.kind !== "module_address") continue;
+            const field = block.getField(argument.name);
+            if (!(field instanceof Blockly.FieldDropdown)) continue;
+            const selected = field.getValue();
+            let restoring = true;
+            field.setOptions(() => moduleAddressOptions(argument.moduleKind, restoring ? selected : field.getValue()));
+            field.setValue(selected);
+            restoring = false;
+            block.setWarningText(selected && !isModuleAvailable(selected, argument.moduleKind) ? `Módulo ${selected} indisponível para este recurso` : null, "ser-module");
+          }
+        }
+      } finally {
+        Blockly.Events.enable();
+      }
+    };
+    window.addEventListener("robotvasf:modules", refreshModules);
 
     const reportPaletteWidth = () => {
       const flyout = workspace.getFlyout();
@@ -114,6 +140,7 @@ export function BlocklyEditor(props: BlocklyEditorProps) {
     return () => {
       callbacks.current.onReady?.(null);
       disposePlayControl();
+      window.removeEventListener("robotvasf:modules", refreshModules);
       resizeObserver.disconnect();
       flyoutObserver.disconnect();
       themeObserver.disconnect();
@@ -123,6 +150,13 @@ export function BlocklyEditor(props: BlocklyEditorProps) {
       loadedId.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const control = hostRef.current?.querySelector(".blocklyPlayControl");
+    control?.setAttribute("aria-disabled", String(Boolean(props.executeDisabled)));
+    control?.setAttribute("tabindex", props.executeDisabled ? "-1" : "0");
+    if (control instanceof SVGElement) control.style.opacity = props.executeDisabled ? "0.35" : "1";
+  }, [props.executeDisabled]);
 
   // Explicit load after mount and on document transition, independent of timers.
   useEffect(() => {

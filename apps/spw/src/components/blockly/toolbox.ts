@@ -10,9 +10,19 @@ const displayShadowInputs: Record<
   string,
   Record<string, { shadow: { type: string; fields: Record<string, unknown> } }>
 > = {
+  ser_data_read: {
+    CHANNEL: { shadow: { type: "text", fields: { TEXT: "entrada" } } },
+    DEFAULT: { shadow: { type: "math_number", fields: { NUM: 0 } } },
+  },
+  ser_data_publish: {
+    CHANNEL: { shadow: { type: "text", fields: { TEXT: "saida" } } },
+    VALUE: { shadow: { type: "math_number", fields: { NUM: 0 } } },
+  },
   display_show_text: {
     TEXT: { shadow: { type: "text", fields: { TEXT: "Olá Robozinho!" } } },
   },
+  native_microphone_capture: { SECONDS: { shadow: { type: "math_number", fields: { NUM: 2 } } } },
+  native_speaker_play: { FILE: { shadow: { type: "text", fields: { TEXT: "audio.wav" } } } },
   display_show_image: {
     FILE: { shadow: { type: "text", fields: { TEXT: "imagem.png" } } },
   },
@@ -55,9 +65,8 @@ export const toolbox = {
         (c) =>
           c.id === "display" ||
           c.id === "sensors" ||
-          c.id === "devices" ||
           c.id === "events" ||
-          c.id === "control",
+          c.id === "control" || c.id === "ser_data",
       )
       .map(catalogCategoryToToolbox),
     {

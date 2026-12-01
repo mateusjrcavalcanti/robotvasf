@@ -1,0 +1,50 @@
+menu "RobotVASF módulos SER"
+choice ROBOTVASF_MODULE_TYPE
+    prompt "Tipo de módulo"
+    default ROBOTVASF_MODULE_PADRAO
+config ROBOTVASF_MODULE_PADRAO
+    bool "Padrão"
+config ROBOTVASF_MODULE_AMBIENTAL
+    bool "Ambiental"
+config ROBOTVASF_MODULE_INFRARED
+    bool "Infravermelho"
+config ROBOTVASF_MODULE_STEPPER
+    bool "Motor de passo"
+config ROBOTVASF_MODULE_SERVO
+    bool "Servomotor"
+endchoice
+config ROBOTVASF_ADDRESS
+    int "Endereço persistente inicial"
+    range 1 2 if ROBOTVASF_MODULE_PADRAO
+    range 3 6 if ROBOTVASF_MODULE_AMBIENTAL
+    range 8 11 if ROBOTVASF_MODULE_INFRARED
+    range 16 31 if ROBOTVASF_MODULE_STEPPER
+    range 32 47 if ROBOTVASF_MODULE_SERVO
+    default 1 if ROBOTVASF_MODULE_PADRAO
+    default 3 if ROBOTVASF_MODULE_AMBIENTAL
+    default 8 if ROBOTVASF_MODULE_INFRARED
+    default 16 if ROBOTVASF_MODULE_STEPPER
+    default 32 if ROBOTVASF_MODULE_SERVO
+config ROBOTVASF_LDR_MIN
+    int "ADC LDR mínimo calibrado"
+    range 0 4094
+    default 0
+config ROBOTVASF_LDR_MAX
+    int "ADC LDR máximo calibrado"
+    range 1 4095
+    default 4095
+config ROBOTVASF_MISO_OE
+    int "GPIO local ligado ao /OE do buffer MISO"
+    default 22
+config ROBOTVASF_IR_ACTIVE_LOW
+    bool "Sensores IR detectam em nível baixo"
+    default y
+config ROBOTVASF_SERVO_MIN_US
+    int "Pulso mínimo do servo em microssegundos"
+    range 500 1500
+    default 1000
+config ROBOTVASF_SERVO_MAX_US
+    int "Pulso máximo do servo em microssegundos"
+    range 1500 2500
+    default 2000
+endmenu

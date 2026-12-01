@@ -1,12 +1,15 @@
 import * as Menu from "@radix-ui/react-menubar";
 import { CircleHelp, Code2, Eye, FolderOpen, Info, Moon, Plus, Save, Sun } from "lucide-react";
+import { DeviceMenu, type DeviceMenuProps } from "./device-menu";
 
 type AppMenuProps = {
   disabled: boolean;
   theme: "light" | "dark";
+  device: DeviceMenuProps;
   onNew: () => void;
   onOpen: () => void;
   onSave: () => void;
+  onMedia?: () => void;
   onShowCode: () => void;
   onHelp: () => void;
   onToggleTheme: () => void;
@@ -14,9 +17,11 @@ type AppMenuProps = {
 export function AppMenu({
   disabled: saving,
   theme,
+  device,
   onNew: newProject,
   onOpen,
   onSave,
+  onMedia,
   onShowCode,
   onHelp,
   onToggleTheme,
@@ -42,6 +47,9 @@ export function AppMenu({
               <Save />
               Salvar
             </Menu.Item>
+            <Menu.Item className="spw-menu-item" disabled={saving} onSelect={onMedia}>
+              <FolderOpen />Arquivos do programa
+            </Menu.Item>
           </Menu.Content>
         </Menu.Portal>
       </Menu.Menu>
@@ -63,6 +71,7 @@ export function AppMenu({
           </Menu.Content>
         </Menu.Portal>
       </Menu.Menu>
+      <DeviceMenu {...device} />
       <Menu.Menu>
         <Menu.Trigger className="spw-menu-trigger">
           <CircleHelp aria-hidden="true" />

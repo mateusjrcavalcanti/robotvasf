@@ -2,7 +2,7 @@ import { z } from "zod";
 import { newDocument, type EditorDocument } from "./project";
 import { type DBSchema, openDB } from "idb";
 
-import { projectSchema, type RobotProject } from "./project";
+import { projectSchema, projectAssetSchema, type RobotProject } from "./project";
 
 const DB_NAME = "spw-projects";
 const STORE_NAME = "projects";
@@ -60,6 +60,7 @@ const draftSchema = z.object({
   name: z.string(),
   workspace: z.record(z.string(), z.unknown()),
   generatedPython: z.string().default(""),
+  assets: z.array(projectAssetSchema).max(32).default([]),
 });
 export type LocalDraft = z.infer<typeof draftSchema>;
 export type Theme = "dark" | "light";
@@ -81,6 +82,7 @@ export function writeLocalDraft(document: EditorDocument) {
       name: document.name,
       workspace: document.workspace,
       generatedPython: document.code,
+      assets: document.assets ?? [],
     }),
   );
 }
@@ -93,6 +95,7 @@ export function restoreDocument(draft: LocalDraft, projects: RobotProject[]): Ed
     workspace: draft.workspace,
     code: draft.generatedPython,
     saved,
+    assets: draft.assets ?? saved?.assets ?? [],
   };
 }
 

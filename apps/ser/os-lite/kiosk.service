@@ -1,0 +1,39 @@
+# Instalado por raspberry-pi-os/prepare.py com o usuário sem privilégios do SER.
+[Unit]
+Description=RobotVASF SER Lite kiosk
+Wants=dbus.socket systemd-logind.service
+Requires=user@@UID@.service
+After=dbus.socket systemd-logind.service systemd-user-sessions.service user@@UID@.service getty@tty1.service
+Conflicts=getty@tty1.service
+ConditionPathExists=/dev/tty0
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+User=@USER@
+
+PAMName=robotvasf-ser-kiosk
+UtmpIdentifier=tty1
+UtmpMode=user
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+Environment=XDG_SESSION_TYPE=wayland
+Environment=XDG_SESSION_CLASS=user
+Environment=ROBOTVASF_SER_UI_ENGINE=cog
+Environment=ROBOTVASF_SER_UI_RENDERER=software
+Environment=ROBOTVASF_SER_COG=@COG@
+ExecStart=/usr/bin/cage -- /usr/bin/python3 @DIRECTORY@/raspberry-pi-os/ui.py
+# Não abrir outro processo com a mesma TTY depois do Cage: TTYVHangup
+# também se aplica aos comandos auxiliares e pode encerrar o compositor.
+ExecStartPre=+/usr/bin/chvt 1
+Restart=always
+RestartSec=5
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

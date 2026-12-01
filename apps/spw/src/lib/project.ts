@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+export const projectAssetSchema = z.object({ name: z.string().min(1).max(96),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/), size: z.number().int().positive().max(32 * 1024 * 1024) });
+
 export const projectSchema = z.object({
   schemaVersion: z.literal(1),
   id: z.uuid(),
@@ -10,6 +13,7 @@ export const projectSchema = z.object({
   generatedPython: z.string(),
   targetRuntimeVersion: z.string().default("0.1.0"),
   notes: z.string().default(""),
+  assets: z.array(projectAssetSchema).max(32).default([]),
 });
 
 export type RobotProject = z.infer<typeof projectSchema>;
@@ -31,6 +35,7 @@ export function createProject(
     generatedPython,
     targetRuntimeVersion: "0.1.0",
     notes: "",
+    assets: [],
   };
 }
 
@@ -41,6 +46,7 @@ export type EditorDocument = {
   workspace: WorkspaceJson;
   code: string;
   saved: RobotProject | null;
+  assets?: z.infer<typeof projectAssetSchema>[];
 };
 
 export function newDocument(project?: RobotProject): EditorDocument {
@@ -50,13 +56,15 @@ export function newDocument(project?: RobotProject): EditorDocument {
     workspace: project?.workspace ?? {},
     code: project?.generatedPython ?? "",
     saved: project ?? null,
+    assets: project?.assets ?? [],
   };
 }
 
 export function isDocumentDirty(document: EditorDocument) {
   return (
     document.name.trim() !== (document.saved?.name ?? "") ||
-    JSON.stringify(document.workspace) !== JSON.stringify(document.saved?.workspace ?? {})
+    JSON.stringify(document.workspace) !== JSON.stringify(document.saved?.workspace ?? {}) ||
+    JSON.stringify(document.assets ?? []) !== JSON.stringify(document.saved?.assets ?? [])
   );
 }
 
@@ -68,7 +76,8 @@ export function projectFromDocument(document: EditorDocument, name = document.na
         name: name.trim(),
         workspace: document.workspace,
         generatedPython: document.code,
+        assets: document.assets ?? [],
         updatedAt: new Date().toISOString(),
       }
-    : createProject(name.trim(), document.workspace, document.code);
+    : { ...createProject(name.trim(), document.workspace, document.code), assets: document.assets ?? [] };
 }

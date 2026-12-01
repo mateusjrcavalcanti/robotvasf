@@ -7,11 +7,23 @@ import { moduleAddressOptions } from "./module-options";
 
 function argToBlocklyJson(arg: BlockArg) {
   switch (arg.kind) {
+    case "infrared_channel":
+      return { type: "field_dropdown", name: arg.name, options: function(this: Blockly.FieldDropdown) {
+        const block = this.getSourceBlock();
+        const address = Number(block?.getFieldValue("ADDRESS"));
+        const options: [string, string][] = [["1", "0"]];
+        if (address === 1 || address === 2) options.push(["2", "1"]);
+        else if (!block?.isInFlyout && this.getValue() === "1") options.push(["2 — indisponível", "1"]);
+        return options;
+      } };
     case "module_address":
       return {
         type: "field_dropdown",
         name: arg.name,
-        options: () => moduleAddressOptions(arg.moduleKind),
+        options: function(this: Blockly.FieldDropdown) {
+          const block = this.getSourceBlock();
+          return moduleAddressOptions(arg.moduleKind, block?.isInFlyout ? null : this.getValue());
+        },
       };
     case "checkbox":
       return { type: "field_checkbox", name: arg.name, checked: arg.checked };
@@ -20,7 +32,7 @@ function argToBlocklyJson(arg: BlockArg) {
     case "value_number":
       return { type: "input_value", name: arg.name, check: "Number" };
     case "value_string":
-      return { type: "input_value", name: arg.name, check: "String" };
+      return { type: "input_value", name: arg.name, check: ["String", "Number", "Boolean"] };
     case "value_boolean":
       return { type: "input_value", name: arg.name, check: "Boolean" };
     case "statement":

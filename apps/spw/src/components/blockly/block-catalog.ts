@@ -2,6 +2,7 @@ import catalog from "./block-catalog.json";
 
 export type BlockArg =
   | { kind: "module_address"; name: string; moduleKind: string }
+  | { kind: "infrared_channel"; name: string }
   | { kind: "checkbox"; name: string; checked: boolean }
   | { kind: "dropdown"; name: string; options: [string, string][] }
   | { kind: "value_number"; name: string }

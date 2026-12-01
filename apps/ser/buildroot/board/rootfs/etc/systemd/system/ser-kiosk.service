@@ -1,0 +1,17 @@
+[Unit]
+Description=RobotVASF SER HDMI kiosk
+Wants=ser-backend.service
+After=ser-backend.service
+StartLimitIntervalSec=0
+
+[Service]
+RuntimeDirectory=ser-kiosk
+RuntimeDirectoryMode=0700
+Environment=XDG_RUNTIME_DIR=/run/ser-kiosk
+ExecStartPre=/usr/bin/python3 /opt/robotvasf-ser/wait_for_backend.py
+ExecStart=/usr/bin/dbus-run-session -- /usr/bin/cog --platform=drm --media-playback-requires-user-gesture=false http://127.0.0.1:8000/
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

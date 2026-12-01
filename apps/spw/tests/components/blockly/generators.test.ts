@@ -7,6 +7,8 @@ import "blockly/blocks";
 
 import { registerBlocks } from "../../../src/components/blockly/blocks";
 import { pythonGenerator, registerPythonGenerators } from "../../../src/components/blockly/generators";
+import { serProgram } from "../../../src/components/blockly/ser-program";
+import { HELLO_WORLD_WORKSPACE_JSON } from "../../../src/components/blockly/workspace-templates";
 import { clearHubModules, setHubModules } from "../../../src/components/blockly/module-options";
 import { toolbox } from "../../../src/components/blockly/toolbox";
 
@@ -19,10 +21,21 @@ beforeAll(() => {
   registerPythonGenerators();
 });
 
+it("exports the Hello World blocks as the structured SER program", () => {
+  workspace = new Blockly.Workspace();
+  expect(serProgram(HELLO_WORLD_WORKSPACE_JSON)).toEqual({
+    version: 1,
+    operations: [
+      { operation: "display.show_text", text: "olá mundo" },
+      { operation: "system.wait", seconds: 2 },
+      { operation: "display.clear" },
+    ],
+  });
+});
+
 beforeEach(() => {
   setHubModules([
-    { address: 80, kind: "semaphore", label: "Semáforo 80", available: true },
-    { address: 142, kind: "environment", label: "Ambiente 142", available: true },
+    { address: 3, kind: "environment", label: "Ambiente 3", available: true },
   ]);
 });
 
@@ -74,6 +87,8 @@ const nativeBlocklyBlocks = new Set([
 ]);
 
 const customVisibleBlocks = [
+  "native_imu_orientation", "native_imu_acceleration", "native_imu_gyroscope",
+  "native_microphone_peak", "native_microphone_capture", "native_speaker_play", "native_speaker_tone",
   "control_forever",
   "control_if",
   "control_if_else",
@@ -91,9 +106,15 @@ const customVisibleBlocks = [
   "event_when_program_starts",
   "event_when_timer_greater_than",
   "module_humidity",
-  "module_semaphore",
+  "module_infrared",
+  "module_light",
+  "module_servo_position",
+  "module_stepper_move",
+  "module_stepper_stop",
   "module_temperature",
   "operator_is_between",
+  "ser_data_read",
+  "ser_data_publish",
 ] as const;
 
 function prepareStandaloneBlock(type: string) {
@@ -127,9 +148,8 @@ describe("Blockly Python generators (Event-Driven)", () => {
   const publicRuntimeCalls = new Map<string, string>([
     ["control_wait", "system.wait("],
     ["control_stop", "system.stop()"],
-    ["module_temperature", "environment.get_temperature(142)"],
-    ["module_humidity", "environment.get_humidity(142)"],
-    ["module_semaphore", "semaphore.set_colors(80, red=True, yellow=False, green=False)"],
+    ["module_temperature", "system.invoke(environment.get_temperature, 3)"],
+    ["module_humidity", "system.invoke(environment.get_humidity, 3)"],
   ]);
 
   it("has a generator for every custom visible block", () => {
@@ -176,18 +196,18 @@ describe("Blockly Python generators (Event-Driven)", () => {
 
   it("ignores orphan action blocks that are not connected to any event", () => {
     const code = generate(() => {
-      createBlock("module_semaphore");
+      createBlock("control_stop");
     });
 
     expect(code).toContain("Nenhum evento configurado");
-    expect(code).not.toContain("semaphore.set_colors(");
+    expect(code).not.toContain("system.stop(");
   });
 
   it("generates code for multiple start events running in parallel", () => {
     const code = generate(() => {
       const start1 = createBlock("event_when_program_starts");
-      const semaphore = createBlock("module_semaphore");
-      start1.nextConnection?.connect(semaphore.previousConnection!);
+      const stop = createBlock("control_stop");
+      start1.nextConnection?.connect(stop.previousConnection!);
 
       const start2 = createBlock("event_when_program_starts");
       const clearDisplay = createBlock("display_clear");
@@ -195,29 +215,27 @@ describe("Blockly Python generators (Event-Driven)", () => {
     });
 
     expect(code).toContain("async def on_start_1():");
-    expect(code).toContain("semaphore.set_colors(80, red=True, yellow=False, green=False)");
+    expect(code).toContain("system.stop()");
     expect(code).toContain("async def on_start_2():");
-    expect(code).toContain("display.clear()");
+    expect(code).toContain("system.invoke(display.clear,");
     expect(code).toContain("await asyncio.gather(");
     expect(code).toContain("on_start_1(),");
     expect(code).toContain("on_start_2(),");
   });
 
-  it("generates timer event loops with nested body and wait", () => {
+  it("generates a one-shot timer relative to program start", () => {
     const code = generate(() => {
       const event = createBlock("event_when_timer_greater_than");
       connectNumber(event, "VALUE", 30);
-      const semaphore = createBlock("module_semaphore");
-      semaphore.setFieldValue("TRUE", "GREEN");
-      semaphore.setFieldValue("FALSE", "RED");
-      event.getInput("DO")?.connection?.connect(semaphore.previousConnection!);
+      const stop = createBlock("control_stop");
+      event.getInput("DO")?.connection?.connect(stop.previousConnection!);
     });
 
     expect(code).toContain("async def on_timer_1():");
-    expect(code).toContain("while True:");
-    expect(code).toContain("if time.monotonic() > 30:");
-    expect(code).toContain("semaphore.set_colors(80, red=False, yellow=False, green=True)");
-    expect(code).toContain("system.wait(0.1)");
+    expect(code).toContain("while system.elapsed() <= 30:");
+    expect(code).not.toContain("time.monotonic() > 30");
+    expect(code).toContain("system.stop()");
+    expect(code).toContain("await system.wait(0.02)");
   });
 });
 
@@ -225,15 +243,19 @@ describe("Blockly Python generators (Event-Driven)", () => {
 it("does not leak runtime imports between successive workspaces", () => {
   const first = generate(() => {
     const event = createBlock("event_when_program_starts");
-    const semaphore = createBlock("module_semaphore");
-    event.nextConnection?.connect(semaphore.previousConnection!);
+    const clear = createBlock("display_clear");
+    const stop = createBlock("control_stop");
+    event.nextConnection?.connect(clear.previousConnection!);
+    clear.nextConnection?.connect(stop.previousConnection!);
   });
   workspace.dispose();
   const second = generate(() => {
     createBlock("event_when_program_starts");
   });
-  expect(first).toContain("runtime.devices.semaphore");
-  expect(second).not.toContain("semaphore");
+  expect(first).toContain("runtime.system");
+  expect(first).toContain("runtime.native.display");
+  expect(second).not.toContain("runtime.native.display");
+  expect(second).not.toContain("system.stop()");
   for (const code of [first, second]) {
     const result = spawnSync("python3", ["-c", "import ast, sys; ast.parse(sys.stdin.read())"], {
       input: code,
@@ -277,4 +299,106 @@ it("emits initial values for workspace variables", () => {
     encoding: "utf8",
   });
   expect(result.status, result.stderr).toBe(0);
+});
+
+it("serializes variables, changes and reads using stable names", () => {
+  generate(() => {
+    const variable = workspace.getVariableMap().createVariable("contador");
+    const start = createBlock("event_when_program_starts");
+    const setter = createBlock("variables_set");
+    setter.setFieldValue(variable.getId(), "VAR");
+    connectNumber(setter, "VALUE", 3);
+    start.nextConnection?.connect(setter.previousConnection!);
+    const change = createBlock("math_change");
+    change.setFieldValue(variable.getId(), "VAR");
+    connectNumber(change, "DELTA", 2);
+    setter.nextConnection?.connect(change.previousConnection!);
+    const show = createBlock("display_show_text");
+    const read = createBlock("variables_get");
+    read.setFieldValue(variable.getId(), "VAR");
+    show.getInput("TEXT")?.connection?.connect(read.outputConnection!);
+    change.nextConnection?.connect(show.previousConnection!);
+  });
+  const program = serProgram(Blockly.serialization.workspaces.save(workspace));
+  expect(program.variables).toContain("contador");
+  expect(program.operations).toEqual([
+    { operation: "variable.set", name: "contador", value: 3 },
+    { operation: "variable.change", name: "contador", value: 2 },
+    { operation: "display.show_text", text: { operation: "variable.get", name: "contador" } },
+  ]);
+});
+
+it("serializes procedures with return values and emits async Python", () => {
+  const code = generate(() => {
+    const definition = createBlock("procedures_defreturn");
+    definition.setFieldValue("resposta", "NAME");
+    connectNumber(definition, "RETURN", 42);
+    const start = createBlock("event_when_program_starts");
+    const show = createBlock("display_show_text");
+    const call = createBlock("procedures_callreturn");
+    call.setFieldValue("resposta", "NAME");
+    show.getInput("TEXT")?.connection?.connect(call.outputConnection!);
+    start.nextConnection?.connect(show.previousConnection!);
+  });
+  const program = serProgram(Blockly.serialization.workspaces.save(workspace));
+  expect(program.procedures).toEqual([{ name: "resposta", parameters: [], returns: true, body: [], return_value: 42 }]);
+  expect(program.operations).toEqual([{ operation: "display.show_text", text: { operation: "procedure.value", name: "resposta", arguments: [] } }]);
+  expect(code).toContain("async def resposta(");
+  expect(code).toContain("await resposta()");
+  const syntax = spawnSync("python3", ["-c", "import ast,sys;ast.parse(sys.stdin.read())"], { input: code, encoding: "utf8" });
+  expect(syntax.status, syntax.stderr).toBe(0);
+});
+
+it("preserves procedure arguments in the structured program", () => {
+  workspace = new Blockly.Workspace();
+  const definition = createBlock("procedures_defreturn");
+  definition.setFieldValue("dobro", "NAME");
+  definition.loadExtraState?.({ params: [{ name: "entrada" }] });
+  connectNumber(definition, "RETURN", 10);
+  const start = createBlock("event_when_program_starts");
+  const show = createBlock("display_show_text");
+  const call = createBlock("procedures_callreturn");
+  call.loadExtraState?.({ name: "dobro", params: ["entrada"] });
+  connectNumber(call, "ARG0", 5);
+  show.getInput("TEXT")?.connection?.connect(call.outputConnection!);
+  start.nextConnection?.connect(show.previousConnection!);
+  const program = serProgram(Blockly.serialization.workspaces.save(workspace));
+  expect(program.procedures?.[0].parameters).toEqual(["entrada"]);
+  expect(program.operations).toEqual([{ operation: "display.show_text", text: {
+    operation: "procedure.value", name: "dobro", arguments: [5],
+  } }]);
+});
+
+it("serializes media and native IMU blocks with the supported contract", () => {
+  workspace = new Blockly.Workspace();
+  const start = createBlock("event_when_program_starts");
+  const image = createBlock("display_show_image");
+  const filename = createBlock("text"); filename.setFieldValue("image.png", "TEXT");
+  image.getInput("FILE")?.connection?.connect(filename.outputConnection!);
+  const show = createBlock("display_show_text");
+  const acceleration = createBlock("native_imu_acceleration"); acceleration.setFieldValue("2", "AXIS");
+  show.getInput("TEXT")?.connection?.connect(acceleration.outputConnection!);
+  start.nextConnection?.connect(image.previousConnection!);
+  image.nextConnection?.connect(show.previousConnection!);
+  expect(serProgram(Blockly.serialization.workspaces.save(workspace)).operations).toEqual([
+    { operation: "display.show_image", file: "image.png", loop: false },
+    { operation: "display.show_text", text: { operation: "native.read", sensor: "acceleration_m_s2", axis: 2 } },
+  ]);
+});
+
+it("serializes one-shot timer and start as separate events", () => {
+  generate(() => {
+    const start = createBlock("event_when_program_starts");
+    const clear = createBlock("display_clear");
+    start.nextConnection?.connect(clear.previousConnection!);
+    const timer = createBlock("event_when_timer_greater_than");
+    connectNumber(timer, "VALUE", .1);
+    const stop = createBlock("control_stop");
+    timer.getInput("DO")?.connection?.connect(stop.previousConnection!);
+  });
+  const program = serProgram(Blockly.serialization.workspaces.save(workspace));
+  expect(program.events).toEqual([
+    { event: "start", body: [{ operation: "display.clear" }] },
+    { event: "timer", seconds: .1, body: [{ operation: "system.stop" }] },
+  ]);
 });

@@ -1,0 +1,2 @@
+SUBSYSTEM=="spidev", GROUP="robotvasf-spi", MODE="0660"
+SUBSYSTEM=="i2c-dev", GROUP="robotvasf-i2c", MODE="0660"

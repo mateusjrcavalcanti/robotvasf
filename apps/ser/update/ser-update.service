@@ -1,0 +1,11 @@
+[Unit]
+Description=RobotVASF SER application update
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=/etc/robotvasf-ser-update.env
+ExecStart=/usr/bin/python3 /opt/robotvasf-ser/updater/ser_update.py apply --manifest ${ROBOTVASF_SER_MANIFEST_URL} --system ${ROBOTVASF_SER_SYSTEM} --system-version ${ROBOTVASF_SER_SYSTEM_VERSION}
+TimeoutStartSec=15min
