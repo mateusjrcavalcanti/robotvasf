@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "id": "ca000008-0000-4000-8000-000000000008",
+  "name": "Tela: imagem e vídeo",
+  "createdAt": "2026-12-09T23:17:15.430Z",
+  "updatedAt": "2026-12-11T00:06:12.493Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_when_program_starts",
+          "id": "activity_297",
+          "x": 60,
+          "y": 60,
+          "next": {
+            "block": {
+              "type": "display_set_size",
+              "id": "activity_292",
+              "inputs": {
+                "WIDTH": {
+                  "shadow": {
+                    "type": "math_number",
+                    "id": "activity_293",
+                    "fields": {
+                      "NUM": 400
+                    }
+                  }
+                },
+                "HEIGHT": {
+                  "shadow": {
+                    "type": "math_number",
+                    "id": "activity_294",
+                    "fields": {
+                      "NUM": 240
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "display_set_position_preset",
+                  "id": "activity_295",
+                  "fields": {
+                    "POS": "centro"
+                  },
+                  "inputs": {
+                    "X": {
+                      "shadow": {
+                        "type": "math_number",
+                        "id": "N8{bsVvV=b1)aHLadls2",
+                        "fields": {
+                          "NUM": 0
+                        }
+                      }
+                    },
+                    "Y": {
+                      "shadow": {
+                        "type": "math_number",
+                        "id": "FxO%Vc`8@2#e2_oL,-FB",
+                        "fields": {
+                          "NUM": 0
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_show_image",
+                      "id": "activity_296",
+                      "fields": {
+                        "FILE": ""
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_image_state",
+          "id": "activity_301",
+          "x": 50,
+          "y": 330,
+          "fields": {
+            "STATE": "completed",
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "control_wait",
+                "id": "activity_298",
+                "inputs": {
+                  "DURATION": {
+                    "shadow": {
+                      "type": "math_number",
+                      "id": "activity_299",
+                      "fields": {
+                        "NUM": 2
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "display_play_video",
+                    "id": "activity_300",
+                    "fields": {
+                      "FILE": "",
+                      "LOOP": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_video_state",
+          "id": "activity_304",
+          "x": 630,
+          "y": 50,
+          "fields": {
+            "STATE": "started",
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_302",
+                "fields": {
+                  "POS": "bottom_center"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "shadow": {
+                      "type": "text",
+                      "id": "activity_303",
+                      "fields": {
+                        "TEXT": "Vídeo em reprodução"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_video_state",
+          "id": "activity_311",
+          "x": 60,
+          "y": 660,
+          "fields": {
+            "STATE": "completed",
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "display_clear",
+                "id": "activity_305",
+                "fields": {
+                  "SCOPE": "all",
+                  "KEY": ""
+                },
+                "next": {
+                  "block": {
+                    "type": "display_show_text",
+                    "id": "activity_306",
+                    "fields": {
+                      "POS": "center"
+                    },
+                    "inputs": {
+                      "TEXT": {
+                        "shadow": {
+                          "type": "text",
+                          "id": "activity_307",
+                          "fields": {
+                            "TEXT": "Vídeo concluído"
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "control_wait",
+                        "id": "activity_308",
+                        "inputs": {
+                          "DURATION": {
+                            "shadow": {
+                              "type": "math_number",
+                              "id": "activity_309",
+                              "fields": {
+                                "NUM": 2
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "control_stop",
+                            "id": "activity_310"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "moduleResources": {
+      "version": 1,
+      "key": "f9f55172-a892-4f17-bd69-88085d1e89c7",
+      "items": []
+    }
+  },
+  "generatedPython": "import asyncio\nimport json\nimport runtime.system as system\n\nasync def main():\n    await system.execute_program(json.loads(\"{\\\"version\\\":1,\\\"events\\\":[{\\\"event\\\":\\\"start\\\",\\\"block_id\\\":\\\"activity_297\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.size\\\",\\\"width\\\":400,\\\"height\\\":240,\\\"block_id\\\":\\\"activity_292\\\"},{\\\"operation\\\":\\\"display.position\\\",\\\"position\\\":\\\"center\\\",\\\"block_id\\\":\\\"activity_295\\\"},{\\\"operation\\\":\\\"display.show_image\\\",\\\"file\\\":\\\"\\\",\\\"loop\\\":false,\\\"block_id\\\":\\\"activity_296\\\"}]},{\\\"block_id\\\":\\\"activity_304\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":\\\"Vídeo em reprodução\\\",\\\"position\\\":\\\"bottom_center\\\",\\\"block_id\\\":\\\"activity_302\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"initial\\\":false,\\\"condition\\\":{\\\"operation\\\":\\\"event.source\\\",\\\"resource\\\":\\\"video\\\",\\\"address\\\":0,\\\"state\\\":\\\"started\\\",\\\"channel\\\":\\\"\\\"}},{\\\"block_id\\\":\\\"activity_301\\\",\\\"body\\\":[{\\\"operation\\\":\\\"system.wait\\\",\\\"seconds\\\":2,\\\"block_id\\\":\\\"activity_298\\\"},{\\\"operation\\\":\\\"display.play_video\\\",\\\"file\\\":\\\"\\\",\\\"loop\\\":false,\\\"block_id\\\":\\\"activity_300\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"initial\\\":false,\\\"condition\\\":{\\\"operation\\\":\\\"event.source\\\",\\\"resource\\\":\\\"image\\\",\\\"address\\\":0,\\\"state\\\":\\\"completed\\\",\\\"channel\\\":\\\"\\\"}},{\\\"block_id\\\":\\\"activity_311\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.clear\\\",\\\"block_id\\\":\\\"activity_305\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":\\\"Vídeo concluído\\\",\\\"block_id\\\":\\\"activity_306\\\"},{\\\"operation\\\":\\\"system.wait\\\",\\\"seconds\\\":2,\\\"block_id\\\":\\\"activity_308\\\"},{\\\"operation\\\":\\\"system.stop\\\",\\\"block_id\\\":\\\"activity_310\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"initial\\\":false,\\\"condition\\\":{\\\"operation\\\":\\\"event.source\\\",\\\"resource\\\":\\\"video\\\",\\\"address\\\":0,\\\"state\\\":\\\"completed\\\",\\\"channel\\\":\\\"\\\"}}]}\"))\n\nasyncio.run(main())\n",
+  "targetRuntimeVersion": "0.1.0",
+  "notes": "Importe uma imagem PNG/JPEG e um vídeo MP4 e selecione os arquivos nos blocos. Após a imagem carregar, espera 2 s e inicia o vídeo; conclui pelo evento real de fim. Não depende da duração do arquivo.",
+  "assets": [],
+  "visionMode": "conventional"
+}

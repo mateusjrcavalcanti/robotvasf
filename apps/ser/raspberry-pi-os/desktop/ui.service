@@ -1,0 +1,17 @@
+[Unit]
+Description=RobotVASF SER Desktop interface
+After=robotvasf-ser-dev.service
+Requires=robotvasf-ser-dev.service
+StartLimitIntervalSec=120
+StartLimitBurst=3
+ConditionEnvironment=|DISPLAY
+ConditionEnvironment=|WAYLAND_DISPLAY
+
+[Service]
+Environment=ROBOTVASF_SER_UI_ENGINE=qt
+ExecStart=/usr/bin/python3 %h/robotvasf-ser-dev/raspberry-pi-os/ui.py
+StandardOutput=append:%h/robotvasf-ser-dev/state/ser-ui.log
+StandardError=append:%h/robotvasf-ser-dev/state/ser-ui.log
+TimeoutStopSec=10
+Restart=on-failure
+RestartSec=5

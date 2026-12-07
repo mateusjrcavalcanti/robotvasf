@@ -1,32 +1,32 @@
 import { registerContinuousToolbox } from "@blockly/continuous-toolbox";
 import * as Blockly from "blockly";
-import * as PtBr from "blockly/msg/pt-br";
 
 import "blockly/blocks";
 
+import { registerResourceSerializer } from "./resource-workspace";
+import { PaletteFlyout } from "./palette-flyout";
 import { registerBlocks } from "./blocks";
 import { pythonGenerator, registerPythonGenerators } from "./generators";
+import { spwPtBr } from "./pt-br";
+import { migrateMediaWorkspace } from "./migrate-media-workspace";
+import { rememberAssetNames } from "./asset-options";
 
 let registered = false;
 
 export function registerBlockly() {
   if (registered) return;
+  registerResourceSerializer();
   registerBlocks();
   registerPythonGenerators();
   registerContinuousToolbox();
+  Blockly.registry.register(Blockly.registry.Type.FLYOUTS_VERTICAL_TOOLBOX, "SpwPaletteFlyout", PaletteFlyout, true);
   Blockly.registry.register(
     Blockly.registry.Type.FLYOUT_INFLATER,
     "category",
     Blockly.SeparatorFlyoutInflater,
     true,
   );
-  try {
-    const localeModule = PtBr as Record<string, unknown>;
-    const locale = (localeModule["default"] ?? localeModule) as Record<string, string>;
-    Blockly.setLocale(locale);
-  } catch {
-    // Blockly can use its default locale if the bundled pt-BR module changes.
-  }
+  Blockly.setLocale(spwPtBr);
   registered = true;
 }
 
@@ -34,7 +34,9 @@ export function generatePythonFromWorkspaceJson(workspaceJson: Record<string, un
   registerBlockly();
   const workspace = new Blockly.Workspace();
   try {
-    Blockly.serialization.workspaces.load(workspaceJson, workspace, { recordUndo: false });
+    const migrated = migrateMediaWorkspace(workspaceJson);
+    rememberAssetNames(migrated);
+    Blockly.serialization.workspaces.load(migrated, workspace, { recordUndo: false });
     return pythonGenerator.workspaceToCode(workspace);
   } finally {
     workspace.dispose();

@@ -1,0 +1,25 @@
+[Unit]
+Description=RobotVASF SER backend
+Wants=bluetooth.service
+After=bluetooth.service
+StartLimitIntervalSec=0
+
+[Service]
+DynamicUser=yes
+StateDirectory=robotvasf-ser
+RuntimeDirectory=robotvasf-ser
+Environment=ROBOTVASF_SER_ASSETS=/var/lib/robotvasf-ser/assets
+Environment=ROBOTVASF_SER_CORE_SOCKET=/run/robotvasf-ser/core.sock
+SupplementaryGroups=robotvasf-spi robotvasf-i2c robotvasf-network audio video
+WorkingDirectory=/opt/robotvasf-ser
+Environment=ROBOTVASF_SER_MODE=raspberry-pi
+Environment=ROBOTVASF_SER_PLATFORM=raspberry_pi_zero_2w
+Environment=ROBOTVASF_SER_BLE=1
+Environment=ROBOTVASF_SER_SPI=1
+EnvironmentFile=-/etc/robotvasf-ser.env
+ExecStart=/usr/bin/python3 -m uvicorn main:app --host 127.0.0.1 --port 8000 --no-access-log
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

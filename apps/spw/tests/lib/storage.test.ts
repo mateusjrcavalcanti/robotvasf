@@ -2,6 +2,8 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { createProject, isDocumentDirty, newDocument, projectFromDocument } from "../../src/lib/project";
 import {
   readLocalDraft,
+  readLocalSession,
+  writeLocalSession,
   readStoredTheme,
   restoreDocument,
   writeLocalDraft,
@@ -81,4 +83,20 @@ it("uses the persisted identity when saving a modified document", () => {
   expect(saved.workspace).toEqual({ value: 2 });
   expect(saved.name).toBe("B");
   expect(isDocumentDirty(newDocument(saved))).toBe(false);
+});
+
+it("round-trips a whole editor session including inactive unsaved and remote documents", () => {
+  const first = { ...newDocument(), name: "Rascunho", workspace: { x: 1 }, code: "first" };
+  const remote = newDocument(createProject("No SER", { x: 2 }, "remote"), "device");
+  writeLocalSession([first, remote], first.id);
+  const stored = readLocalSession()!;
+  expect(stored.selectedId).toBe(first.id);
+  expect(stored.documents.map(item => item.tabId)).toEqual([first.id, remote.id]);
+  expect(restoreDocument(stored.documents[0].draft, []).workspace).toEqual({ x: 1 });
+  expect(restoreDocument(stored.documents[1].draft, []).saved).toEqual(remote.saved);
+});
+it("rejects duplicate tab identities and an active tab missing from the session", () => {
+  const document = newDocument();
+  expect(() => writeLocalSession([document, document], document.id)).toThrow();
+  expect(() => writeLocalSession([document], crypto.randomUUID())).toThrow();
 });

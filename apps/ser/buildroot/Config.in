@@ -1,0 +1,1 @@
+source "$BR2_EXTERNAL_ROBOTVASF_SER_PATH/package/robotvasf-ser-annotated-doc/Config.in"

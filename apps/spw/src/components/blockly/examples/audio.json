@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "id": "ca000009-0000-4000-8000-000000000109",
+  "name": "Áudio: gravar e ouvir com infravermelhos",
+  "createdAt": "2026-12-09T23:17:15.443Z",
+  "updatedAt": "2026-12-10T23:50:50.607Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_when_program_starts",
+          "id": "recorder_1",
+          "x": 40,
+          "y": 40,
+          "next": {
+            "block": {
+              "type": "variables_set",
+              "id": "recorder_3",
+              "fields": {
+                "VAR": {
+                  "id": "gravado"
+                }
+              },
+              "inputs": {
+                "VALUE": {
+                  "block": {
+                    "type": "logic_boolean",
+                    "id": "recorder_2",
+                    "fields": {
+                      "BOOL": "FALSE"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "variables_set",
+                  "id": "recorder_5",
+                  "fields": {
+                    "VAR": {
+                      "id": "ocupado"
+                    }
+                  },
+                  "inputs": {
+                    "VALUE": {
+                      "block": {
+                        "type": "logic_boolean",
+                        "id": "recorder_4",
+                        "fields": {
+                          "BOOL": "FALSE"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_clear",
+                      "id": "clear_before_recorder_7",
+                      "fields": {
+                        "SCOPE": "all",
+                        "KEY": ""
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_show_text",
+                          "id": "recorder_7",
+                          "fields": {
+                            "POS": "center"
+                          },
+                          "inputs": {
+                            "TEXT": {
+                              "block": {
+                                "type": "text",
+                                "id": "recorder_6",
+                                "fields": {
+                                  "TEXT": "IR esquerdo: mantenha presença para gravar. IR direito: ouvir."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_ir_detected",
+          "id": "recorder_38",
+          "fields": {
+            "ADDRESS": "infravermelho-8",
+            "TRANSITION": "rising"
+          },
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "control_if",
+                "id": "recorder_37",
+                "inputs": {
+                  "COND": {
+                    "block": {
+                      "type": "logic_negate",
+                      "id": "recorder_36",
+                      "inputs": {
+                        "BOOL": {
+                          "block": {
+                            "type": "variables_get",
+                            "id": "recorder_35",
+                            "fields": {
+                              "VAR": {
+                                "id": "ocupado"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "DO": {
+                    "block": {
+                      "type": "variables_set",
+                      "id": "recorder_9",
+                      "fields": {
+                        "VAR": {
+                          "id": "ocupado"
+                        }
+                      },
+                      "inputs": {
+                        "VALUE": {
+                          "block": {
+                            "type": "logic_boolean",
+                            "id": "recorder_8",
+                            "fields": {
+                              "BOOL": "TRUE"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "variables_set",
+                          "id": "recorder_11",
+                          "fields": {
+                            "VAR": {
+                              "id": "gravado"
+                            }
+                          },
+                          "inputs": {
+                            "VALUE": {
+                              "block": {
+                                "type": "logic_boolean",
+                                "id": "recorder_10",
+                                "fields": {
+                                  "BOOL": "FALSE"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "display_clear",
+                              "id": "clear_before_recorder_13",
+                              "fields": {
+                                "SCOPE": "all",
+                                "KEY": ""
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "display_show_text",
+                                  "id": "recorder_13",
+                                  "fields": {
+                                    "POS": "center"
+                                  },
+                                  "inputs": {
+                                    "TEXT": {
+                                      "block": {
+                                        "type": "text",
+                                        "id": "recorder_12",
+                                        "fields": {
+                                          "TEXT": "Gravando enquanto houver presença no IR esquerdo…"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "native_microphone_record_while",
+                                      "id": "recorder_15",
+                                      "inputs": {
+                                        "CONDITION": {
+                                          "block": {
+                                            "type": "module_infrared",
+                                            "id": "recording_live_presence",
+                                            "fields": {
+                                              "ADDRESS": "infravermelho-8",
+                                              "CHANNEL": 0,
+                                              "SAMPLE_SOURCE": "live"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "variables_set",
+                                          "id": "recorder_17",
+                                          "fields": {
+                                            "VAR": {
+                                              "id": "gravado"
+                                            }
+                                          },
+                                          "inputs": {
+                                            "VALUE": {
+                                              "block": {
+                                                "type": "logic_boolean",
+                                                "id": "recorder_16",
+                                                "fields": {
+                                                  "BOOL": "TRUE"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "display_clear",
+                                              "id": "clear_before_recorder_19",
+                                              "fields": {
+                                                "SCOPE": "all",
+                                                "KEY": ""
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "display_show_text",
+                                                  "id": "recorder_19",
+                                                  "fields": {
+                                                    "POS": "center"
+                                                  },
+                                                  "inputs": {
+                                                    "TEXT": {
+                                                      "block": {
+                                                        "type": "text",
+                                                        "id": "recorder_18",
+                                                        "fields": {
+                                                          "TEXT": "Gravação pronta. Use o IR direito para ouvir."
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "variables_set",
+                                                      "id": "recorder_21",
+                                                      "fields": {
+                                                        "VAR": {
+                                                          "id": "ocupado"
+                                                        }
+                                                      },
+                                                      "inputs": {
+                                                        "VALUE": {
+                                                          "block": {
+                                                            "type": "logic_boolean",
+                                                            "id": "recorder_20",
+                                                            "fields": {
+                                                              "BOOL": "FALSE"
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x": 50,
+          "y": 390
+        },
+        {
+          "type": "event_when_ir_detected",
+          "id": "recorder_42",
+          "fields": {
+            "ADDRESS": "infravermelho-9",
+            "TRANSITION": "rising"
+          },
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "control_if",
+                "id": "recorder_41",
+                "inputs": {
+                  "COND": {
+                    "block": {
+                      "type": "logic_negate",
+                      "id": "recorder_40",
+                      "inputs": {
+                        "BOOL": {
+                          "block": {
+                            "type": "variables_get",
+                            "id": "recorder_39",
+                            "fields": {
+                              "VAR": {
+                                "id": "ocupado"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "DO": {
+                    "block": {
+                      "type": "control_if_else",
+                      "id": "recorder_34",
+                      "inputs": {
+                        "COND": {
+                          "block": {
+                            "type": "variables_get",
+                            "id": "recorder_31",
+                            "fields": {
+                              "VAR": {
+                                "id": "gravado"
+                              }
+                            }
+                          }
+                        },
+                        "DO": {
+                          "block": {
+                            "type": "variables_set",
+                            "id": "recorder_23",
+                            "fields": {
+                              "VAR": {
+                                "id": "ocupado"
+                              }
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "block": {
+                                  "type": "logic_boolean",
+                                  "id": "recorder_22",
+                                  "fields": {
+                                    "BOOL": "TRUE"
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "display_clear",
+                                "id": "clear_before_recorder_25",
+                                "fields": {
+                                  "SCOPE": "all",
+                                  "KEY": ""
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "display_show_text",
+                                    "id": "recorder_25",
+                                    "fields": {
+                                      "POS": "center"
+                                    },
+                                    "inputs": {
+                                      "TEXT": {
+                                        "block": {
+                                          "type": "text",
+                                          "id": "recorder_24",
+                                          "fields": {
+                                            "TEXT": "Reproduzindo a gravação…"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "native_speaker_play_recording",
+                                        "id": "recorder_26",
+                                        "next": {
+                                          "block": {
+                                            "type": "display_clear",
+                                            "id": "clear_before_recorder_28",
+                                            "fields": {
+                                              "SCOPE": "all",
+                                              "KEY": ""
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "display_show_text",
+                                                "id": "recorder_28",
+                                                "fields": {
+                                                  "POS": "center"
+                                                },
+                                                "inputs": {
+                                                  "TEXT": {
+                                                    "block": {
+                                                      "type": "text",
+                                                      "id": "recorder_27",
+                                                      "fields": {
+                                                        "TEXT": "Use o IR esquerdo para gravar novamente."
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "variables_set",
+                                                    "id": "recorder_30",
+                                                    "fields": {
+                                                      "VAR": {
+                                                        "id": "ocupado"
+                                                      }
+                                                    },
+                                                    "inputs": {
+                                                      "VALUE": {
+                                                        "block": {
+                                                          "type": "logic_boolean",
+                                                          "id": "recorder_29",
+                                                          "fields": {
+                                                            "BOOL": "FALSE"
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "ELSE": {
+                          "block": {
+                            "type": "display_clear",
+                            "id": "clear_before_recorder_33",
+                            "fields": {
+                              "SCOPE": "all",
+                              "KEY": ""
+                            },
+                            "next": {
+                              "block": {
+                                "type": "display_show_text",
+                                "id": "recorder_33",
+                                "fields": {
+                                  "POS": "center"
+                                },
+                                "inputs": {
+                                  "TEXT": {
+                                    "block": {
+                                      "type": "text",
+                                      "id": "recorder_32",
+                                      "fields": {
+                                        "TEXT": "Grave primeiro usando o IR esquerdo."
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x": 1070,
+          "y": 30
+        }
+      ]
+    },
+    "variables": [
+      {
+        "name": "gravado",
+        "id": "gravado"
+      },
+      {
+        "name": "ocupado",
+        "id": "ocupado"
+      }
+    ],
+    "moduleResources": {
+      "version": 1,
+      "key": "41e03a26-ef3d-4acb-87d4-216ad546d000",
+      "items": [
+        {
+          "id": "infravermelho-8",
+          "name": "IR esquerdo",
+          "kind": "infravermelho"
+        },
+        {
+          "id": "infravermelho-9",
+          "name": "IR direito",
+          "kind": "infravermelho"
+        }
+      ]
+    }
+  },
+  "generatedPython": "import asyncio\nimport json\nimport runtime.system as system\n\nasync def main():\n    await system.execute_program(json.loads(\"{\\\"version\\\":1,\\\"module_resources\\\":[{\\\"id\\\":\\\"infravermelho-8\\\",\\\"name\\\":\\\"IR esquerdo\\\",\\\"kind\\\":\\\"infravermelho\\\"},{\\\"id\\\":\\\"infravermelho-9\\\",\\\"name\\\":\\\"IR direito\\\",\\\"kind\\\":\\\"infravermelho\\\"}],\\\"module_mapping_key\\\":\\\"41e03a26-ef3d-4acb-87d4-216ad546d000\\\",\\\"variables\\\":[\\\"gravado\\\",\\\"ocupado\\\"],\\\"events\\\":[{\\\"event\\\":\\\"start\\\",\\\"block_id\\\":\\\"recorder_1\\\",\\\"body\\\":[{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"gravado\\\",\\\"value\\\":false,\\\"block_id\\\":\\\"recorder_3\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"ocupado\\\",\\\"value\\\":false,\\\"block_id\\\":\\\"recorder_5\\\"},{\\\"operation\\\":\\\"display.clear\\\",\\\"block_id\\\":\\\"clear_before_recorder_7\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":\\\"IR esquerdo: mantenha presença para gravar. IR direito: ouvir.\\\",\\\"block_id\\\":\\\"recorder_7\\\"}]},{\\\"block_id\\\":\\\"recorder_42\\\",\\\"body\\\":[{\\\"operation\\\":\\\"control.if\\\",\\\"condition\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"NOT\\\",\\\"values\\\":[{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"ocupado\\\",\\\"block_id\\\":\\\"recorder_39\\\"}],\\\"block_id\\\":\\\"recorder_40\\\"},\\\"body\\\":[{\\\"operation\\\":\\\"control.if\\\",\\\"condition\\\":{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"gravado\\\",\\\"block_id\\\":\\\"recorder_31\\\"},\\\"body\\\":[{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"ocupado\\\",\\\"value\\\":true,\\\"block_id\\\":\\\"recorder_23\\\"},{\\\"operation\\\":\\\"display.clear\\\",\\\"block_id\\\":\\\"clear_before_recorder_25\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":\\\"Reproduzindo a gravação…\\\",\\\"block_id\\\":\\\"recorder_25\\\"},{\\\"operation\\\":\\\"audio.play_recording\\\",\\\"block_id\\\":\\\"recorder_26\\\"},{\\\"operation\\\":\\\"display.clear\\\",\\\"block_id\\\":\\\"clear_before_recorder_28\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":\\\"Use o IR esquerdo para gravar novamente.\\\",\\\"block_id\\\":\\\"recorder_28\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"ocupado\\\",\\\"value\\\":false,\\\"block_id\\\":\\\"recorder_30\\\"}],\\\"otherwise\\\":[{\\\"operation\\\":\\\"display.clear\\\",\\\"block_id\\\":\\\"clear_before_recorder_33\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":\\\"Grave primeiro usando o IR esquerdo.\\\",\\\"block_id\\\":\\\"recorder_33\\\"}],\\\"block_id\\\":\\\"recorder_34\\\"}],\\\"otherwise\\\":[],\\\"block_id\\\":\\\"recorder_41\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0.05,\\\"hysteresis\\\":0,\\\"event\\\":\\\"detect\\\",\\\"transition\\\":\\\"rising\\\",\\\"sensor\\\":{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"infravermelho-9\\\",\\\"sensor\\\":\\\"infrared\\\",\\\"channel\\\":0}},{\\\"block_id\\\":\\\"recorder_38\\\",\\\"body\\\":[{\\\"operation\\\":\\\"control.if\\\",\\\"condition\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"NOT\\\",\\\"values\\\":[{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"ocupado\\\",\\\"block_id\\\":\\\"recorder_35\\\"}],\\\"block_id\\\":\\\"recorder_36\\\"},\\\"body\\\":[{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"ocupado\\\",\\\"value\\\":true,\\\"block_id\\\":\\\"recorder_9\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"gravado\\\",\\\"value\\\":false,\\\"block_id\\\":\\\"recorder_11\\\"},{\\\"operation\\\":\\\"display.clear\\\",\\\"block_id\\\":\\\"clear_before_recorder_13\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":\\\"Gravando enquanto houver presença no IR esquerdo…\\\",\\\"block_id\\\":\\\"recorder_13\\\"},{\\\"operation\\\":\\\"audio.capture_while\\\",\\\"condition\\\":{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"infravermelho-8\\\",\\\"sensor\\\":\\\"infrared\\\",\\\"channel\\\":0,\\\"block_id\\\":\\\"recording_live_presence\\\"},\\\"block_id\\\":\\\"recorder_15\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"gravado\\\",\\\"value\\\":true,\\\"block_id\\\":\\\"recorder_17\\\"},{\\\"operation\\\":\\\"display.clear\\\",\\\"block_id\\\":\\\"clear_before_recorder_19\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":\\\"Gravação pronta. Use o IR direito para ouvir.\\\",\\\"block_id\\\":\\\"recorder_19\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"ocupado\\\",\\\"value\\\":false,\\\"block_id\\\":\\\"recorder_21\\\"}],\\\"otherwise\\\":[],\\\"block_id\\\":\\\"recorder_37\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0.05,\\\"hysteresis\\\":0,\\\"event\\\":\\\"detect\\\",\\\"transition\\\":\\\"rising\\\",\\\"sensor\\\":{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"infravermelho-8\\\",\\\"sensor\\\":\\\"infrared\\\",\\\"channel\\\":0}}]}\"))\n\nasyncio.run(main())\n",
+  "targetRuntimeVersion": "0.1.0",
+  "notes": "EMITE SOM. Mantenha presença no IR8 (esquerdo) para gravar; ao afastar, a gravação termina. Uma nova presença no IR9 (direito) toca a última gravação uma vez. Novas presenças durante a reprodução são ignoradas: depois que terminar, afaste e aproxime novamente para ouvir. Durante a gravação, o comando de reprodução é ignorado. Uma nova gravação substitui a anterior. O áudio temporário é apagado ao encerrar ou parar o programa. Não exige importar arquivos. Pare pelo SPW.",
+  "assets": [],
+  "visionMode": "conventional"
+}

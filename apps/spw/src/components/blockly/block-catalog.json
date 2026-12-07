@@ -1,22 +1,3106 @@
 {
   "categories": [
-    { "id": "display", "name": "Tela", "colour": "#FF79C6" },
-    { "id": "sensors", "name": "Sensores", "colour": "#00BCD4" },
-    { "id": "devices", "name": "Dispositivos", "colour": "#FF5555" },
-    { "id": "events", "name": "Eventos", "colour": "#FFC107" },
-    { "id": "control", "name": "Controle", "colour": "#FF9800" }
+    {
+      "id": "display",
+      "name": "Tela",
+      "colour": "#E66BA8"
+    },
+    {
+      "id": "sensors",
+      "name": "Sensores",
+      "colour": "#009CB5"
+    },
+    {
+      "id": "events",
+      "name": "Eventos",
+      "colour": "#D5A500"
+    },
+    {
+      "id": "control",
+      "name": "Controle",
+      "colour": "#E58026"
+    },
+    {
+      "id": "ser_data",
+      "name": "Dados",
+      "colour": "#5574CB"
+    },
+    {
+      "id": "vision",
+      "name": "Visão",
+      "colour": "#21936C"
+    }
   ],
   "blocks": [
     {
-      "type": "module_temperature",
+      "type": "event_when_ir_detected",
+      "message0": "Quando %1 começar a detectar, %2 faça %3",
+      "icon": "infrared",
+      "category": "events",
+      "colour": "#D5A500",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "infravermelho"
+        },
+        {
+          "kind": "dropdown",
+          "name": "TRANSITION",
+          "options": [
+            [
+              "começar a detectar",
+              "rising"
+            ],
+            [
+              "deixar de detectar",
+              "falling"
+            ],
+            [
+              "mudar a detecção",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_loud_sound",
+      "message0": "Quando ouvir um som forte, faça %1",
+      "icon": "microphone",
+      "category": "events",
+      "colour": "#D5A500",
+      "args": [
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_light",
+      "message0": "Quando ficar %1 em %2 com limite de %3%, %4 faça %5",
+      "icon": "environment",
+      "category": "events",
+      "colour": "#D5A500",
+      "inputsInline": true,
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "LEVEL",
+          "options": [
+            [
+              "claro",
+              "bright"
+            ],
+            [
+              "escuro",
+              "dark"
+            ],
+            [
+              "mudar pelo menos",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "ambiental"
+        },
+        {
+          "kind": "value_number",
+          "name": "LIMIT"
+        },
+        {
+          "kind": "dropdown",
+          "name": "TRANSITION",
+          "options": [
+            [
+              "começar",
+              "rising"
+            ],
+            [
+              "parar",
+              "falling"
+            ],
+            [
+              "mudar",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_temperature",
+      "message0": "Quando a temperatura de %1 ficar %2 de %3 °C, %4 faça %5",
+      "icon": "environment",
+      "category": "events",
+      "colour": "#D5A500",
+      "inputsInline": true,
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "ambiental"
+        },
+        {
+          "kind": "dropdown",
+          "name": "COMPARE",
+          "options": [
+            [
+              "acima",
+              "above"
+            ],
+            [
+              "abaixo",
+              "below"
+            ],
+            [
+              "mudar pelo menos",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "LIMIT"
+        },
+        {
+          "kind": "dropdown",
+          "name": "TRANSITION",
+          "options": [
+            [
+              "começar",
+              "rising"
+            ],
+            [
+              "parar",
+              "falling"
+            ],
+            [
+              "mudar",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_humidity",
+      "message0": "Quando a umidade de %1 ficar %2 de %3%, %4 faça %5",
+      "icon": "environment",
+      "category": "events",
+      "colour": "#D5A500",
+      "inputsInline": true,
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "ambiental"
+        },
+        {
+          "kind": "dropdown",
+          "name": "COMPARE",
+          "options": [
+            [
+              "acima",
+              "above"
+            ],
+            [
+              "abaixo",
+              "below"
+            ],
+            [
+              "mudar pelo menos",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "LIMIT"
+        },
+        {
+          "kind": "dropdown",
+          "name": "TRANSITION",
+          "options": [
+            [
+              "começar",
+              "rising"
+            ],
+            [
+              "parar",
+              "falling"
+            ],
+            [
+              "mudar",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_tilted",
+      "message0": "Quando inclinar %1, faça %2",
+      "icon": "gyroscope",
+      "category": "events",
+      "colour": "#D5A500",
+      "inputsInline": true,
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "SIDE",
+          "options": [
+            [
+              "para frente",
+              "forward"
+            ],
+            [
+              "para trás",
+              "backward"
+            ],
+            [
+              "à esquerda",
+              "left"
+            ],
+            [
+              "à direita",
+              "right"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_turning",
+      "message0": "Quando girar %1, faça %2",
+      "icon": "gyroscope",
+      "category": "events",
+      "colour": "#D5A500",
+      "inputsInline": true,
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "SIDE",
+          "options": [
+            [
+              "à esquerda",
+              "left"
+            ],
+            [
+              "à direita",
+              "right"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_vision_object",
+      "message0": "Quando a câmera detectar %1, faça %2",
+      "icon": "camera",
+      "category": "events",
+      "colour": "#D5A500",
+      "visionCapability": "vision.object_detection",
+      "inputsInline": false,
+      "args": [
+        {
+          "kind": "vision_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_classified",
+      "message0": "Quando a região central parecer %1, %2 faça %3",
+      "icon": "camera",
+      "category": "events",
+      "colour": "#D5A500",
+      "visionCapability": "vision.classification",
+      "args": [
+        {
+          "kind": "value_string",
+          "name": "TARGET"
+        },
+        {
+          "kind": "dropdown",
+          "name": "TRANSITION",
+          "options": [
+            [
+              "começar",
+              "rising"
+            ],
+            [
+              "parar",
+              "falling"
+            ],
+            [
+              "mudar",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_segment_area",
+      "message0": "Quando %1 ocupar mais de %2% da imagem, %3 faça %4",
+      "icon": "camera",
+      "category": "events",
+      "colour": "#D5A500",
+      "visionCapability": "vision.segmentation",
+      "args": [
+        {
+          "kind": "voc_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "value_number",
+          "name": "LIMIT"
+        },
+        {
+          "kind": "dropdown",
+          "name": "TRANSITION",
+          "options": [
+            [
+              "começar",
+              "rising"
+            ],
+            [
+              "parar",
+              "falling"
+            ],
+            [
+              "mudar",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_pose",
+      "message0": "Quando detectar pose de pessoa, %1 faça %2",
+      "icon": "camera",
+      "category": "events",
+      "colour": "#D5A500",
+      "visionCapability": "vision.pose_estimation",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "TRANSITION",
+          "options": [
+            [
+              "começar",
+              "rising"
+            ],
+            [
+              "parar",
+              "falling"
+            ],
+            [
+              "mudar",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_gesture",
+      "message0": "Quando detectar %1, %2 faça %3",
+      "icon": "camera",
+      "category": "events",
+      "colour": "#D5A500",
+      "visionCapability": "vision.pose_estimation",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "GESTURE",
+          "options": [
+            [
+              "mão esquerda levantada",
+              "left_hand_up"
+            ],
+            [
+              "mão direita levantada",
+              "right_hand_up"
+            ],
+            [
+              "duas mãos levantadas",
+              "both_hands_up"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "TRANSITION",
+          "options": [
+            [
+              "começar",
+              "rising"
+            ],
+            [
+              "parar",
+              "falling"
+            ],
+            [
+              "mudar",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_track_region",
+      "message0": "Quando %1 %2 região X %3% Y %4% largura %5% altura %6%, faça %7",
+      "icon": "camera",
+      "category": "events",
+      "colour": "#D5A500",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "vision_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "entrar na",
+              "entered"
+            ],
+            [
+              "sair da",
+              "exited"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "X"
+        },
+        {
+          "kind": "value_number",
+          "name": "Y"
+        },
+        {
+          "kind": "value_number",
+          "name": "WIDTH"
+        },
+        {
+          "kind": "value_number",
+          "name": "HEIGHT"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "inputsInline": true,
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_color",
+      "message0": "Quando aparecer a cor %1, %2 faça %3",
+      "icon": "camera",
+      "category": "events",
+      "colour": "#D5A500",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "TARGET",
+          "options": [
+            [
+              "vermelha",
+              "red"
+            ],
+            [
+              "verde",
+              "green"
+            ],
+            [
+              "azul",
+              "blue"
+            ],
+            [
+              "amarela",
+              "yellow"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "TRANSITION",
+          "options": [
+            [
+              "começar",
+              "rising"
+            ],
+            [
+              "parar",
+              "falling"
+            ],
+            [
+              "mudar",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "event_when_motion",
+      "message0": "Quando houver movimento na câmera, %1 faça %2",
+      "icon": "camera",
+      "category": "events",
+      "colour": "#D5A500",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "TRANSITION",
+          "options": [
+            [
+              "começar",
+              "rising"
+            ],
+            [
+              "parar",
+              "falling"
+            ],
+            [
+              "mudar",
+              "change"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "shape": "hat",
+      "runtime": null
+    },
+    {
+      "type": "learning_camera_sees",
+      "message0": "A câmera vê %1?",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "value_string",
+          "name": "OBJECT"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "learning",
+        "alias": "learning",
+        "call": "camera_sees({OBJECT})"
+      },
+      "outputType": "Boolean",
+      "legacy": true
+    },
+    {
+      "type": "learning_camera_count",
+      "message0": "Quantos objetos %1 a câmera vê?",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "value_string",
+          "name": "OBJECT"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "learning",
+        "alias": "learning",
+        "call": "count_objects({OBJECT})"
+      },
+      "outputType": "Number",
+      "legacy": true
+    },
+    {
+      "type": "vision_object_sees",
+      "message0": "A câmera detecta %1? modo %2 expressão %3",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "vision_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "dropdown",
+          "name": "LABEL_MODE",
+          "options": [
+            [
+              "classe",
+              "class"
+            ],
+            [
+              "expressão",
+              "expression"
+            ]
+          ]
+        },
+        {
+          "kind": "value_string",
+          "name": "OBJECT"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.objects",
+        "alias": "vision_objects",
+        "call": "sees_label({OBJECT_LABEL})"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "vision_object_count",
+      "message0": "Quantidade de %1 na câmera modo %2 expressão %3",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "vision_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "dropdown",
+          "name": "LABEL_MODE",
+          "options": [
+            [
+              "classe",
+              "class"
+            ],
+            [
+              "expressão",
+              "expression"
+            ]
+          ]
+        },
+        {
+          "kind": "value_string",
+          "name": "OBJECT"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.objects",
+        "alias": "vision_objects",
+        "call": "count_label({OBJECT_LABEL})"
+      },
+      "outputType": "Number"
+    },
+    {
+      "type": "vision_object_position",
+      "message0": "Posição %1 de %2 (%3)",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "AXIS",
+          "options": [
+            [
+              "X (%)",
+              "x"
+            ],
+            [
+              "Y (%)",
+              "y"
+            ]
+          ]
+        },
+        {
+          "kind": "vision_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "dropdown",
+          "name": "SELECT",
+          "options": [
+            [
+              "maior confiança",
+              "best"
+            ],
+            [
+              "maior área",
+              "largest"
+            ],
+            [
+              "mais ao centro",
+              "center"
+            ],
+            [
+              "primeiro",
+              "first"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.objects",
+        "alias": "vision_objects",
+        "call": "metric_label({CLASS}, {SELECT}, {AXIS})"
+      },
+      "outputType": "Number",
+      "legacy": true
+    },
+    {
+      "type": "vision_object_confidence",
+      "message0": "Objeto %1: %2 (%3)",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "vision_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "confiança (%)",
+              "confidence"
+            ],
+            [
+              "X (%)",
+              "x"
+            ],
+            [
+              "Y (%)",
+              "y"
+            ],
+            [
+              "área (%)",
+              "area"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "SELECT",
+          "options": [
+            [
+              "maior confiança",
+              "best"
+            ],
+            [
+              "maior área",
+              "largest"
+            ],
+            [
+              "mais ao centro",
+              "center"
+            ],
+            [
+              "primeiro",
+              "first"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.objects",
+        "alias": "vision_objects",
+        "call": "metric_label({CLASS}, {SELECT}, {METRIC})"
+      },
+      "outputType": "Number"
+    },
+    {
+      "type": "vision_object_area",
+      "message0": "Área ocupada por %1 (%2) (%)",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "vision_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "dropdown",
+          "name": "SELECT",
+          "options": [
+            [
+              "maior confiança",
+              "best"
+            ],
+            [
+              "maior área",
+              "largest"
+            ],
+            [
+              "mais ao centro",
+              "center"
+            ],
+            [
+              "primeiro",
+              "first"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.objects",
+        "alias": "vision_objects",
+        "call": "metric_label({CLASS}, {SELECT}, \"area\")"
+      },
+      "outputType": "Number",
+      "legacy": true
+    },
+    {
+      "type": "vision_object_list",
+      "message0": "Lista de objetos detectados (confiança mín. %1%)",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "value_number",
+          "name": "MIN_CONF"
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.objects",
+        "alias": "vision_objects",
+        "call": "list_from_camera({MIN_CONF})"
+      },
+      "outputType": "Array"
+    },
+    {
+      "type": "vision_classify_region",
+      "message0": "Classificar região X %1% Y %2% largura %3% altura %4%",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.classification",
+      "args": [
+        {
+          "kind": "value_number",
+          "name": "X"
+        },
+        {
+          "kind": "value_number",
+          "name": "Y"
+        },
+        {
+          "kind": "value_number",
+          "name": "WIDTH"
+        },
+        {
+          "kind": "value_number",
+          "name": "HEIGHT"
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.classification",
+        "alias": "vision_classification",
+        "call": "top_region({X}, {Y}, {WIDTH}, {HEIGHT})"
+      },
+      "outputType": "String"
+    },
+    {
+      "type": "vision_class_top",
+      "message0": "Classificação: %1 classe %2 quantidade %3",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.classification",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "classe principal",
+              "top_label"
+            ],
+            [
+              "confiança principal (%)",
+              "top_confidence"
+            ],
+            [
+              "confiança da classe (%)",
+              "class_confidence"
+            ],
+            [
+              "lista de classes",
+              "top_labels"
+            ]
+          ]
+        },
+        {
+          "kind": "value_string",
+          "name": "TARGET"
+        },
+        {
+          "kind": "value_number",
+          "name": "COUNT"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.classification",
+        "alias": "vision_classification",
+        "call": "metric_region({METRIC}, {TARGET}, int({COUNT}))"
+      }
+    },
+    {
+      "type": "vision_class_top_confidence",
+      "message0": "Confiança da classe principal (%)",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.classification",
+      "args": [],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.classification",
+        "alias": "vision_classification",
+        "call": "metric_region(\"top_confidence\")"
+      },
+      "outputType": "Number",
+      "legacy": true
+    },
+    {
+      "type": "vision_class_matches",
+      "message0": "Região central parece %1?",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.classification",
+      "args": [
+        {
+          "kind": "value_string",
+          "name": "TARGET"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.classification",
+        "alias": "vision_classification",
+        "call": "metric_region(\"matches\", {TARGET})"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "vision_class_confidence",
+      "message0": "Confiança de %1 entre as 5 principais (%)",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.classification",
+      "args": [
+        {
+          "kind": "value_string",
+          "name": "TARGET"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.classification",
+        "alias": "vision_classification",
+        "call": "metric_region(\"class_confidence\", {TARGET})"
+      },
+      "outputType": "Number",
+      "legacy": true
+    },
+    {
+      "type": "vision_class_top_list",
+      "message0": "Lista das %1 classes principais (máx. 5)",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.classification",
+      "args": [
+        {
+          "kind": "value_number",
+          "name": "COUNT"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.classification",
+        "alias": "vision_classification",
+        "call": "metric_region(\"top_labels\", count=int({COUNT}))"
+      },
+      "outputType": "Array",
+      "legacy": true
+    },
+    {
+      "type": "vision_imagenet_class",
+      "message0": "Buscar classe %1 escolher %2",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.classification",
+      "args": [
+        {
+          "kind": "imagenet_search",
+          "name": "SEARCH"
+        },
+        {
+          "kind": "imagenet_class",
+          "name": "CLASS"
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": null,
+      "outputType": "String"
+    },
+    {
+      "type": "vision_segment_present",
+      "message0": "A segmentação encontra %1?",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.segmentation",
+      "args": [
+        {
+          "kind": "voc_class",
+          "name": "CLASS"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.segmentation",
+        "alias": "vision_segmentation",
+        "call": "metric(int({CLASS}), \"present\")"
+      },
+      "outputType": "Boolean",
+      "legacy": true
+    },
+    {
+      "type": "vision_segment_metric",
+      "message0": "Segmentação de %1: %2",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.segmentation",
+      "args": [
+        {
+          "kind": "voc_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "área (%)",
+              "area_percent"
+            ],
+            [
+              "área (px²)",
+              "area_px"
+            ],
+            [
+              "centro X (%)",
+              "x"
+            ],
+            [
+              "centro Y (%)",
+              "y"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.segmentation",
+        "alias": "vision_segmentation",
+        "call": "metric(int({CLASS}), {METRIC})"
+      },
+      "outputType": "Number",
+      "legacy": true
+    },
+    {
+      "type": "vision_segment_dominant",
+      "message0": "Classe mais presente na segmentação",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.segmentation",
+      "args": [],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.segmentation",
+        "alias": "vision_segmentation",
+        "call": "dominant()"
+      },
+      "outputType": "String"
+    },
+    {
+      "type": "vision_segment_region",
+      "message0": "Segmentação de %1 na região X %2% Y %3% largura %4% altura %5%: %6",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.segmentation",
+      "args": [
+        {
+          "kind": "voc_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "value_number",
+          "name": "X"
+        },
+        {
+          "kind": "value_number",
+          "name": "Y"
+        },
+        {
+          "kind": "value_number",
+          "name": "WIDTH"
+        },
+        {
+          "kind": "value_number",
+          "name": "HEIGHT"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "área da região (%)",
+              "area_percent"
+            ],
+            [
+              "área (px²)",
+              "area_px"
+            ],
+            [
+              "centro X (%)",
+              "x"
+            ],
+            [
+              "centro Y (%)",
+              "y"
+            ],
+            [
+              "presente?",
+              "present"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.segmentation",
+        "alias": "vision_segmentation",
+        "call": "metric(int({CLASS}), {METRIC}, ({X}, {Y}, {WIDTH}, {HEIGHT}))"
+      }
+    },
+    {
+      "type": "vision_pose_count",
+      "message0": "Pessoas com pose detectada",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.pose_estimation",
+      "args": [],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.poses",
+        "alias": "vision_poses",
+        "call": "metric(\"count\")"
+      },
+      "outputType": "Number"
+    },
+    {
+      "type": "vision_pose_point",
+      "message0": "Ponto corporal %1: %2",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.pose_estimation",
+      "args": [
+        {
+          "kind": "pose_point",
+          "name": "POINT"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "X (%)",
+              "x"
+            ],
+            [
+              "Y (%)",
+              "y"
+            ],
+            [
+              "confiança (%)",
+              "confidence"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.poses",
+        "alias": "vision_poses",
+        "call": "metric({METRIC}, int({POINT}))"
+      },
+      "outputType": "Number"
+    },
+    {
+      "type": "vision_pose_angle",
+      "message0": "Ângulo de pose %1–%2–%3 (graus)",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.pose_estimation",
+      "args": [
+        {
+          "kind": "pose_point",
+          "name": "POINT"
+        },
+        {
+          "kind": "pose_point",
+          "name": "POINT_B"
+        },
+        {
+          "kind": "pose_point",
+          "name": "POINT_C"
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.poses",
+        "alias": "vision_poses",
+        "call": "metric(\"angle\", int({POINT}), int({POINT_B}), int({POINT_C}))"
+      },
+      "outputType": "Number"
+    },
+    {
+      "type": "vision_pose_gesture",
+      "message0": "Gesto %1 detectado?",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.pose_estimation",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "GESTURE",
+          "options": [
+            [
+              "mão esquerda levantada",
+              "left_hand_up"
+            ],
+            [
+              "mão direita levantada",
+              "right_hand_up"
+            ],
+            [
+              "duas mãos levantadas",
+              "both_hands_up"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.poses",
+        "alias": "vision_poses",
+        "call": "metric(\"gesture\", gesture={GESTURE})"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "vision_pose_movement_count",
+      "message0": "Quantidade de movimentos: %1",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.pose_estimation",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "GESTURE",
+          "options": [
+            [
+              "levantar mão esquerda",
+              "left_hand_up"
+            ],
+            [
+              "levantar mão direita",
+              "right_hand_up"
+            ],
+            [
+              "levantar as duas mãos",
+              "both_hands_up"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.poses",
+        "alias": "vision_poses",
+        "call": "metric(\"movement_count\", gesture={GESTURE})"
+      },
+      "outputType": "Number"
+    },
+    {
+      "type": "vision_code_text",
+      "message0": "Código %1: %2",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "KIND",
+          "options": [
+            [
+              "QR",
+              "qr"
+            ],
+            [
+              "código de barras",
+              "barcode"
+            ],
+            [
+              "ArUco 4×4",
+              "aruco"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "texto",
+              "text"
+            ],
+            [
+              "quantidade",
+              "count"
+            ],
+            [
+              "X (%)",
+              "x"
+            ],
+            [
+              "Y (%)",
+              "y"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.codes",
+        "alias": "vision_codes",
+        "call": "read({KIND}, {METRIC})"
+      }
+    },
+    {
+      "type": "vision_code_count",
+      "message0": "Quantidade de %1 lidos",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "KIND",
+          "options": [
+            [
+              "QR",
+              "qr"
+            ],
+            [
+              "código de barras",
+              "barcode"
+            ],
+            [
+              "ArUco 4×4",
+              "aruco"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.codes",
+        "alias": "vision_codes",
+        "call": "read({KIND}, \"count\")"
+      },
+      "outputType": "Number",
+      "legacy": true
+    },
+    {
+      "type": "vision_code_position",
+      "message0": "Posição %1 (%) do primeiro %2",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "AXIS",
+          "options": [
+            [
+              "X",
+              "x"
+            ],
+            [
+              "Y",
+              "y"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "KIND",
+          "options": [
+            [
+              "QR",
+              "qr"
+            ],
+            [
+              "código de barras",
+              "barcode"
+            ],
+            [
+              "ArUco 4×4",
+              "aruco"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.codes",
+        "alias": "vision_codes",
+        "call": "read({KIND}, {AXIS})"
+      },
+      "outputType": "Number",
+      "legacy": true
+    },
+    {
+      "type": "vision_track_metric",
+      "message0": "Rastro de %1: %2",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "vision_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "ID temporário",
+              "id"
+            ],
+            [
+              "deslocamento X (%)",
+              "dx"
+            ],
+            [
+              "deslocamento Y (%)",
+              "dy"
+            ],
+            [
+              "velocidade (%/s)",
+              "speed"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.tracking",
+        "alias": "vision_tracking",
+        "call": "metric({CLASS}, {METRIC})"
+      },
+      "outputType": "Number"
+    },
+    {
+      "type": "vision_track_region",
+      "message0": "%1 %2 região X %3% Y %4% largura %5% altura %6%?",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.object_detection",
+      "args": [
+        {
+          "kind": "vision_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "entrou na",
+              "entered"
+            ],
+            [
+              "saiu da",
+              "exited"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "X"
+        },
+        {
+          "kind": "value_number",
+          "name": "Y"
+        },
+        {
+          "kind": "value_number",
+          "name": "WIDTH"
+        },
+        {
+          "kind": "value_number",
+          "name": "HEIGHT"
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.tracking",
+        "alias": "vision_tracking",
+        "call": "metric({CLASS}, {METRIC}, ({X}, {Y}, {WIDTH}, {HEIGHT}))"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "vision_color_region",
+      "message0": "Cor %1 na região X %2% Y %3% largura %4% altura %5%: %6",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "TARGET",
+          "options": [
+            [
+              "vermelha",
+              "red"
+            ],
+            [
+              "verde",
+              "green"
+            ],
+            [
+              "azul",
+              "blue"
+            ],
+            [
+              "amarela",
+              "yellow"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "X"
+        },
+        {
+          "kind": "value_number",
+          "name": "Y"
+        },
+        {
+          "kind": "value_number",
+          "name": "WIDTH"
+        },
+        {
+          "kind": "value_number",
+          "name": "HEIGHT"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "área (%)",
+              "area"
+            ],
+            [
+              "centro X (%)",
+              "x"
+            ],
+            [
+              "centro Y (%)",
+              "y"
+            ],
+            [
+              "presente?",
+              "present"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.conventional",
+        "alias": "vision_conventional",
+        "call": "measure(\"color\", {METRIC}, {TARGET}, ({X}, {Y}, {WIDTH}, {HEIGHT}))"
+      }
+    },
+    {
+      "type": "vision_line_region",
+      "message0": "Linha %1 limiar %2 na região X %3% Y %4% largura %5% altura %6%: %7",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "POLARITY",
+          "options": [
+            [
+              "escura",
+              "dark"
+            ],
+            [
+              "clara",
+              "light"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "THRESHOLD"
+        },
+        {
+          "kind": "value_number",
+          "name": "X"
+        },
+        {
+          "kind": "value_number",
+          "name": "Y"
+        },
+        {
+          "kind": "value_number",
+          "name": "WIDTH"
+        },
+        {
+          "kind": "value_number",
+          "name": "HEIGHT"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "desvio X (%)",
+              "offset"
+            ],
+            [
+              "área (%)",
+              "area"
+            ],
+            [
+              "centro X (%)",
+              "x"
+            ],
+            [
+              "presente?",
+              "present"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.conventional",
+        "alias": "vision_conventional",
+        "call": "measure(\"line\", {METRIC}, {POLARITY} + \":\" + str(int({THRESHOLD})), ({X}, {Y}, {WIDTH}, {HEIGHT}))"
+      }
+    },
+    {
+      "type": "vision_color_present",
+      "message0": "A câmera vê a cor %1?",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "TARGET",
+          "options": [
+            [
+              "vermelha",
+              "red"
+            ],
+            [
+              "verde",
+              "green"
+            ],
+            [
+              "azul",
+              "blue"
+            ],
+            [
+              "amarela",
+              "yellow"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.conventional",
+        "alias": "vision_conventional",
+        "call": "measure(\"color\", \"present\", {TARGET})"
+      },
+      "outputType": "Boolean",
+      "legacy": true
+    },
+    {
+      "type": "vision_color_metric",
+      "message0": "Cor %1: %2",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "TARGET",
+          "options": [
+            [
+              "vermelha",
+              "red"
+            ],
+            [
+              "verde",
+              "green"
+            ],
+            [
+              "azul",
+              "blue"
+            ],
+            [
+              "amarela",
+              "yellow"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "área (%)",
+              "area"
+            ],
+            [
+              "centro X (%)",
+              "x"
+            ],
+            [
+              "centro Y (%)",
+              "y"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.conventional",
+        "alias": "vision_conventional",
+        "call": "measure(\"color\", {METRIC}, {TARGET})"
+      },
+      "outputType": "Number",
+      "legacy": true
+    },
+    {
+      "type": "vision_line_present",
+      "message0": "A câmera vê uma linha escura?",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.conventional",
+        "alias": "vision_conventional",
+        "call": "measure(\"line\", \"present\", \"90\", (0, 60, 100, 40))"
+      },
+      "outputType": "Boolean",
+      "legacy": true
+    },
+    {
+      "type": "vision_line_offset",
+      "message0": "Desvio da linha escura (%)",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.conventional",
+        "alias": "vision_conventional",
+        "call": "measure(\"line\", \"offset\", \"90\", (0, 60, 100, 40))"
+      },
+      "outputType": "Number",
+      "legacy": true
+    },
+    {
+      "type": "vision_shape_present",
+      "message0": "A câmera vê %1?",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "TARGET",
+          "options": [
+            [
+              "círculo",
+              "circle"
+            ],
+            [
+              "retângulo",
+              "rectangle"
+            ],
+            [
+              "triângulo",
+              "triangle"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.conventional",
+        "alias": "vision_conventional",
+        "call": "measure(\"shape\", \"present\", {TARGET})"
+      },
+      "outputType": "Boolean",
+      "legacy": true
+    },
+    {
+      "type": "vision_shape_metric",
+      "message0": "Forma %1: %2",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "TARGET",
+          "options": [
+            [
+              "círculo",
+              "circle"
+            ],
+            [
+              "retângulo",
+              "rectangle"
+            ],
+            [
+              "triângulo",
+              "triangle"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "quantidade",
+              "count"
+            ],
+            [
+              "maior área (%)",
+              "area"
+            ],
+            [
+              "centro X (%)",
+              "x"
+            ],
+            [
+              "centro Y (%)",
+              "y"
+            ],
+            [
+              "presente?",
+              "present"
+            ]
+          ]
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "vision.conventional",
+        "alias": "vision_conventional",
+        "call": "measure(\"shape\", {METRIC}, {TARGET})"
+      }
+    },
+    {
+      "type": "vision_motion_present",
+      "message0": "Há movimento na câmera?",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.conventional",
+        "alias": "vision_conventional",
+        "call": "measure(\"motion\", \"present\")"
+      },
+      "outputType": "Boolean",
+      "legacy": true
+    },
+    {
+      "type": "vision_motion_intensity",
+      "message0": "Movimento: %1",
+      "icon": "camera",
+      "category": "vision",
+      "colour": "#21936C",
+      "visionCapability": "vision.conventional",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "intensidade (%)",
+              "intensity"
+            ],
+            [
+              "presente?",
+              "present"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "vision.conventional",
+        "alias": "vision_conventional",
+        "call": "measure(\"motion\", {METRIC})"
+      }
+    },
+    {
+      "type": "learning_play_note",
+      "message0": "Som %1 nota %2 por %3 segundos",
+      "icon": "speaker",
+      "category": "control",
+      "colour": "#E58026",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "MODE",
+          "options": [
+            [
+              "nota",
+              "note"
+            ],
+            [
+              "tom de teste",
+              "test"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "NOTE",
+          "options": [
+            [
+              "Dó",
+              "C"
+            ],
+            [
+              "Ré",
+              "D"
+            ],
+            [
+              "Mi",
+              "E"
+            ],
+            [
+              "Fá",
+              "F"
+            ],
+            [
+              "Sol",
+              "G"
+            ],
+            [
+              "Lá",
+              "A"
+            ],
+            [
+              "Si",
+              "B"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "SECONDS"
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "learning",
+        "alias": "learning",
+        "call": "play_sound_mode({MODE}, {NOTE}, {SECONDS})"
+      }
+    },
+    {
+      "type": "learning_stop_sound",
+      "message0": "Pare o som",
+      "icon": "speaker",
+      "category": "control",
+      "colour": "#E58026",
+      "args": [],
+      "shape": "statement",
+      "runtime": {
+        "import": "learning",
+        "alias": "learning",
+        "call": "stop_sound()"
+      }
+    },
+    {
+      "type": "learning_tilt",
       "category": "sensors",
-      "colour": "#00BCD4",
-      "message0": "temperatura do modulo %1",
-      "args": [{ "kind": "module_address", "name": "ADDRESS", "moduleKind": "environment" }],
+      "colour": "#009CB5",
+      "icon": "gyroscope",
+      "message0": "Está inclinado %1?",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "SIDE",
+          "options": [
+            [
+              "para frente",
+              "forward"
+            ],
+            [
+              "para trás",
+              "backward"
+            ],
+            [
+              "à esquerda",
+              "left"
+            ],
+            [
+              "à direita",
+              "right"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "alias": "learning",
+        "call": "tilted({SIDE})",
+        "import": "learning"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "learning_turning",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "gyroscope",
+      "message0": "Está girando %1?",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "SIDE",
+          "options": [
+            [
+              "à esquerda",
+              "left"
+            ],
+            [
+              "à direita",
+              "right"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "alias": "learning",
+        "call": "turning({SIDE})",
+        "import": "learning"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "learning_mark_heading",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "gyroscope",
+      "message0": "Marcar direção atual",
+      "args": [],
+      "shape": "statement",
+      "runtime": {
+        "alias": "learning",
+        "call": "mark_heading()",
+        "import": "learning"
+      }
+    },
+    {
+      "type": "learning_turned",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "gyroscope",
+      "message0": "Virou %1 pelo menos %2 desde a marca?",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "SIDE",
+          "options": [
+            [
+              "à esquerda",
+              "left"
+            ],
+            [
+              "à direita",
+              "right"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "ANGLE",
+          "options": [
+            [
+              "¼ de volta",
+              "90"
+            ],
+            [
+              "½ volta",
+              "180"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "alias": "learning",
+        "call": "turned({SIDE}, {ANGLE})",
+        "import": "learning"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "learning_light",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "environment",
+      "message0": "Está %1 em %2 com limite de %3%?",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "LEVEL",
+          "options": [
+            [
+              "claro",
+              "bright"
+            ],
+            [
+              "escuro",
+              "dark"
+            ]
+          ]
+        },
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "ambiental"
+        },
+        {
+          "kind": "value_number",
+          "name": "LIMIT"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "alias": "learning",
+        "call": "light({ADDRESS}, {LEVEL}, {LIMIT})",
+        "import": "learning"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "learning_temperature",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "environment",
+      "message0": "Temperatura de %1 está %2 de %3 °C?",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "ambiental"
+        },
+        {
+          "kind": "dropdown",
+          "name": "COMPARE",
+          "options": [
+            [
+              "acima",
+              "above"
+            ],
+            [
+              "abaixo",
+              "below"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "LIMIT"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "alias": "learning",
+        "call": "temperature({ADDRESS}, {COMPARE}, {LIMIT})",
+        "import": "learning"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "learning_humidity",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "environment",
+      "message0": "Umidade de %1 está %2 de %3%?",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "ambiental"
+        },
+        {
+          "kind": "dropdown",
+          "name": "COMPARE",
+          "options": [
+            [
+              "acima",
+              "above"
+            ],
+            [
+              "abaixo",
+              "below"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "LIMIT"
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "alias": "learning",
+        "call": "humidity({ADDRESS}, {COMPARE}, {LIMIT})",
+        "import": "learning"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "learning_stepper_turn",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "stepper",
+      "message0": "Gire %1 %2 no sentido %3",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "motor_de_passo"
+        },
+        {
+          "kind": "dropdown",
+          "name": "ANGLE",
+          "options": [
+            [
+              "¼ de volta",
+              "90"
+            ],
+            [
+              "½ volta",
+              "180"
+            ],
+            [
+              "1 volta",
+              "360"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "SENSE",
+          "options": [
+            [
+              "horário",
+              "clockwise"
+            ],
+            [
+              "anti-horário",
+              "counterclockwise"
+            ]
+          ]
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "alias": "learning",
+        "call": "stepper_turn({ADDRESS}, {ANGLE}, {SENSE}, {STEPS_PER_TURN})",
+        "import": "learning"
+      },
+      "legacy": true
+    },
+    {
+      "type": "learning_stepper_degrees",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "stepper",
+      "message0": "Gire %1 %2° no sentido %3",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "motor_de_passo"
+        },
+        {
+          "kind": "value_number",
+          "name": "ANGLE"
+        },
+        {
+          "kind": "dropdown",
+          "name": "SENSE",
+          "options": [
+            [
+              "horário",
+              "clockwise"
+            ],
+            [
+              "anti-horário",
+              "counterclockwise"
+            ]
+          ]
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "alias": "learning",
+        "call": "stepper_turn({ADDRESS}, {ANGLE}, {SENSE}, {STEPS_PER_TURN})",
+        "import": "learning"
+      },
+      "legacy": true
+    },
+    {
+      "type": "learning_servo",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "servo",
+      "message0": "Mova %1 para %2",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "servomotor"
+        },
+        {
+          "kind": "dropdown",
+          "name": "SIDE",
+          "options": [
+            [
+              "esquerda",
+              "left"
+            ],
+            [
+              "centro",
+              "center"
+            ],
+            [
+              "direita",
+              "right"
+            ]
+          ]
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "alias": "learning",
+        "call": "servo_position({ADDRESS}, {SIDE}, {SERVO_ANGLE})",
+        "import": "learning"
+      },
+      "legacy": true
+    },
+    {
+      "type": "learning_sound",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "microphone",
+      "message0": "O som captado foi %1?",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "LEVEL",
+          "options": [
+            [
+              "forte",
+              "loud"
+            ],
+            [
+              "fraco",
+              "quiet"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "alias": "learning",
+        "call": "sound({LEVEL})",
+        "import": "learning"
+      },
+      "outputType": "Boolean"
+    },
+    {
+      "type": "native_imu_orientation",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "gyroscope",
+      "message0": "Inclinação %1 em graus",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "SENSOR",
+          "options": [
+            [
+              "esquerda/direita",
+              "roll_deg"
+            ],
+            [
+              "frente/trás",
+              "pitch_deg"
+            ]
+          ]
+        }
+      ],
       "shape": "value",
       "outputType": "Number",
       "runtime": {
-        "import": "sensors.environment",
+        "import": "native.imu",
+        "alias": "imu",
+        "call": "get_value({SENSOR})"
+      }
+    },
+    {
+      "type": "native_imu_acceleration",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "gyroscope",
+      "message0": "Aceleração no eixo %1 (m/s²)",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "AXIS",
+          "options": [
+            [
+              "X",
+              "0"
+            ],
+            [
+              "Y",
+              "1"
+            ],
+            [
+              "Z",
+              "2"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "outputType": "Number",
+      "runtime": {
+        "import": "native.imu",
+        "alias": "imu",
+        "call": "get_value(\"acceleration_m_s2\", int({AXIS}))"
+      }
+    },
+    {
+      "type": "native_imu_gyroscope",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "gyroscope",
+      "message0": "Velocidade de giro no eixo %1 (°/s)",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "AXIS",
+          "options": [
+            [
+              "X",
+              "0"
+            ],
+            [
+              "Y",
+              "1"
+            ],
+            [
+              "Z",
+              "2"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "outputType": "Number",
+      "runtime": {
+        "import": "native.imu",
+        "alias": "imu",
+        "call": "get_value(\"gyroscope_deg_s\", int({AXIS}))"
+      }
+    },
+    {
+      "type": "native_microphone_peak",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "microphone",
+      "message0": "Pico da última gravação do microfone",
+      "args": [],
+      "shape": "value",
+      "outputType": "Number",
+      "runtime": {
+        "import": "native.microphone",
+        "alias": "microphone",
+        "call": "peak()"
+      }
+    },
+    {
+      "type": "native_microphone_capture",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "microphone",
+      "message0": "Gravar áudio temporário por %1 segundos",
+      "args": [
+        {
+          "kind": "value_number",
+          "name": "SECONDS"
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "native.microphone",
+        "alias": "microphone",
+        "call": "record({SECONDS})"
+      }
+    },
+    {
+      "type": "native_microphone_record_while",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "microphone",
+      "message0": "Gravar áudio temporário enquanto %1",
+      "args": [
+        {
+          "kind": "value_boolean",
+          "name": "CONDITION"
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "native.microphone",
+        "alias": "microphone",
+        "call": "record_while(lambda: {CONDITION})"
+      }
+    },
+    {
+      "type": "native_speaker_play_recording",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "speaker",
+      "message0": "Tocar áudio gravado nesta execução",
+      "args": [],
+      "shape": "statement",
+      "runtime": {
+        "import": "native.microphone",
+        "alias": "microphone",
+        "call": "play_recording()"
+      }
+    },
+    {
+      "type": "native_speaker_play",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "speaker",
+      "message0": "Tocar som %1 Até parar %2",
+      "args": [
+        {
+          "kind": "asset_file",
+          "name": "FILE",
+          "assetKind": "audio"
+        },
+        {
+          "kind": "checkbox",
+          "name": "LOOP",
+          "checked": false
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "native.speaker",
+        "alias": "speaker",
+        "call": "play_file({FILE}, loop={LOOP})",
+        "boolFields": [
+          "LOOP"
+        ]
+      }
+    },
+    {
+      "type": "native_speaker_tone",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "speaker",
+      "message0": "Reproduzir tom de teste",
+      "args": [],
+      "shape": "statement",
+      "runtime": {
+        "import": "native.speaker",
+        "alias": "speaker",
+        "call": "play_test_tone()"
+      },
+      "legacy": true
+    },
+    {
+      "type": "module_light",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "environment",
+      "message0": "Nível de luz de %1 (%)",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "environment"
+        }
+      ],
+      "shape": "value",
+      "outputType": "Number",
+      "runtime": {
+        "import": "modules.ambiental",
+        "alias": "environment",
+        "call": "get_light({ADDRESS})"
+      }
+    },
+    {
+      "type": "module_infrared",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "infrared",
+      "message0": "O sensor %1 detecta um objeto no canal %2?",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "infravermelho"
+        },
+        {
+          "kind": "infrared_channel",
+          "name": "CHANNEL"
+        }
+      ],
+      "shape": "value",
+      "outputType": "Boolean",
+      "runtime": {
+        "import": "modules.infravermelho",
+        "alias": "infrared",
+        "call": "detected({ADDRESS}, {CHANNEL})"
+      }
+    },
+    {
+      "type": "module_stepper_read",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "stepper",
+      "message0": "Motor %1: %2",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "motor_de_passo"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "estado",
+              "state"
+            ],
+            [
+              "está girando?",
+              "running"
+            ],
+            [
+              "posição (meios-passos)",
+              "position"
+            ]
+          ]
+        }
+      ],
+      "shape": "value",
+      "runtime": {
+        "import": "modules.motor_de_passo",
+        "alias": "motors",
+        "call": "read_motor({ADDRESS}, {METRIC})"
+      }
+    },
+    {
+      "type": "module_stepper_move",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "stepper",
+      "message0": "Mover %1 em %2 %3 (negativo inverte o sentido)",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "motor_de_passo"
+        },
+        {
+          "kind": "value_number",
+          "name": "VALUE"
+        },
+        {
+          "kind": "dropdown",
+          "name": "UNIT",
+          "options": [
+            [
+              "meios-passos",
+              "steps"
+            ],
+            [
+              "graus",
+              "degrees"
+            ],
+            [
+              "voltas",
+              "turns"
+            ]
+          ]
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "learning",
+        "alias": "learning",
+        "call": "stepper_move({ADDRESS}, {VALUE}, {UNIT}, {STEPS_PER_TURN})"
+      }
+    },
+    {
+      "type": "module_stepper_run",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "stepper",
+      "message0": "Motor %1 girar %2 sentido %3 duração %4 s velocidade %5 meios-passos/s aceleração %6 meios-passos/s²",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "motor_de_passo"
+        },
+        {
+          "kind": "dropdown",
+          "name": "MODE",
+          "options": [
+            [
+              "contínuo",
+              "continuous"
+            ],
+            [
+              "por tempo",
+              "timed"
+            ]
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "name": "DIRECTION",
+          "options": [
+            [
+              "horário",
+              "1"
+            ],
+            [
+              "anti-horário",
+              "-1"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "SECONDS"
+        },
+        {
+          "kind": "value_number",
+          "name": "SPEED"
+        },
+        {
+          "kind": "value_number",
+          "name": "ACCELERATION"
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "modules.motor_de_passo",
+        "alias": "motors",
+        "call": "run_motion({ADDRESS}, {MODE}, {DIRECTION}, {MOTION_DURATION}, {SPEED}, {ACCELERATION})"
+      }
+    },
+    {
+      "type": "module_stepper_stop",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "stepper",
+      "message0": "Parar motor do módulo %1",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "motor_de_passo"
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "modules.motor_de_passo",
+        "alias": "motors",
+        "call": "stop_stepper({ADDRESS})"
+      }
+    },
+    {
+      "type": "module_servo_position",
+      "category": "control",
+      "colour": "#E58026",
+      "icon": "servo",
+      "message0": "Servo %1 modo %2 valor %3 lado %4",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "servomotor"
+        },
+        {
+          "kind": "dropdown",
+          "name": "MODE",
+          "options": [
+            [
+              "ângulo",
+              "angle"
+            ],
+            [
+              "posição predefinida",
+              "preset"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "VALUE"
+        },
+        {
+          "kind": "dropdown",
+          "name": "SIDE",
+          "options": [
+            [
+              "centro",
+              "center"
+            ],
+            [
+              "esquerda",
+              "left"
+            ],
+            [
+              "direita",
+              "right"
+            ]
+          ]
+        }
+      ],
+      "shape": "statement",
+      "runtime": {
+        "import": "modules.servomotor",
+        "alias": "motors",
+        "call": "position_servo({ADDRESS}, {SERVO_POSITION})"
+      }
+    },
+    {
+      "type": "module_temperature",
+      "category": "sensors",
+      "colour": "#009CB5",
+      "icon": "environment",
+      "message0": "Temperatura de %1 (°C)",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "environment"
+        }
+      ],
+      "shape": "value",
+      "outputType": "Number",
+      "runtime": {
+        "import": "modules.ambiental",
         "alias": "environment",
         "call": "get_temperature({ADDRESS})"
       }
@@ -24,58 +3108,157 @@
     {
       "type": "module_humidity",
       "category": "sensors",
-      "colour": "#00BCD4",
-      "message0": "umidade do modulo %1",
-      "args": [{ "kind": "module_address", "name": "ADDRESS", "moduleKind": "environment" }],
+      "colour": "#009CB5",
+      "icon": "environment",
+      "message0": "Umidade do ar de %1 (%)",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "environment"
+        }
+      ],
       "shape": "value",
       "outputType": "Number",
       "runtime": {
-        "import": "sensors.environment",
+        "import": "modules.ambiental",
         "alias": "environment",
         "call": "get_humidity({ADDRESS})"
       }
     },
     {
-      "type": "module_semaphore",
-      "category": "devices",
-      "colour": "#FF5555",
-      "message0": "semáforo %1 vermelho %2 amarelo %3 verde %4",
+      "type": "display_show_text",
+      "category": "display",
+      "colour": "#E66BA8",
+      "icon": "display",
+      "message0": "Exibir texto %1 em %2",
       "args": [
-        { "kind": "module_address", "name": "ADDRESS", "moduleKind": "semaphore" },
-        { "kind": "checkbox", "name": "RED", "checked": true },
-        { "kind": "checkbox", "name": "YELLOW", "checked": false },
-        { "kind": "checkbox", "name": "GREEN", "checked": false }
+        {
+          "kind": "value_string",
+          "name": "TEXT"
+        },
+        {
+          "kind": "dropdown",
+          "name": "POS",
+          "options": [
+            [
+              "Centro",
+              "center"
+            ],
+            [
+              "Superior esquerdo",
+              "top_left"
+            ],
+            [
+              "Superior centro",
+              "top_center"
+            ],
+            [
+              "Superior direito",
+              "top_right"
+            ],
+            [
+              "Meio esquerdo",
+              "middle_left"
+            ],
+            [
+              "Meio direito",
+              "middle_right"
+            ],
+            [
+              "Inferior esquerdo",
+              "bottom_left"
+            ],
+            [
+              "Inferior centro",
+              "bottom_center"
+            ],
+            [
+              "Inferior direito",
+              "bottom_right"
+            ]
+          ]
+        }
       ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.semaphore",
-        "alias": "semaphore",
-        "call": "set_colors({ADDRESS}, red={RED}, yellow={YELLOW}, green={GREEN})",
-        "boolFields": ["RED", "YELLOW", "GREEN"]
+        "import": "native.display",
+        "alias": "display",
+        "call": "show_text({TEXT}, position={POS}, key={BLOCK_ID})"
       }
     },
     {
-      "type": "display_show_text",
+      "type": "display_show_camera",
       "category": "display",
-      "colour": "#FF79C6",
-      "message0": "exibir texto %1",
-      "args": [{ "kind": "value_string", "name": "TEXT" }],
+      "colour": "#E66BA8",
+      "icon": "display",
+      "message0": "Câmera %1 com detecções %2 confiança mín. %3%",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "ACTION",
+          "options": [
+            [
+              "mostrar",
+              "show"
+            ],
+            [
+              "ocultar",
+              "hide"
+            ]
+          ]
+        },
+        {
+          "kind": "checkbox",
+          "name": "OVERLAY",
+          "checked": true
+        },
+        {
+          "kind": "value_number",
+          "name": "MIN_CONF"
+        }
+      ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
-        "call": "show_text({TEXT})"
+        "call": "camera_action({ACTION}, {OVERLAY}, {MIN_CONF})",
+        "boolFields": [
+          "OVERLAY"
+        ]
       }
+    },
+    {
+      "type": "display_hide_camera",
+      "category": "display",
+      "colour": "#E66BA8",
+      "icon": "display",
+      "message0": "Ocultar câmera",
+      "args": [],
+      "shape": "statement",
+      "runtime": {
+        "import": "native.display",
+        "alias": "display",
+        "call": "hide_camera()"
+      },
+      "legacy": true
     },
     {
       "type": "display_show_image",
       "category": "display",
-      "colour": "#FF79C6",
-      "message0": "exibir imagem %1",
-      "args": [{ "kind": "value_string", "name": "FILE" }],
+      "colour": "#E66BA8",
+      "icon": "display",
+      "message0": "Exibir imagem %1",
+      "args": [
+        {
+          "kind": "asset_file",
+          "name": "FILE",
+          "assetKind": "images"
+        }
+      ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "show_image({FILE})"
       }
@@ -83,90 +3266,186 @@
     {
       "type": "display_play_video",
       "category": "display",
-      "colour": "#FF79C6",
-      "message0": "reproduzir video %1 repetir %2",
+      "colour": "#E66BA8",
+      "icon": "display",
+      "message0": "Reproduzir vídeo %1 em loop %2",
       "args": [
-        { "kind": "value_string", "name": "FILE" },
-        { "kind": "checkbox", "name": "LOOP", "checked": false }
+        {
+          "kind": "asset_file",
+          "name": "FILE",
+          "assetKind": "videos"
+        },
+        {
+          "kind": "checkbox",
+          "name": "LOOP",
+          "checked": false
+        }
       ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "play_video({FILE}, loop={LOOP})",
-        "boolFields": ["LOOP"]
+        "boolFields": [
+          "LOOP"
+        ]
       }
     },
     {
       "type": "display_clear",
       "category": "display",
-      "colour": "#FF79C6",
-      "message0": "limpar tela",
-      "args": [],
+      "colour": "#E66BA8",
+      "icon": "display",
+      "message0": "Limpar %1 texto %2",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "SCOPE",
+          "options": [
+            [
+              "tela inteira",
+              "all"
+            ],
+            [
+              "textos",
+              "texts"
+            ],
+            [
+              "imagem/vídeo/câmera",
+              "media"
+            ],
+            [
+              "um texto",
+              "text"
+            ]
+          ]
+        },
+        {
+          "kind": "text_slot",
+          "name": "KEY"
+        }
+      ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
-        "call": "clear()"
+        "call": "clear({SCOPE}, {KEY})"
       }
     },
     {
       "type": "display_set_position_preset",
       "category": "display",
-      "colour": "#FF79C6",
-      "message0": "definir posição %1",
+      "colour": "#E66BA8",
+      "icon": "display",
+      "message0": "Posição %1 X %2 px Y %3 px",
       "args": [
         {
           "kind": "dropdown",
           "name": "POS",
           "options": [
-            ["Superior Esquerdo", "superior_esquerdo"],
-            ["Superior Centro", "superior_centro"],
-            ["Superior Direito", "superior_direito"],
-            ["Meio Esquerdo", "meio_esquerdo"],
-            ["Centro", "centro"],
-            ["Meio Direito", "meio_direito"],
-            ["Inferior Esquerdo", "inferior_esquerdo"],
-            ["Inferior Centro", "inferior_centro"],
-            ["Inferior Direito", "inferior_direito"]
+            [
+              "Superior Esquerdo",
+              "superior_esquerdo"
+            ],
+            [
+              "Superior Centro",
+              "superior_centro"
+            ],
+            [
+              "Superior Direito",
+              "superior_direito"
+            ],
+            [
+              "Meio Esquerdo",
+              "meio_esquerdo"
+            ],
+            [
+              "Centro",
+              "centro"
+            ],
+            [
+              "Meio Direito",
+              "meio_direito"
+            ],
+            [
+              "Inferior Esquerdo",
+              "inferior_esquerdo"
+            ],
+            [
+              "Inferior Centro",
+              "inferior_centro"
+            ],
+            [
+              "Inferior Direito",
+              "inferior_direito"
+            ],
+            [
+              "coordenadas",
+              "livre"
+            ]
           ]
+        },
+        {
+          "kind": "value_number",
+          "name": "X"
+        },
+        {
+          "kind": "value_number",
+          "name": "Y"
         }
       ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
-        "call": "set_position(\"{POS}\")"
+        "call": "set_position({POS}, {X}, {Y})"
       }
     },
     {
       "type": "display_set_position_custom",
       "category": "display",
-      "colour": "#FF79C6",
-      "message0": "definir posição X %1 Y %2",
+      "colour": "#E66BA8",
+      "icon": "display",
+      "message0": "Definir posição: X %1, Y %2",
+      "inputsInline": true,
       "args": [
-        { "kind": "value_number", "name": "X" },
-        { "kind": "value_number", "name": "Y" }
+        {
+          "kind": "value_number",
+          "name": "X"
+        },
+        {
+          "kind": "value_number",
+          "name": "Y"
+        }
       ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "set_position(\"livre\", x={X}, y={Y})"
-      }
+      },
+      "legacy": true
     },
     {
       "type": "display_set_size",
       "category": "display",
-      "colour": "#FF79C6",
-      "message0": "definir tamanho da imagem/video %1 x %2",
+      "colour": "#E66BA8",
+      "icon": "display",
+      "message0": "Definir tamanho da imagem/vídeo %1 × %2",
+      "inputsInline": true,
       "args": [
-        { "kind": "value_number", "name": "WIDTH" },
-        { "kind": "value_number", "name": "HEIGHT" }
+        {
+          "kind": "value_number",
+          "name": "WIDTH"
+        },
+        {
+          "kind": "value_number",
+          "name": "HEIGHT"
+        }
       ],
       "shape": "statement",
       "runtime": {
-        "import": "devices.display",
+        "import": "native.display",
         "alias": "display",
         "call": "set_size(width={WIDTH}, height={HEIGHT})"
       }
@@ -174,9 +3453,14 @@
     {
       "type": "control_wait",
       "category": "control",
-      "colour": "#FF9800",
-      "message0": "esperar %1 segundos",
-      "args": [{ "kind": "value_number", "name": "DURATION" }],
+      "colour": "#E58026",
+      "message0": "Esperar %1 segundos",
+      "args": [
+        {
+          "kind": "value_number",
+          "name": "DURATION"
+        }
+      ],
       "shape": "statement",
       "runtime": {
         "import": "system",
@@ -187,8 +3471,8 @@
     {
       "type": "control_stop",
       "category": "control",
-      "colour": "#FF9800",
-      "message0": "parar programa",
+      "colour": "#E58026",
+      "message0": "Parar o programa",
       "args": [],
       "shape": "statement",
       "runtime": {
@@ -200,8 +3484,8 @@
     {
       "type": "event_when_program_starts",
       "category": "events",
-      "colour": "#FFC107",
-      "message0": "quando o programa iniciar",
+      "colour": "#D5A500",
+      "message0": "Quando o programa iniciar",
       "args": [],
       "shape": "hat",
       "nextStatement": null,
@@ -210,11 +3494,17 @@
     {
       "type": "event_when_timer_greater_than",
       "category": "events",
-      "colour": "#FFC107",
-      "message0": "quando timer > %1 faça %2",
+      "colour": "#D5A500",
+      "message0": "Quando temporizador > %1 faça %2",
       "args": [
-        { "kind": "value_number", "name": "VALUE" },
-        { "kind": "statement", "name": "DO" }
+        {
+          "kind": "value_number",
+          "name": "VALUE"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
       ],
       "shape": "hat",
       "runtime": null
@@ -222,11 +3512,17 @@
     {
       "type": "control_repeat",
       "category": "control",
-      "colour": "#FF9800",
-      "message0": "repetir %1 vezes %2",
+      "colour": "#E58026",
+      "message0": "Repetir %1 vezes %2",
       "args": [
-        { "kind": "value_number", "name": "TIMES" },
-        { "kind": "statement", "name": "DO" }
+        {
+          "kind": "value_number",
+          "name": "TIMES"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
       ],
       "shape": "statement",
       "runtime": null
@@ -234,20 +3530,31 @@
     {
       "type": "control_forever",
       "category": "control",
-      "colour": "#FF9800",
-      "message0": "para sempre %1",
-      "args": [{ "kind": "statement", "name": "DO" }],
+      "colour": "#E58026",
+      "message0": "Para sempre %1",
+      "args": [
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
       "shape": "statement",
       "runtime": null
     },
     {
       "type": "control_if",
       "category": "control",
-      "colour": "#FF9800",
-      "message0": "se %1 entao %2",
+      "colour": "#E58026",
+      "message0": "Se %1 então %2",
       "args": [
-        { "kind": "value_boolean", "name": "COND" },
-        { "kind": "statement", "name": "DO" }
+        {
+          "kind": "value_boolean",
+          "name": "COND"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
       ],
       "shape": "statement",
       "runtime": null
@@ -255,12 +3562,21 @@
     {
       "type": "control_if_else",
       "category": "control",
-      "colour": "#FF9800",
-      "message0": "se %1 entao %2 senão %3",
+      "colour": "#E58026",
+      "message0": "Se %1 então %2 senão %3",
       "args": [
-        { "kind": "value_boolean", "name": "COND" },
-        { "kind": "statement", "name": "DO" },
-        { "kind": "statement", "name": "ELSE" }
+        {
+          "kind": "value_boolean",
+          "name": "COND"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        },
+        {
+          "kind": "statement",
+          "name": "ELSE"
+        }
       ],
       "shape": "statement",
       "runtime": null
@@ -268,25 +3584,749 @@
     {
       "type": "control_wait_until",
       "category": "control",
-      "colour": "#FF9800",
-      "message0": "esperar até %1",
-      "args": [{ "kind": "value_boolean", "name": "COND" }],
+      "colour": "#E58026",
+      "message0": "Esperar até %1",
+      "args": [
+        {
+          "kind": "value_boolean",
+          "name": "COND"
+        }
+      ],
       "shape": "statement",
       "runtime": null
     },
     {
       "type": "operator_is_between",
-      "category": "control",
-      "colour": "#FF9800",
-      "message0": "valor %1 entre %2 e %3",
+      "category": null,
+      "colour": "#4C9A40",
+      "message0": "Valor %1 entre %2 e %3",
       "args": [
-        { "kind": "value_number", "name": "VALUE" },
-        { "kind": "value_number", "name": "LOW" },
-        { "kind": "value_number", "name": "HIGH" }
+        {
+          "kind": "value_number",
+          "name": "VALUE"
+        },
+        {
+          "kind": "value_number",
+          "name": "LOW"
+        },
+        {
+          "kind": "value_number",
+          "name": "HIGH"
+        }
       ],
       "shape": "value",
       "outputType": "Boolean",
       "runtime": null
+    },
+    {
+      "type": "ser_data_read",
+      "category": "ser_data",
+      "colour": "#5574CB",
+      "icon": "data",
+      "message0": "Ler entrada do SPW: canal %1, padrão %2",
+      "args": [
+        {
+          "kind": "value_string",
+          "name": "CHANNEL"
+        },
+        {
+          "kind": "value_string",
+          "name": "DEFAULT"
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": {
+        "import": "data",
+        "alias": "ser_data",
+        "call": "read({CHANNEL}, {DEFAULT})"
+      }
+    },
+    {
+      "type": "ser_data_publish",
+      "category": "ser_data",
+      "colour": "#5574CB",
+      "icon": "data",
+      "message0": "Enviar ao SPW: canal %1, valor %2",
+      "args": [
+        {
+          "kind": "value_string",
+          "name": "CHANNEL"
+        },
+        {
+          "kind": "value_string",
+          "name": "VALUE"
+        }
+      ],
+      "inputsInline": true,
+      "shape": "statement",
+      "runtime": {
+        "import": "data",
+        "alias": "ser_data",
+        "call": "publish({CHANNEL}, {VALUE})"
+      }
+    },
+    {
+      "type": "list_get_item",
+      "category": "ser_data",
+      "colour": "#5574CB",
+      "message0": "Item %1 da lista %2",
+      "args": [
+        {
+          "kind": "value_number",
+          "name": "INDEX"
+        },
+        {
+          "kind": "value_list",
+          "name": "LIST"
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "runtime": null
+    },
+    {
+      "type": "list_contains",
+      "category": "ser_data",
+      "colour": "#5574CB",
+      "message0": "A lista %1 contém %2?",
+      "args": [
+        {
+          "kind": "value_list",
+          "name": "LIST"
+        },
+        {
+          "kind": "value_any",
+          "name": "ITEM"
+        }
+      ],
+      "inputsInline": true,
+      "shape": "value",
+      "outputType": "Boolean",
+      "runtime": null
+    },
+    {
+      "type": "event_every_interval",
+      "message0": "A cada %1 segundos faça %2",
+      "args": [
+        {
+          "kind": "value_number",
+          "name": "INTERVAL"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "gyroscope",
+      "runtime": null
+    },
+    {
+      "type": "event_when_ir_pair_changed",
+      "message0": "Quando presença mudar esquerda %1 direita %2 faça %3",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "LEFT",
+          "moduleKind": "infravermelho"
+        },
+        {
+          "kind": "module_address",
+          "name": "RIGHT",
+          "moduleKind": "infravermelho"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "infrared",
+      "runtime": null
+    },
+    {
+      "type": "event_when_imu_orientation_changed",
+      "message0": "Quando orientação mudar no eixo %1 pelo menos %2 faça %3",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "AXIS",
+          "options": [
+            [
+              "roll",
+              "0"
+            ],
+            [
+              "pitch",
+              "1"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "DELTA"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "gyroscope",
+      "runtime": null
+    },
+    {
+      "type": "event_when_imu_acceleration_changed",
+      "message0": "Quando aceleração mudar no eixo %1 pelo menos %2 faça %3",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "AXIS",
+          "options": [
+            [
+              "X",
+              "0"
+            ],
+            [
+              "Y",
+              "1"
+            ],
+            [
+              "Z",
+              "2"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "DELTA"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "gyroscope",
+      "runtime": null
+    },
+    {
+      "type": "event_when_imu_gyroscope_changed",
+      "message0": "Quando velocidade de giro mudar no eixo %1 pelo menos %2 faça %3",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "AXIS",
+          "options": [
+            [
+              "X",
+              "0"
+            ],
+            [
+              "Y",
+              "1"
+            ],
+            [
+              "Z",
+              "2"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "DELTA"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "gyroscope",
+      "runtime": null
+    },
+    {
+      "type": "event_when_stepper_state",
+      "message0": "Quando motor de passo %1 ficar %2 faça %3",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "motor_de_passo"
+        },
+        {
+          "kind": "dropdown",
+          "name": "STATE",
+          "options": [
+            [
+              "estado mudar",
+              "changed"
+            ],
+            [
+              "iniciado",
+              "started"
+            ],
+            [
+              "concluído",
+              "completed"
+            ],
+            [
+              "parado",
+              "stopped"
+            ],
+            [
+              "conectado",
+              "available"
+            ],
+            [
+              "desconectado",
+              "unavailable"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "stepper",
+      "runtime": null
+    },
+    {
+      "type": "event_when_servo_state",
+      "message0": "Quando servo %1 ficar %2 faça %3",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "servomotor"
+        },
+        {
+          "kind": "dropdown",
+          "name": "STATE",
+          "options": [
+            [
+              "comando aceito",
+              "completed"
+            ],
+            [
+              "conectado",
+              "available"
+            ],
+            [
+              "desconectado",
+              "unavailable"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "servo",
+      "runtime": null
+    },
+    {
+      "type": "event_when_environment_state",
+      "message0": "Quando ambiental %1 ficar %2 faça %3",
+      "args": [
+        {
+          "kind": "module_address",
+          "name": "ADDRESS",
+          "moduleKind": "ambiental"
+        },
+        {
+          "kind": "dropdown",
+          "name": "STATE",
+          "options": [
+            [
+              "conectado",
+              "available"
+            ],
+            [
+              "desconectado",
+              "unavailable"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "environment",
+      "runtime": null
+    },
+    {
+      "type": "event_when_microphone_state",
+      "message0": "Quando microfone ficar %1 faça %2",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "STATE",
+          "options": [
+            [
+              "concluído",
+              "completed"
+            ],
+            [
+              "disponível",
+              "available"
+            ],
+            [
+              "indisponível",
+              "unavailable"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "microphone",
+      "runtime": null
+    },
+    {
+      "type": "event_when_speaker_state",
+      "message0": "Quando alto-falante ficar %1 faça %2",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "STATE",
+          "options": [
+            [
+              "concluído",
+              "completed"
+            ],
+            [
+              "parado",
+              "stopped"
+            ],
+            [
+              "disponível",
+              "available"
+            ],
+            [
+              "indisponível",
+              "unavailable"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "speaker",
+      "runtime": null
+    },
+    {
+      "type": "event_when_camera_state",
+      "message0": "Quando câmera ficar %1 faça %2",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "STATE",
+          "options": [
+            [
+              "pronto",
+              "ready"
+            ],
+            [
+              "disponível",
+              "available"
+            ],
+            [
+              "indisponível",
+              "unavailable"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "camera",
+      "runtime": null,
+      "visionCapability": "vision.conventional"
+    },
+    {
+      "type": "event_when_image_state",
+      "message0": "Quando imagem ficar %1 faça %2",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "STATE",
+          "options": [
+            [
+              "concluído",
+              "completed"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "display",
+      "runtime": null
+    },
+    {
+      "type": "event_when_video_state",
+      "message0": "Quando vídeo ficar %1 faça %2",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "STATE",
+          "options": [
+            [
+              "iniciado",
+              "started"
+            ],
+            [
+              "concluído",
+              "completed"
+            ],
+            [
+              "parado",
+              "stopped"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "display",
+      "runtime": null
+    },
+    {
+      "type": "event_when_imu_state",
+      "message0": "Quando IMU ficar %1 faça %2",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "STATE",
+          "options": [
+            [
+              "pronto",
+              "ready"
+            ],
+            [
+              "disponível",
+              "available"
+            ],
+            [
+              "indisponível",
+              "unavailable"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "gyroscope",
+      "runtime": null
+    },
+    {
+      "type": "event_when_ser_data_received",
+      "message0": "Quando receber dado no canal %1 faça %2",
+      "args": [
+        {
+          "kind": "value_string",
+          "name": "CHANNEL"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "data",
+      "runtime": null
+    },
+    {
+      "type": "event_when_tracking_changed",
+      "message0": "Quando rastro de %1 mudar %2 pelo menos %3 faça %4",
+      "args": [
+        {
+          "kind": "vision_class",
+          "name": "CLASS"
+        },
+        {
+          "kind": "dropdown",
+          "name": "METRIC",
+          "options": [
+            [
+              "ID",
+              "id"
+            ],
+            [
+              "velocidade (%/s)",
+              "speed"
+            ]
+          ]
+        },
+        {
+          "kind": "value_number",
+          "name": "DELTA"
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "camera",
+      "runtime": null,
+      "visionCapability": "vision.object_detection"
+    },
+    {
+      "type": "event_when_line",
+      "message0": "Quando linha mudar %1 faça %2",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "TARGET",
+          "options": [
+            [
+              "escura",
+              "dark"
+            ],
+            [
+              "clara",
+              "light"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "camera",
+      "runtime": null,
+      "visionCapability": "vision.conventional"
+    },
+    {
+      "type": "event_when_shape",
+      "message0": "Quando forma mudar %1 faça %2",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "TARGET",
+          "options": [
+            [
+              "círculo",
+              "circle"
+            ],
+            [
+              "retângulo",
+              "rectangle"
+            ],
+            [
+              "triângulo",
+              "triangle"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "camera",
+      "runtime": null,
+      "visionCapability": "vision.conventional"
+    },
+    {
+      "type": "event_when_code_read",
+      "message0": "Quando %1 lido mudar faça %2",
+      "args": [
+        {
+          "kind": "dropdown",
+          "name": "KIND",
+          "options": [
+            [
+              "QR",
+              "qr"
+            ],
+            [
+              "barras",
+              "barcode"
+            ],
+            [
+              "ArUco",
+              "aruco"
+            ]
+          ]
+        },
+        {
+          "kind": "statement",
+          "name": "DO"
+        }
+      ],
+      "category": "events",
+      "colour": "#D5A500",
+      "shape": "hat",
+      "icon": "camera",
+      "runtime": null,
+      "visionCapability": "vision.conventional"
     }
   ]
 }

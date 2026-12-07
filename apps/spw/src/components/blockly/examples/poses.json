@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "id": "ca000005-0000-4000-8000-000000000005",
+  "name": "IA: corpo e gestos",
+  "createdAt": "2026-12-09T23:17:15.293Z",
+  "updatedAt": "2026-12-11T00:05:22.619Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_when_program_starts",
+          "id": "activity_105",
+          "x": 60,
+          "y": 60,
+          "next": {
+            "block": {
+              "type": "display_show_camera",
+              "id": "activity_103",
+              "fields": {
+                "ACTION": "show",
+                "OVERLAY": true
+              },
+              "inputs": {
+                "MIN_CONF": {
+                  "shadow": {
+                    "type": "math_number",
+                    "id": "activity_104",
+                    "fields": {
+                      "NUM": 50
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_every_interval",
+          "id": "activity_114",
+          "x": 70,
+          "y": 230,
+          "fields": {
+            "INITIAL": true,
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "INTERVAL": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_115",
+                "fields": {
+                  "NUM": 0.5
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_109",
+                "fields": {
+                  "POS": "top_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_107",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_108",
+                            "fields": {
+                              "TEXT": "Pessoas: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "vision_pose_count",
+                            "id": "activity_106",
+                            "fields": {
+                              "SAMPLE_SOURCE": "current"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "display_show_text",
+                    "id": "activity_113",
+                    "fields": {
+                      "POS": "top_right"
+                    },
+                    "inputs": {
+                      "TEXT": {
+                        "block": {
+                          "type": "text_join",
+                          "id": "activity_111",
+                          "extraState": {
+                            "itemCount": 2
+                          },
+                          "inputs": {
+                            "ADD0": {
+                              "shadow": {
+                                "type": "text",
+                                "id": "activity_112",
+                                "fields": {
+                                  "TEXT": "Braço esquerdo (°; -1=ausente): "
+                                }
+                              }
+                            },
+                            "ADD1": {
+                              "block": {
+                                "type": "vision_pose_angle",
+                                "id": "activity_110",
+                                "fields": {
+                                  "SAMPLE_SOURCE": "current",
+                                  "POINT": "5",
+                                  "POINT_B": "7",
+                                  "POINT_C": "9"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_gesture",
+          "id": "activity_124",
+          "x": 50,
+          "y": -390,
+          "fields": {
+            "GESTURE": "left_hand_up",
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1,
+            "TRANSITION": "change"
+          },
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_119",
+                "fields": {
+                  "POS": "bottom_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_117",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_118",
+                            "fields": {
+                              "TEXT": "Mão esquerda levantada: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "vision_pose_gesture",
+                            "id": "activity_116",
+                            "fields": {
+                              "GESTURE": "left_hand_up",
+                              "SAMPLE_SOURCE": "event"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "display_show_text",
+                    "id": "activity_123",
+                    "fields": {
+                      "POS": "bottom_right"
+                    },
+                    "inputs": {
+                      "TEXT": {
+                        "block": {
+                          "type": "text_join",
+                          "id": "activity_121",
+                          "extraState": {
+                            "itemCount": 2
+                          },
+                          "inputs": {
+                            "ADD0": {
+                              "shadow": {
+                                "type": "text",
+                                "id": "activity_122",
+                                "fields": {
+                                  "TEXT": "Movimentos: "
+                                }
+                              }
+                            },
+                            "ADD1": {
+                              "block": {
+                                "type": "vision_pose_movement_count",
+                                "id": "activity_120",
+                                "fields": {
+                                  "GESTURE": "left_hand_up",
+                                  "SAMPLE_SOURCE": "current"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "moduleResources": {
+      "version": 1,
+      "key": "a0e27e24-50f8-48b0-8292-82861cb7ac5a",
+      "items": []
+    }
+  },
+  "generatedPython": "import asyncio\nimport json\nimport runtime.system as system\n\nasync def main():\n    await system.execute_program(json.loads(\"{\\\"version\\\":1,\\\"vision\\\":{\\\"mode\\\":\\\"poses\\\"},\\\"events\\\":[{\\\"event\\\":\\\"start\\\",\\\"block_id\\\":\\\"activity_105\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_camera\\\",\\\"overlay\\\":true,\\\"min_confidence\\\":50,\\\"block_id\\\":\\\"activity_103\\\"}]},{\\\"block_id\\\":\\\"activity_124\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Mão esquerda levantada: \\\",{\\\"operation\\\":\\\"vision.pose.metric\\\",\\\"metric\\\":\\\"gesture\\\",\\\"point\\\":0,\\\"gesture\\\":\\\"left_hand_up\\\",\\\"block_id\\\":\\\"activity_116\\\",\\\"sample_source\\\":\\\"event\\\"}],\\\"block_id\\\":\\\"activity_117\\\"},\\\"position\\\":\\\"bottom_left\\\",\\\"block_id\\\":\\\"activity_119\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Movimentos: \\\",{\\\"operation\\\":\\\"vision.pose.metric\\\",\\\"metric\\\":\\\"movement_count\\\",\\\"point\\\":0,\\\"gesture\\\":\\\"left_hand_up\\\",\\\"block_id\\\":\\\"activity_120\\\"}],\\\"block_id\\\":\\\"activity_121\\\"},\\\"position\\\":\\\"bottom_right\\\",\\\"block_id\\\":\\\"activity_123\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0.1,\\\"hysteresis\\\":0,\\\"event\\\":\\\"condition\\\",\\\"transition\\\":\\\"change\\\",\\\"condition\\\":{\\\"operation\\\":\\\"vision.pose.metric\\\",\\\"metric\\\":\\\"gesture\\\",\\\"gesture\\\":\\\"left_hand_up\\\"}},{\\\"block_id\\\":\\\"activity_114\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Pessoas: \\\",{\\\"operation\\\":\\\"vision.pose.metric\\\",\\\"metric\\\":\\\"count\\\",\\\"point\\\":0,\\\"block_id\\\":\\\"activity_106\\\"}],\\\"block_id\\\":\\\"activity_107\\\"},\\\"position\\\":\\\"top_left\\\",\\\"block_id\\\":\\\"activity_109\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Braço esquerdo (°; -1=ausente): \\\",{\\\"operation\\\":\\\"vision.pose.metric\\\",\\\"metric\\\":\\\"angle\\\",\\\"point\\\":5,\\\"point_b\\\":7,\\\"point_c\\\":9,\\\"block_id\\\":\\\"activity_110\\\"}],\\\"block_id\\\":\\\"activity_111\\\"},\\\"position\\\":\\\"top_right\\\",\\\"block_id\\\":\\\"activity_113\\\"}],\\\"interval\\\":0.5,\\\"stable_seconds\\\":0.1,\\\"hysteresis\\\":0,\\\"event\\\":\\\"periodic\\\",\\\"initial\\\":true}]}\"))\n\nasyncio.run(main())\n",
+  "targetRuntimeVersion": "0.1.0",
+  "notes": "Esqueleto, quantidade de pessoas, ângulo do braço esquerdo e contagem de mãos levantadas. Ângulo -1 indica pontos ausentes/sem confiança. Levante e abaixe a mão esquerda; Pare pelo SPW.",
+  "assets": [],
+  "visionMode": "poses"
+}

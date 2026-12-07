@@ -16,7 +16,7 @@
 .blocklyFlyout *,
 .blocklySvg *,
 .blocklyDiv * {
-  font-family: var(--font-sour-gummy), var(--font-geist-sans), system-ui, sans-serif !important;
+  font-family: var(--font-spw) !important;
 }
 
 .blocklyToolboxCategory {
@@ -183,6 +183,17 @@
   --spw-toolbox-dot: #00bcd4;
 }
 
+.blocklyToolboxDiv .spw-toolbox-vision,
+.blocklyToolbox .spw-toolbox-vision {
+  --spw-toolbox-dot: #21936C;
+}
+
+
+.blocklyToolboxDiv .spw-toolbox-ser_data,
+.blocklyToolbox .spw-toolbox-ser_data {
+  --spw-toolbox-dot: #7c4dff;
+}
+
 .blocklyToolboxDiv .spw-toolbox-operadores,
 .blocklyToolbox .spw-toolbox-operadores {
   --spw-toolbox-dot: #4caf50;
@@ -220,3 +231,21 @@
 .blocklyMainBackground {
   stroke: var(--blockly-grid);
 }
+
+/* Category colors are shared with the block catalog. */
+.spw-toolbox-display { --spw-toolbox-dot: #E66BA8; }
+.spw-toolbox-sensors { --spw-toolbox-dot: #009CB5; }
+.spw-toolbox-events { --spw-toolbox-dot: #D5A500; }
+.spw-toolbox-control { --spw-toolbox-dot: #E58026; }
+.spw-toolbox-ser_data { --spw-toolbox-dot: #5574CB; }
+
+.blocklyToolboxDiv .spw-toolbox-display, .blocklyToolbox .spw-toolbox-display { --spw-toolbox-dot: #E66BA8; }
+.blocklyToolboxDiv .spw-toolbox-sensors, .blocklyToolbox .spw-toolbox-sensors { --spw-toolbox-dot: #009CB5; }
+.blocklyToolboxDiv .spw-toolbox-events, .blocklyToolbox .spw-toolbox-events { --spw-toolbox-dot: #D5A500; }
+.blocklyToolboxDiv .spw-toolbox-control, .blocklyToolbox .spw-toolbox-control { --spw-toolbox-dot: #E58026; }
+.blocklyToolboxDiv .spw-toolbox-ser_data, .blocklyToolbox .spw-toolbox-ser_data { --spw-toolbox-dot: #5574CB; }
+
+.blocklyPlayControl.is-running circle { fill: #dc2626; stroke: #f87171; }
+.blocklyPlayControl.is-running path { fill: white; }
+.blocklyPlayControl.is-running:hover circle, .blocklyPlayControl.is-running:focus-visible circle { fill: #b91c1c; }
+.blocklyPlayControl[aria-disabled="true"] { cursor: not-allowed; }

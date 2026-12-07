@@ -8,10 +8,22 @@ export function getCurrentBlocklyTheme() {
   return Blockly.Theme.defineTheme(light ? "spw-light" : "spw-dracula", {
     name: light ? "spw-light" : "spw-dracula",
     base: Blockly.Themes.Classic,
+    blockStyles: {
+      math_blocks: { colourPrimary: "#4C9A40" },
+      logic_blocks: { colourPrimary: "#4C9A40" },
+      text_blocks: { colourPrimary: "#4C9A40" },
+      variable_blocks: { colourPrimary: "#FF5722" },
+      variable_dynamic_blocks: { colourPrimary: "#FF5722" },
+      procedure_blocks: { colourPrimary: "#F44336" },
+      loop_blocks: { colourPrimary: "#E58026" },
+      list_blocks: { colourPrimary: "#5574CB" },
+      colour_blocks: { colourPrimary: "#FF79C6" },
+      hat_blocks: { colourPrimary: "#FFC107", hat: "cap" },
+    },
     fontStyle: {
-      family: "var(--font-sour-gummy), Inter, system-ui, sans-serif",
+      family: "Lato, system-ui, sans-serif",
       weight: "normal",
-      size: 12,
+      size: 14,
     },
     componentStyles: {
       workspaceBackgroundColour: color("--blockly-workspace"),

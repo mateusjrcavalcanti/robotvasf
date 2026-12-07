@@ -1,0 +1,61 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2835";
+
+    fragment@0 {
+        target = <&i2s>;
+        __overlay__ { status = "okay"; };
+    };
+
+    fragment@1 {
+        target-path = "/";
+        __overlay__ {
+            robotvasf_speaker: robotvasf-speaker {
+                compatible = "maxim,max98357a";
+                #sound-dai-cells = <0>;
+            };
+            /* INMP441 shares the supported codec's 24-bit-in-32-bit I2S framing. */
+            robotvasf_microphone: robotvasf-microphone {
+                compatible = "invensense,ics43432";
+                #sound-dai-cells = <0>;
+            };
+        };
+    };
+
+    fragment@2 {
+        target = <&sound>;
+        __overlay__ {
+            compatible = "simple-audio-card";
+            simple-audio-card,name = "RobotVASF";
+            status = "okay";
+            #address-cells = <1>;
+            #size-cells = <0>;
+            simple-audio-card,dai-link@0 {
+                reg = <0>;
+                format = "i2s";
+                bitclock-master = <&robotvasf_playback_cpu>;
+                frame-master = <&robotvasf_playback_cpu>;
+                robotvasf_playback_cpu: cpu {
+                    sound-dai = <&i2s>;
+                    dai-tdm-slot-num = <2>;
+                    dai-tdm-slot-width = <32>;
+                };
+                codec { sound-dai = <&robotvasf_speaker>; };
+            };
+            simple-audio-card,dai-link@1 {
+                reg = <1>;
+                format = "i2s";
+                bitclock-master = <&robotvasf_capture_cpu>;
+                frame-master = <&robotvasf_capture_cpu>;
+                robotvasf_capture_cpu: cpu {
+                    sound-dai = <&i2s>;
+                    dai-tdm-slot-num = <2>;
+                    dai-tdm-slot-width = <32>;
+                };
+                codec { sound-dai = <&robotvasf_microphone>; };
+            };
+        };
+    };
+};

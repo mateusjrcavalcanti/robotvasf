@@ -1,0 +1,24 @@
+fase-tigrun-qubodup.wav
+Autor: qubodup
+Faixa original: levelmusicloop-tigrun.wav
+Coleção: Two Simple Game Music Loops
+Origem: https://opengameart.org/content/two-simple-game-music-loops
+Licença: CC0 1.0 Universal
+Licença completa: https://creativecommons.org/publicdomain/zero/1.0/
+
+Arquivo recuperado da biblioteca do SER, com o nome usado pelo exemplo
+"Robô: presença e ambiente". Distribuído como mídia padrão para esse exemplo.
+SHA-256: f8e46d7b30a2f606b3419a3e70e23940cbc054866da4de6585ffda25f9b6c7a8
+
+menu-tiggo-qubodup.wav
+Autor: qubodup
+Faixa original: menumusicloop-tiggo.wav
+Coleção: Two Simple Game Music Loops
+Origem: https://opengameart.org/content/two-simple-game-music-loops
+Licença: CC0 1.0 Universal
+SHA-256: fcf061e5446ba9258d9dcabc1e3706aab15e24a278124d570e0c6de81961a4c2
+
+tema-titulo-beardalaxy.wav
+Autor: beardalaxy
+Arquivo WAV recuperado da biblioteca existente do SER.
+SHA-256: b505a0b75bc75c3953b0dc3a25db630aced3c6b404bf1ef3b620eef432bcd375

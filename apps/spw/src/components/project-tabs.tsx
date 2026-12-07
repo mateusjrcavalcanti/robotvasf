@@ -10,6 +10,7 @@ type ProjectTabsProps = {
   disabled: boolean;
   onSelect: (id: string) => void;
   onNew: () => void;
+  onSave: (id: string) => void;
   onClose: (document: EditorDocument, trigger: HTMLButtonElement) => void;
   onRename: (id: string, name: string) => Promise<boolean>;
 };
@@ -18,6 +19,7 @@ export function ProjectTabs({
   selectedId: selectedTab,
   disabled: saving,
   onSelect,
+  onSave,
   onNew: newProject,
   onClose: requestCloseTab,
   onRename,
@@ -113,12 +115,17 @@ export function ProjectTabs({
               </>
             )}
             {unsaved && (
-              <span
-                role="img"
-                aria-label="Alterações não salvas"
-                title="Alterações não salvas"
-                className="mx-1 size-2 shrink-0 rounded-full bg-[var(--brand-sun)]"
-              />
+              <Button
+                size="icon"
+                variant="ghost"
+                className="size-7 shrink-0 text-amber-600 dark:text-amber-400"
+                aria-label={`Salvar alterações de ${title}`}
+                title="Alterações não salvas — salvar projeto"
+                disabled={saving}
+                onClick={() => onSave(tab.id)}
+              >
+                <Save aria-hidden="true" />
+              </Button>
             )}
             <Button
               size="icon"

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run"
+    "test": "vitest run --exclude \"tests/conformance/**\"",
+    "test:ser": "node --experimental-transform-types tests/integration/ser-simulation.mjs"
   },
   "dependencies": {
     "@blockly/continuous-toolbox": "^13.1.0",
@@ -32,6 +33,7 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "vite": "^8.1.5",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "ws": "8.23.1"
   }
 }

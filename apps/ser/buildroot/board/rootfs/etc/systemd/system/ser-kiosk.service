@@ -1,0 +1,20 @@
+[Unit]
+Description=RobotVASF SER HDMI kiosk
+Wants=ser-backend.service
+After=ser-backend.service
+StartLimitIntervalSec=0
+
+[Service]
+RuntimeDirectory=ser-kiosk
+RuntimeDirectoryMode=0700
+Environment=XDG_RUNTIME_DIR=/run/ser-kiosk
+Environment=ROBOTVASF_SER_QT_PYTHON=/usr/bin/python3
+Environment=ROBOTVASF_SER_CORE_SOCKET=/run/robotvasf-ser/core.sock
+Environment=QT_QPA_PLATFORM=wayland
+Environment=QT_QUICK_BACKEND=software
+ExecStart=/usr/bin/dbus-run-session -- /usr/bin/cage -- /usr/bin/python3 /opt/robotvasf-ser/ui.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

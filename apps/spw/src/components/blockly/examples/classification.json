@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "id": "ca000003-0000-4000-8000-000000000003",
+  "name": "IA: classificação de imagens",
+  "createdAt": "2026-12-09T23:17:15.246Z",
+  "updatedAt": "2026-12-10T23:59:02.600Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_when_program_starts",
+          "id": "activity_38",
+          "x": 60,
+          "y": 60,
+          "next": {
+            "block": {
+              "type": "display_show_camera",
+              "id": "activity_34",
+              "fields": {
+                "ACTION": "show",
+                "OVERLAY": false
+              },
+              "inputs": {
+                "MIN_CONF": {
+                  "shadow": {
+                    "type": "math_number",
+                    "id": "activity_35",
+                    "fields": {
+                      "NUM": 50
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "display_show_text",
+                  "id": "activity_36",
+                  "fields": {
+                    "POS": "top_center"
+                  },
+                  "inputs": {
+                    "TEXT": {
+                      "shadow": {
+                        "type": "text",
+                        "id": "activity_37",
+                        "fields": {
+                          "TEXT": "ROI central: X25 Y20 L50 A60 (%)"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_every_interval",
+          "id": "activity_57",
+          "x": 70,
+          "y": 270,
+          "fields": {
+            "INITIAL": true,
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "INTERVAL": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_58",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_44",
+                "fields": {
+                  "POS": "middle_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_42",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_43",
+                            "fields": {
+                              "TEXT": "Classe: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "vision_class_top",
+                            "id": "activity_39",
+                            "fields": {
+                              "METRIC": "top_label",
+                              "SAMPLE_SOURCE": "current"
+                            },
+                            "inputs": {
+                              "TARGET": {
+                                "shadow": {
+                                  "type": "text",
+                                  "id": "activity_40",
+                                  "fields": {
+                                    "TEXT": ""
+                                  }
+                                }
+                              },
+                              "COUNT": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_41",
+                                  "fields": {
+                                    "NUM": 5
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "display_show_text",
+                    "id": "activity_50",
+                    "fields": {
+                      "POS": "middle_right"
+                    },
+                    "inputs": {
+                      "TEXT": {
+                        "block": {
+                          "type": "text_join",
+                          "id": "activity_48",
+                          "extraState": {
+                            "itemCount": 2
+                          },
+                          "inputs": {
+                            "ADD0": {
+                              "shadow": {
+                                "type": "text",
+                                "id": "activity_49",
+                                "fields": {
+                                  "TEXT": "Pontuação (%): "
+                                }
+                              }
+                            },
+                            "ADD1": {
+                              "block": {
+                                "type": "vision_class_top",
+                                "id": "activity_45",
+                                "fields": {
+                                  "METRIC": "top_confidence",
+                                  "SAMPLE_SOURCE": "current"
+                                },
+                                "inputs": {
+                                  "TARGET": {
+                                    "shadow": {
+                                      "type": "text",
+                                      "id": "activity_46",
+                                      "fields": {
+                                        "TEXT": ""
+                                      }
+                                    }
+                                  },
+                                  "COUNT": {
+                                    "shadow": {
+                                      "type": "math_number",
+                                      "id": "activity_47",
+                                      "fields": {
+                                        "NUM": 5
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "display_show_text",
+                        "id": "activity_56",
+                        "fields": {
+                          "POS": "bottom_center"
+                        },
+                        "inputs": {
+                          "TEXT": {
+                            "block": {
+                              "type": "text_join",
+                              "id": "activity_54",
+                              "extraState": {
+                                "itemCount": 2
+                              },
+                              "inputs": {
+                                "ADD0": {
+                                  "shadow": {
+                                    "type": "text",
+                                    "id": "activity_55",
+                                    "fields": {
+                                      "TEXT": "Top 3: "
+                                    }
+                                  }
+                                },
+                                "ADD1": {
+                                  "block": {
+                                    "type": "vision_class_top",
+                                    "id": "activity_51",
+                                    "fields": {
+                                      "METRIC": "top_labels",
+                                      "SAMPLE_SOURCE": "current"
+                                    },
+                                    "inputs": {
+                                      "TARGET": {
+                                        "shadow": {
+                                          "type": "text",
+                                          "id": "activity_52",
+                                          "fields": {
+                                            "TEXT": ""
+                                          }
+                                        }
+                                      },
+                                      "COUNT": {
+                                        "shadow": {
+                                          "type": "math_number",
+                                          "id": "activity_53",
+                                          "fields": {
+                                            "NUM": 3
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_classified",
+          "id": "activity_64",
+          "x": 870,
+          "y": -110,
+          "fields": {
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1,
+            "TRANSITION": "change"
+          },
+          "inputs": {
+            "TARGET": {
+              "shadow": {
+                "type": "text",
+                "id": "activity_65",
+                "fields": {
+                  "TEXT": "285"
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_63",
+                "fields": {
+                  "POS": "top_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_61",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_62",
+                            "fields": {
+                              "TEXT": "Gato egípcio no top 5: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "vision_class_matches",
+                            "id": "activity_59",
+                            "fields": {
+                              "SAMPLE_SOURCE": "event"
+                            },
+                            "inputs": {
+                              "TARGET": {
+                                "shadow": {
+                                  "type": "text",
+                                  "id": "activity_60",
+                                  "fields": {
+                                    "TEXT": "285"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "moduleResources": {
+      "version": 1,
+      "key": "6a1e6626-fe95-4f1e-96a8-859e9965859f",
+      "items": []
+    }
+  },
+  "generatedPython": "import asyncio\nimport json\nimport runtime.system as system\n\nasync def main():\n    await system.execute_program(json.loads(\"{\\\"version\\\":1,\\\"vision\\\":{\\\"mode\\\":\\\"classification\\\"},\\\"events\\\":[{\\\"event\\\":\\\"start\\\",\\\"block_id\\\":\\\"activity_38\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_camera\\\",\\\"overlay\\\":false,\\\"min_confidence\\\":50,\\\"block_id\\\":\\\"activity_34\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":\\\"ROI central: X25 Y20 L50 A60 (%)\\\",\\\"position\\\":\\\"top_center\\\",\\\"block_id\\\":\\\"activity_36\\\"}]},{\\\"block_id\\\":\\\"activity_64\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Gato egípcio no top 5: \\\",{\\\"operation\\\":\\\"vision.classification.metric\\\",\\\"metric\\\":\\\"matches\\\",\\\"target\\\":\\\"285\\\",\\\"block_id\\\":\\\"activity_59\\\",\\\"sample_source\\\":\\\"event\\\"}],\\\"block_id\\\":\\\"activity_61\\\"},\\\"position\\\":\\\"top_left\\\",\\\"block_id\\\":\\\"activity_63\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0.1,\\\"hysteresis\\\":0,\\\"event\\\":\\\"condition\\\",\\\"transition\\\":\\\"change\\\",\\\"condition\\\":{\\\"operation\\\":\\\"vision.classification.metric\\\",\\\"metric\\\":\\\"matches\\\",\\\"target\\\":\\\"285\\\"}},{\\\"block_id\\\":\\\"activity_57\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Classe: \\\",{\\\"operation\\\":\\\"vision.classification.metric\\\",\\\"metric\\\":\\\"top_label\\\",\\\"target\\\":\\\"\\\",\\\"count\\\":5,\\\"block_id\\\":\\\"activity_39\\\"}],\\\"block_id\\\":\\\"activity_42\\\"},\\\"position\\\":\\\"middle_left\\\",\\\"block_id\\\":\\\"activity_44\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Pontuação (%): \\\",{\\\"operation\\\":\\\"vision.classification.metric\\\",\\\"metric\\\":\\\"top_confidence\\\",\\\"target\\\":\\\"\\\",\\\"count\\\":5,\\\"block_id\\\":\\\"activity_45\\\"}],\\\"block_id\\\":\\\"activity_48\\\"},\\\"position\\\":\\\"middle_right\\\",\\\"block_id\\\":\\\"activity_50\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Top 3: \\\",{\\\"operation\\\":\\\"vision.classification.metric\\\",\\\"metric\\\":\\\"top_labels\\\",\\\"target\\\":\\\"\\\",\\\"count\\\":3,\\\"block_id\\\":\\\"activity_51\\\"}],\\\"block_id\\\":\\\"activity_54\\\"},\\\"position\\\":\\\"bottom_center\\\",\\\"block_id\\\":\\\"activity_56\\\"}],\\\"interval\\\":1,\\\"stable_seconds\\\":0.1,\\\"hysteresis\\\":0,\\\"event\\\":\\\"periodic\\\",\\\"initial\\\":true}]}\"))\n\nasyncio.run(main())\n",
+  "targetRuntimeVersion": "0.1.0",
+  "notes": "Classe, pontuação e top 3 na ROI central X25 Y20 L50 A60 (%). O evento observa gato egípcio (ImageNet 285) entre as cinco classes; não localiza objetos nem comprova identidade. Atualiza a cada 1 s.",
+  "assets": [],
+  "visionMode": "classification"
+}

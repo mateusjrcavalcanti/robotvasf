@@ -1,6 +1,30 @@
 @import "tailwindcss";
 @source "../**";
 
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/fonts/Lato-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/fonts/Lato-Semibold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/fonts/Lato-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+}
+
 :root {
   --radius: 0.625rem;
 
@@ -76,15 +100,15 @@
   --secondary: var(--dracula-panel-strong);
   --secondary-foreground: var(--dracula-fg);
   --muted: var(--dracula-panel);
-  --muted-foreground: var(--dracula-muted);
+  --muted-foreground: var(--dracula-muted-text);
   --accent: var(--dracula-cyan);
   --accent-foreground: var(--dracula-panel-strong);
   --destructive: var(--dracula-red);
   --border: var(--dracula-border);
   --input: var(--dracula-border);
   --ring: var(--dracula-orange);
-  --font-sour-gummy: "Sour Gummy", "Inter", system-ui, sans-serif;
-  --font-geist-sans: Inter, system-ui, sans-serif;
+  --font-spw: "Lato", system-ui, sans-serif;
+  --font-geist-sans: var(--font-spw);
   --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 

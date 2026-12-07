@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "id": "ca000006-0000-4000-8000-000000000006",
+  "name": "Visão: cores, linhas e códigos",
+  "createdAt": "2026-12-09T23:17:15.348Z",
+  "updatedAt": "2026-12-11T00:05:55.988Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_when_program_starts",
+          "id": "activity_131",
+          "x": 60,
+          "y": 60,
+          "next": {
+            "block": {
+              "type": "display_show_camera",
+              "id": "activity_125",
+              "fields": {
+                "ACTION": "show",
+                "OVERLAY": false
+              },
+              "inputs": {
+                "MIN_CONF": {
+                  "shadow": {
+                    "type": "math_number",
+                    "id": "activity_126",
+                    "fields": {
+                      "NUM": 50
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "display_set_size",
+                  "id": "activity_127",
+                  "inputs": {
+                    "WIDTH": {
+                      "shadow": {
+                        "type": "math_number",
+                        "id": "activity_128",
+                        "fields": {
+                          "NUM": 400
+                        }
+                      }
+                    },
+                    "HEIGHT": {
+                      "shadow": {
+                        "type": "math_number",
+                        "id": "activity_129",
+                        "fields": {
+                          "NUM": 240
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_set_position_preset",
+                      "id": "activity_130",
+                      "fields": {
+                        "POS": "centro"
+                      },
+                      "inputs": {
+                        "X": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "b2u=hZyiK;`X:8_}mut*",
+                            "fields": {
+                              "NUM": 0
+                            }
+                          }
+                        },
+                        "Y": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "XWdNfjpV:S.HBE{F:M6:",
+                            "fields": {
+                              "NUM": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_every_interval",
+          "id": "activity_157",
+          "x": 30,
+          "y": 390,
+          "fields": {
+            "INITIAL": true,
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "INTERVAL": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_158",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_139",
+                "fields": {
+                  "POS": "top_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_137",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_138",
+                            "fields": {
+                              "TEXT": "Vermelho (%): "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "vision_color_region",
+                            "id": "activity_132",
+                            "fields": {
+                              "TARGET": "red",
+                              "METRIC": "area",
+                              "SAMPLE_SOURCE": "current"
+                            },
+                            "inputs": {
+                              "X": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_133",
+                                  "fields": {
+                                    "NUM": 0
+                                  }
+                                }
+                              },
+                              "Y": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_134",
+                                  "fields": {
+                                    "NUM": 0
+                                  }
+                                }
+                              },
+                              "WIDTH": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_135",
+                                  "fields": {
+                                    "NUM": 100
+                                  }
+                                }
+                              },
+                              "HEIGHT": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_136",
+                                  "fields": {
+                                    "NUM": 100
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "display_show_text",
+                    "id": "activity_148",
+                    "fields": {
+                      "POS": "top_right"
+                    },
+                    "inputs": {
+                      "TEXT": {
+                        "block": {
+                          "type": "text_join",
+                          "id": "activity_146",
+                          "extraState": {
+                            "itemCount": 2
+                          },
+                          "inputs": {
+                            "ADD0": {
+                              "shadow": {
+                                "type": "text",
+                                "id": "activity_147",
+                                "fields": {
+                                  "TEXT": "Linha X (%): "
+                                }
+                              }
+                            },
+                            "ADD1": {
+                              "block": {
+                                "type": "vision_line_region",
+                                "id": "activity_140",
+                                "fields": {
+                                  "POLARITY": "dark",
+                                  "METRIC": "offset",
+                                  "SAMPLE_SOURCE": "current"
+                                },
+                                "inputs": {
+                                  "THRESHOLD": {
+                                    "shadow": {
+                                      "type": "math_number",
+                                      "id": "activity_145",
+                                      "fields": {
+                                        "NUM": 90
+                                      }
+                                    }
+                                  },
+                                  "X": {
+                                    "shadow": {
+                                      "type": "math_number",
+                                      "id": "activity_141",
+                                      "fields": {
+                                        "NUM": 0
+                                      }
+                                    }
+                                  },
+                                  "Y": {
+                                    "shadow": {
+                                      "type": "math_number",
+                                      "id": "activity_142",
+                                      "fields": {
+                                        "NUM": 60
+                                      }
+                                    }
+                                  },
+                                  "WIDTH": {
+                                    "shadow": {
+                                      "type": "math_number",
+                                      "id": "activity_143",
+                                      "fields": {
+                                        "NUM": 100
+                                      }
+                                    }
+                                  },
+                                  "HEIGHT": {
+                                    "shadow": {
+                                      "type": "math_number",
+                                      "id": "activity_144",
+                                      "fields": {
+                                        "NUM": 40
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "display_show_text",
+                        "id": "activity_152",
+                        "fields": {
+                          "POS": "middle_left"
+                        },
+                        "inputs": {
+                          "TEXT": {
+                            "block": {
+                              "type": "text_join",
+                              "id": "activity_150",
+                              "extraState": {
+                                "itemCount": 2
+                              },
+                              "inputs": {
+                                "ADD0": {
+                                  "shadow": {
+                                    "type": "text",
+                                    "id": "activity_151",
+                                    "fields": {
+                                      "TEXT": "Círculos: "
+                                    }
+                                  }
+                                },
+                                "ADD1": {
+                                  "block": {
+                                    "type": "vision_shape_metric",
+                                    "id": "activity_149",
+                                    "fields": {
+                                      "TARGET": "circle",
+                                      "METRIC": "count",
+                                      "SAMPLE_SOURCE": "current"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "display_show_text",
+                            "id": "activity_156",
+                            "fields": {
+                              "POS": "middle_right"
+                            },
+                            "inputs": {
+                              "TEXT": {
+                                "block": {
+                                  "type": "text_join",
+                                  "id": "activity_154",
+                                  "extraState": {
+                                    "itemCount": 2
+                                  },
+                                  "inputs": {
+                                    "ADD0": {
+                                      "shadow": {
+                                        "type": "text",
+                                        "id": "activity_155",
+                                        "fields": {
+                                          "TEXT": "Movimento (%): "
+                                        }
+                                      }
+                                    },
+                                    "ADD1": {
+                                      "block": {
+                                        "type": "vision_motion_intensity",
+                                        "id": "activity_153",
+                                        "fields": {
+                                          "METRIC": "intensity",
+                                          "SAMPLE_SOURCE": "current"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_every_interval",
+          "id": "activity_171",
+          "x": 1170,
+          "y": 290,
+          "fields": {
+            "INITIAL": true,
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "INTERVAL": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_172",
+                "fields": {
+                  "NUM": 2
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_162",
+                "fields": {
+                  "POS": "top_center"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_160",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_161",
+                            "fields": {
+                              "TEXT": "QR: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "vision_code_text",
+                            "id": "activity_159",
+                            "fields": {
+                              "KIND": "qr",
+                              "METRIC": "text",
+                              "SAMPLE_SOURCE": "current"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "display_show_text",
+                    "id": "activity_166",
+                    "fields": {
+                      "POS": "bottom_left"
+                    },
+                    "inputs": {
+                      "TEXT": {
+                        "block": {
+                          "type": "text_join",
+                          "id": "activity_164",
+                          "extraState": {
+                            "itemCount": 2
+                          },
+                          "inputs": {
+                            "ADD0": {
+                              "shadow": {
+                                "type": "text",
+                                "id": "activity_165",
+                                "fields": {
+                                  "TEXT": "Barras: "
+                                }
+                              }
+                            },
+                            "ADD1": {
+                              "block": {
+                                "type": "vision_code_text",
+                                "id": "activity_163",
+                                "fields": {
+                                  "KIND": "barcode",
+                                  "METRIC": "text",
+                                  "SAMPLE_SOURCE": "current"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "display_show_text",
+                        "id": "activity_170",
+                        "fields": {
+                          "POS": "bottom_right"
+                        },
+                        "inputs": {
+                          "TEXT": {
+                            "block": {
+                              "type": "text_join",
+                              "id": "activity_168",
+                              "extraState": {
+                                "itemCount": 2
+                              },
+                              "inputs": {
+                                "ADD0": {
+                                  "shadow": {
+                                    "type": "text",
+                                    "id": "activity_169",
+                                    "fields": {
+                                      "TEXT": "ArUco: "
+                                    }
+                                  }
+                                },
+                                "ADD1": {
+                                  "block": {
+                                    "type": "vision_code_text",
+                                    "id": "activity_167",
+                                    "fields": {
+                                      "KIND": "aruco",
+                                      "METRIC": "text",
+                                      "SAMPLE_SOURCE": "current"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "moduleResources": {
+      "version": 1,
+      "key": "44404613-5bcd-40b5-919b-280b77ef343d",
+      "items": []
+    }
+  },
+  "generatedPython": "import asyncio\nimport json\nimport runtime.system as system\n\nasync def main():\n    await system.execute_program(json.loads(\"{\\\"version\\\":1,\\\"vision\\\":{\\\"mode\\\":\\\"conventional\\\"},\\\"events\\\":[{\\\"event\\\":\\\"start\\\",\\\"block_id\\\":\\\"activity_131\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_camera\\\",\\\"overlay\\\":false,\\\"min_confidence\\\":50,\\\"block_id\\\":\\\"activity_125\\\"},{\\\"operation\\\":\\\"display.size\\\",\\\"width\\\":400,\\\"height\\\":240,\\\"block_id\\\":\\\"activity_127\\\"},{\\\"operation\\\":\\\"display.position\\\",\\\"position\\\":\\\"center\\\",\\\"block_id\\\":\\\"activity_130\\\"}]},{\\\"block_id\\\":\\\"activity_171\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"QR: \\\",{\\\"operation\\\":\\\"vision.code.read\\\",\\\"kind\\\":\\\"qr\\\",\\\"metric\\\":\\\"text\\\",\\\"block_id\\\":\\\"activity_159\\\"}],\\\"block_id\\\":\\\"activity_160\\\"},\\\"position\\\":\\\"top_center\\\",\\\"block_id\\\":\\\"activity_162\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Barras: \\\",{\\\"operation\\\":\\\"vision.code.read\\\",\\\"kind\\\":\\\"barcode\\\",\\\"metric\\\":\\\"text\\\",\\\"block_id\\\":\\\"activity_163\\\"}],\\\"block_id\\\":\\\"activity_164\\\"},\\\"position\\\":\\\"bottom_left\\\",\\\"block_id\\\":\\\"activity_166\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"ArUco: \\\",{\\\"operation\\\":\\\"vision.code.read\\\",\\\"kind\\\":\\\"aruco\\\",\\\"metric\\\":\\\"text\\\",\\\"block_id\\\":\\\"activity_167\\\"}],\\\"block_id\\\":\\\"activity_168\\\"},\\\"position\\\":\\\"bottom_right\\\",\\\"block_id\\\":\\\"activity_170\\\"}],\\\"interval\\\":2,\\\"stable_seconds\\\":0.1,\\\"hysteresis\\\":0,\\\"event\\\":\\\"periodic\\\",\\\"initial\\\":true},{\\\"block_id\\\":\\\"activity_157\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Vermelho (%): \\\",{\\\"operation\\\":\\\"vision.conventional.metric\\\",\\\"algorithm\\\":\\\"color\\\",\\\"metric\\\":\\\"area\\\",\\\"target\\\":\\\"red\\\",\\\"x\\\":0,\\\"y\\\":0,\\\"width\\\":100,\\\"height\\\":100,\\\"block_id\\\":\\\"activity_132\\\"}],\\\"block_id\\\":\\\"activity_137\\\"},\\\"position\\\":\\\"top_left\\\",\\\"block_id\\\":\\\"activity_139\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Linha X (%): \\\",{\\\"operation\\\":\\\"vision.conventional.metric\\\",\\\"algorithm\\\":\\\"line\\\",\\\"metric\\\":\\\"offset\\\",\\\"target\\\":\\\"90\\\",\\\"x\\\":0,\\\"y\\\":60,\\\"width\\\":100,\\\"height\\\":40,\\\"threshold\\\":90,\\\"polarity\\\":\\\"dark\\\",\\\"block_id\\\":\\\"activity_140\\\"}],\\\"block_id\\\":\\\"activity_146\\\"},\\\"position\\\":\\\"top_right\\\",\\\"block_id\\\":\\\"activity_148\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Círculos: \\\",{\\\"operation\\\":\\\"vision.conventional.metric\\\",\\\"algorithm\\\":\\\"shape\\\",\\\"metric\\\":\\\"count\\\",\\\"target\\\":\\\"circle\\\",\\\"block_id\\\":\\\"activity_149\\\"}],\\\"block_id\\\":\\\"activity_150\\\"},\\\"position\\\":\\\"middle_left\\\",\\\"block_id\\\":\\\"activity_152\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Movimento (%): \\\",{\\\"operation\\\":\\\"vision.conventional.metric\\\",\\\"algorithm\\\":\\\"motion\\\",\\\"metric\\\":\\\"intensity\\\",\\\"target\\\":\\\"\\\",\\\"block_id\\\":\\\"activity_153\\\"}],\\\"block_id\\\":\\\"activity_154\\\"},\\\"position\\\":\\\"middle_right\\\",\\\"block_id\\\":\\\"activity_156\\\"}],\\\"interval\\\":1,\\\"stable_seconds\\\":0.1,\\\"hysteresis\\\":0,\\\"event\\\":\\\"periodic\\\",\\\"initial\\\":true}]}\"))\n\nasyncio.run(main())\n",
+  "targetRuntimeVersion": "0.1.0",
+  "notes": "Sem modelo neural: vermelho, linha escura na faixa inferior, círculo, movimento, QR/barras/ArUco. Métricas a cada 1 s; códigos a cada 2 s. Câmera 400×240 central. Continua executando até pressionar Parar no SPW.",
+  "assets": [],
+  "visionMode": "conventional"
+}

@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "id": "ca000002-0000-4000-8000-000000000002",
+  "name": "IA: objetos e rastreamento",
+  "createdAt": "2026-12-09T23:17:15.218Z",
+  "updatedAt": "2026-12-10T23:54:58.834Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_when_program_starts",
+          "id": "activity_9",
+          "x": 60,
+          "y": 60,
+          "next": {
+            "block": {
+              "type": "display_show_camera",
+              "id": "activity_7",
+              "fields": {
+                "ACTION": "show",
+                "OVERLAY": true
+              },
+              "inputs": {
+                "MIN_CONF": {
+                  "shadow": {
+                    "type": "math_number",
+                    "id": "activity_8",
+                    "fields": {
+                      "NUM": 50
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_vision_object",
+          "id": "activity_14",
+          "x": 760,
+          "y": 60,
+          "fields": {
+            "CLASS": "person",
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1,
+            "TRANSITION": "change"
+          },
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_13",
+                "fields": {
+                  "POS": "middle_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_11",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_12",
+                            "fields": {
+                              "TEXT": "Pessoa presente: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "vision_object_sees",
+                            "id": "activity_10",
+                            "fields": {
+                              "CLASS": "person",
+                              "LABEL_MODE": "class",
+                              "SAMPLE_SOURCE": "event"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_every_interval",
+          "id": "activity_32",
+          "x": 770,
+          "y": 370,
+          "fields": {
+            "INITIAL": true,
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "INTERVAL": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_33",
+                "fields": {
+                  "NUM": 0.5
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_19",
+                "fields": {
+                  "POS": "top_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_17",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_18",
+                            "fields": {
+                              "TEXT": "Objetos ≥50%: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "vision_object_list",
+                            "id": "activity_15",
+                            "fields": {
+                              "SAMPLE_SOURCE": "current"
+                            },
+                            "inputs": {
+                              "MIN_CONF": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_16",
+                                  "fields": {
+                                    "NUM": 50
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "display_show_text",
+                    "id": "activity_23",
+                    "fields": {
+                      "POS": "top_right"
+                    },
+                    "inputs": {
+                      "TEXT": {
+                        "block": {
+                          "type": "text_join",
+                          "id": "activity_21",
+                          "extraState": {
+                            "itemCount": 2
+                          },
+                          "inputs": {
+                            "ADD0": {
+                              "shadow": {
+                                "type": "text",
+                                "id": "activity_22",
+                                "fields": {
+                                  "TEXT": "Quantidade: "
+                                }
+                              }
+                            },
+                            "ADD1": {
+                              "block": {
+                                "type": "vision_object_count",
+                                "id": "activity_20",
+                                "fields": {
+                                  "CLASS": "qualquer",
+                                  "LABEL_MODE": "class",
+                                  "SAMPLE_SOURCE": "current"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "display_show_text",
+                        "id": "activity_27",
+                        "fields": {
+                          "POS": "bottom_left"
+                        },
+                        "inputs": {
+                          "TEXT": {
+                            "block": {
+                              "type": "text_join",
+                              "id": "activity_25",
+                              "extraState": {
+                                "itemCount": 2
+                              },
+                              "inputs": {
+                                "ADD0": {
+                                  "shadow": {
+                                    "type": "text",
+                                    "id": "activity_26",
+                                    "fields": {
+                                      "TEXT": "ID pessoa: "
+                                    }
+                                  }
+                                },
+                                "ADD1": {
+                                  "block": {
+                                    "type": "vision_track_metric",
+                                    "id": "activity_24",
+                                    "fields": {
+                                      "CLASS": "person",
+                                      "METRIC": "id",
+                                      "SAMPLE_SOURCE": "current"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "display_show_text",
+                            "id": "activity_31",
+                            "fields": {
+                              "POS": "bottom_right"
+                            },
+                            "inputs": {
+                              "TEXT": {
+                                "block": {
+                                  "type": "text_join",
+                                  "id": "activity_29",
+                                  "extraState": {
+                                    "itemCount": 2
+                                  },
+                                  "inputs": {
+                                    "ADD0": {
+                                      "shadow": {
+                                        "type": "text",
+                                        "id": "activity_30",
+                                        "fields": {
+                                          "TEXT": "Velocidade (%/s): "
+                                        }
+                                      }
+                                    },
+                                    "ADD1": {
+                                      "block": {
+                                        "type": "vision_track_metric",
+                                        "id": "activity_28",
+                                        "fields": {
+                                          "CLASS": "person",
+                                          "METRIC": "speed",
+                                          "SAMPLE_SOURCE": "current"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "moduleResources": {
+      "version": 1,
+      "key": "175855f5-66c3-4d66-bb4b-bf52a0df2ce2",
+      "items": []
+    }
+  },
+  "generatedPython": "import asyncio\nimport json\nimport runtime.system as system\n\nasync def main():\n    await system.execute_program(json.loads(\"{\\\"version\\\":1,\\\"vision\\\":{\\\"mode\\\":\\\"objects\\\"},\\\"events\\\":[{\\\"event\\\":\\\"start\\\",\\\"block_id\\\":\\\"activity_9\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_camera\\\",\\\"overlay\\\":true,\\\"min_confidence\\\":50,\\\"block_id\\\":\\\"activity_7\\\"}]},{\\\"block_id\\\":\\\"activity_14\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Pessoa presente: \\\",{\\\"operation\\\":\\\"camera.sees\\\",\\\"label\\\":\\\"person\\\",\\\"block_id\\\":\\\"activity_10\\\",\\\"sample_source\\\":\\\"event\\\"}],\\\"block_id\\\":\\\"activity_11\\\"},\\\"position\\\":\\\"middle_left\\\",\\\"block_id\\\":\\\"activity_13\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0.1,\\\"hysteresis\\\":0,\\\"event\\\":\\\"condition\\\",\\\"transition\\\":\\\"change\\\",\\\"condition\\\":{\\\"operation\\\":\\\"camera.sees\\\",\\\"label\\\":\\\"person\\\"}},{\\\"block_id\\\":\\\"activity_32\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Objetos ≥50%: \\\",{\\\"operation\\\":\\\"vision.object.list\\\",\\\"min_confidence\\\":50,\\\"block_id\\\":\\\"activity_15\\\"}],\\\"block_id\\\":\\\"activity_17\\\"},\\\"position\\\":\\\"top_left\\\",\\\"block_id\\\":\\\"activity_19\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Quantidade: \\\",{\\\"operation\\\":\\\"camera.count\\\",\\\"label\\\":\\\"qualquer\\\",\\\"block_id\\\":\\\"activity_20\\\"}],\\\"block_id\\\":\\\"activity_21\\\"},\\\"position\\\":\\\"top_right\\\",\\\"block_id\\\":\\\"activity_23\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"ID pessoa: \\\",{\\\"operation\\\":\\\"vision.track.metric\\\",\\\"label\\\":\\\"person\\\",\\\"metric\\\":\\\"id\\\",\\\"block_id\\\":\\\"activity_24\\\"}],\\\"block_id\\\":\\\"activity_25\\\"},\\\"position\\\":\\\"bottom_left\\\",\\\"block_id\\\":\\\"activity_27\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Velocidade (%/s): \\\",{\\\"operation\\\":\\\"vision.track.metric\\\",\\\"label\\\":\\\"person\\\",\\\"metric\\\":\\\"speed\\\",\\\"block_id\\\":\\\"activity_28\\\"}],\\\"block_id\\\":\\\"activity_29\\\"},\\\"position\\\":\\\"bottom_right\\\",\\\"block_id\\\":\\\"activity_31\\\"}],\\\"interval\\\":0.5,\\\"stable_seconds\\\":0.1,\\\"hysteresis\\\":0,\\\"event\\\":\\\"periodic\\\",\\\"initial\\\":true}]}\"))\n\nasyncio.run(main())\n",
+  "targetRuntimeVersion": "0.1.0",
+  "notes": "Caixas/lista com pontuação mínima de 50%, evento de presença e ID/velocidade de pessoa (% da imagem/s). ID é temporário; ausência usa -1. Atualiza métricas a cada 0,5 s. Pare pelo SPW.",
+  "assets": [],
+  "visionMode": "objects"
+}

@@ -7,6 +7,7 @@ import {
   type RobotProject,
   type WorkspaceJson,
 } from "../lib/project";
+import { visionModeChangeReason, type VisionMode } from "../lib/vision";
 import {
   deleteLocalProject,
   ensureLocalProject,
@@ -14,12 +15,12 @@ import {
   readLocalDraft,
   restoreDocument,
   saveLocalProject,
-  writeLocalDraft,
+  readLocalSession,
+  writeLocalSession,
 } from "../lib/storage";
-import { HELLO_WORLD_WORKSPACE_JSON } from "../components/blockly/workspace-templates";
+import { EXAMPLE_PROJECTS, RETIRED_EXAMPLE_IDS } from "../components/blockly/workspace-templates";
 import { generatePythonFromWorkspaceJson } from "../components/blockly/workspace";
 
-const helloWorldId = "4b169f32-c741-4cee-b69d-afc288f89a9f";
 type SessionState = { documents: EditorDocument[]; selectedId: string; projects: RobotProject[] };
 
 export function useEditorSession() {
@@ -42,14 +43,11 @@ export function useEditorSession() {
   }, []);
 
   const persistDraft = useCallback(() => {
-    const document = current.current.documents.find(
-      (item) => item.id === current.current.selectedId,
-    );
-    if (!document) return;
     try {
-      writeLocalDraft(document);
+      writeLocalSession(current.current.documents, current.current.selectedId);
+      setMessage(previous => previous === "O navegador não conseguiu salvar as abas abertas. Libere espaço e tente salvar novamente." ? "" : previous);
     } catch {
-      setMessage("O navegador não conseguiu salvar o rascunho.");
+      setMessage("O navegador não conseguiu salvar as abas abertas. Libere espaço e tente salvar novamente.");
     }
   }, []);
 
@@ -58,31 +56,51 @@ export function useEditorSession() {
     let cancelled = false;
     async function initialize() {
       let draft: ReturnType<typeof readLocalDraft> = null;
+      let savedSession: ReturnType<typeof readLocalSession> = null;
       try {
-        draft = readLocalDraft();
+        savedSession = readLocalSession();
+        if (!savedSession) draft = readLocalDraft();
       } catch {
         setMessage("Não foi possível restaurar o rascunho.");
       }
       let projects: RobotProject[] = [];
+      let retiredDraft = false;
       try {
-        await ensureLocalProject(helloWorldId, () => ({
-          ...projectFromDocument({
-            ...newDocument(),
-            name: "Hello World",
-            workspace: HELLO_WORLD_WORKSPACE_JSON,
-            code: generatePythonFromWorkspaceJson(HELLO_WORLD_WORKSPACE_JSON),
-          }),
-          id: helloWorldId,
-        }));
+        for (const id of RETIRED_EXAMPLE_IDS) await deleteLocalProject(id);
+        if (draft?.id && (RETIRED_EXAMPLE_IDS as readonly string[]).includes(draft.id)) {
+          draft = null;
+          retiredDraft = true;
+        }
+        for (const example of EXAMPLE_PROJECTS) {
+          await ensureLocalProject(example.id, () => ({
+            ...projectFromDocument({
+              ...newDocument(),
+              name: example.name,
+              workspace: example.workspace,
+              code: generatePythonFromWorkspaceJson(example.workspace),
+              visionMode: example.visionMode,
+            }),
+            id: example.id,
+            notes: example.notes,
+          }));
+        }
         projects = await listLocalProjects();
       } catch {
         if (!cancelled) setMessage("Falha ao carregar projetos locais.");
       }
       if (cancelled) return;
       commit((previous) => {
-        const document = draft ? restoreDocument(draft, projects) : previous.documents[0];
-        return { documents: [document], selectedId: document.id, projects };
+        const entries = savedSession?.documents.filter(item =>
+          !item.draft.id || !(RETIRED_EXAMPLE_IDS as readonly string[]).includes(item.draft.id));
+        const documents = entries?.length
+          ? entries.map(item => ({ ...restoreDocument(item.draft, projects), id: item.tabId }))
+          : [draft ? restoreDocument(draft, projects) : previous.documents[0]];
+        const selectedId = documents.some(item => item.id === savedSession?.selectedId)
+          ? savedSession!.selectedId : documents[0].id;
+        return { documents, selectedId, projects };
       });
+      // Migrate the legacy draft and persist any retired-example cleanup.
+      if (savedSession || draft || retiredDraft) persistDraft();
       setReady(true);
     }
     void initialize();
@@ -90,7 +108,7 @@ export function useEditorSession() {
       cancelled = true;
       mounted.current = false;
     };
-  }, [commit]);
+  }, [commit, persistDraft]);
 
   async function operate(action: () => Promise<void>): Promise<boolean> {
     if (lock.current || !mounted.current) return false;
@@ -146,16 +164,16 @@ export function useEditorSession() {
     setMessage("");
   }
 
-  function openProject(project: RobotProject) {
+  function openProject(project: RobotProject, origin: "local" | "device" = "local") {
     if (lock.current) return;
     const existing = current.current.documents.find(
-      (document) => document.saved?.id === project.id,
+      (document) => document.saved?.id === project.id && (document.origin ?? "local") === origin,
     );
     if (existing) {
       selectDocument(existing.id);
       return;
     }
-    const document = newDocument(project);
+    const document = newDocument(project, origin);
     commit((previous) => ({
       ...previous,
       documents: [...previous.documents, document],
@@ -185,27 +203,28 @@ export function useEditorSession() {
     });
   }
 
-  async function saveDocument(id: string, name?: string, close = false) {
+  async function saveDocument(id: string, name?: string, close = false, writer = saveLocalProject, origin: "local" | "device" = "local") {
     return operate(async () => {
       const document = current.current.documents.find((item) => item.id === id);
       if (!document) throw new Error("O documento não está mais aberto.");
       const snapshot = projectFromDocument(document, name ?? document.name);
-      const saved = await saveLocalProject(snapshot);
+      const saved = await writer(snapshot);
       commit((previous) => ({
         ...previous,
-        projects: [...previous.projects.filter((item) => item.id !== saved.id), saved],
+        projects: origin === "local" ? [...previous.projects.filter((item) => item.id !== saved.id), saved] : previous.projects,
         documents: previous.documents.map((item) =>
           item.id === id
             ? {
                 ...item,
                 name: item.name === document.name ? saved.name : item.name,
                 saved,
+                origin,
               }
             : item,
         ),
       }));
       if (close) removeDocument(id);
-      if (mounted.current) setMessage("Projeto salvo neste navegador.");
+      if (mounted.current) setMessage(origin === "device" ? "Programa salvo no dispositivo" : "Projeto salvo neste navegador.");
     });
   }
 
@@ -221,15 +240,19 @@ export function useEditorSession() {
         ...previous,
         projects: previous.projects.map((item) => (item.id === saved.id ? saved : item)),
         documents: previous.documents.map((document) =>
-          document.saved?.id === saved.id ? { ...document, name: saved.name, saved } : document,
+          (document.origin ?? "local") === "local" && document.saved?.id === saved.id ? { ...document, name: saved.name, saved } : document,
         ),
       }));
     });
   }
 
-  async function renameDocument(id: string, name: string) {
+  async function renameDocument(id: string, name: string, writer = saveLocalProject) {
     const document = current.current.documents.find((item) => item.id === id);
     if (!document || !name.trim() || lock.current) return false;
+    if (document.saved && document.origin === "device") return operate(async () => {
+      const saved = await writer({ ...document.saved!, name: name.trim(), updatedAt: new Date().toISOString() });
+      commit(previous => ({ ...previous, documents: previous.documents.map(item => item.id === id ? { ...item, name: saved.name, saved } : item) }));
+    });
     if (document.saved) return renameProject(document.saved, name);
     commit((previous) => ({
       ...previous,
@@ -247,6 +270,7 @@ export function useEditorSession() {
         ...project,
         id: crypto.randomUUID(),
         name: `${project.name} (cópia)`,
+        workspace: project.workspace.moduleResources ? { ...project.workspace, moduleResources: { ...(project.workspace.moduleResources as object), key: crypto.randomUUID() } } : project.workspace,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       });
@@ -262,7 +286,7 @@ export function useEditorSession() {
         ...previous,
         projects: previous.projects.filter((item) => item.id !== id),
         documents: previous.documents.map((document) =>
-          document.saved?.id === id ? { ...document, saved: null } : document,
+          (document.origin ?? "local") === "local" && document.saved?.id === id ? { ...document, saved: null } : document,
         ),
       }));
       if (mounted.current) setMessage("Projeto excluído do navegador.");
@@ -270,7 +294,21 @@ export function useEditorSession() {
   }
 
   const activeDocument = state.documents.find((document) => document.id === state.selectedId)!;
+  function updateAssets(id: string, assets: NonNullable<EditorDocument["assets"]>) {
+    commit(previous => ({ ...previous, documents: previous.documents.map(document =>
+      document.id === id ? { ...document, assets } : document) }));
+    persistDraft();
+  }
+  function updateVisionMode(id: string, visionMode: VisionMode) {
+    const document = current.current.documents.find(item => item.id === id);
+    if (!document || (visionMode !== document.visionMode && visionModeChangeReason(document.workspace, visionMode))) return;
+    commit(previous => ({ ...previous, documents: previous.documents.map(document =>
+      document.id === id ? { ...document, visionMode } : document) }));
+    persistDraft();
+  }
   return {
+    updateAssets,
+    updateVisionMode,
     documents: state.documents,
     activeDocument,
     projects: state.projects,

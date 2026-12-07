@@ -1,0 +1,1524 @@
+{
+  "schemaVersion": 1,
+  "id": "ca000007-0000-4000-8000-000000000107",
+  "name": "Robô: presença e ambiente",
+  "createdAt": "2026-12-10T08:57:11.054Z",
+  "updatedAt": "2026-12-10T22:19:29.075Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_when_program_starts",
+          "id": "activity_199",
+          "x": 910,
+          "y": 1510,
+          "next": {
+            "block": {
+              "type": "display_show_image",
+              "id": "robot_background_image",
+              "fields": {
+                "FILE": "logo.png"
+              },
+              "next": {
+                "block": {
+                  "type": "variables_set",
+                  "id": "activity_185",
+                  "fields": {
+                    "VAR": {
+                      "id": "activity_var_pronto"
+                    }
+                  },
+                  "inputs": {
+                    "VALUE": {
+                      "shadow": {
+                        "type": "logic_boolean",
+                        "id": "activity_186",
+                        "fields": {
+                          "BOOL": "FALSE"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "variables_set",
+                      "id": "activity_187",
+                      "fields": {
+                        "VAR": {
+                          "id": "activity_var_sentido_motor"
+                        }
+                      },
+                      "inputs": {
+                        "VALUE": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "activity_188",
+                            "fields": {
+                              "NUM": 0
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "module_stepper_stop",
+                          "id": "activity_189",
+                          "fields": {
+                            "ADDRESS": "motor_de_passo-16"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "module_servo_position",
+                              "id": "activity_190",
+                              "fields": {
+                                "ADDRESS": "servomotor-32",
+                                "MODE": "angle",
+                                "SIDE": "center"
+                              },
+                              "inputs": {
+                                "VALUE": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "id": "activity_191",
+                                    "fields": {
+                                      "NUM": 90
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "variables_set",
+                                  "id": "activity_192",
+                                  "fields": {
+                                    "VAR": {
+                                      "id": "activity_var_posicao_servo"
+                                    }
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "id": "activity_193",
+                                        "fields": {
+                                          "NUM": 90
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "display_show_text",
+                                      "id": "activity_194",
+                                      "fields": {
+                                        "POS": "top_center"
+                                      },
+                                      "inputs": {
+                                        "TEXT": {
+                                          "shadow": {
+                                            "type": "text",
+                                            "id": "activity_195",
+                                            "fields": {
+                                              "TEXT": "Presença e ambiente"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "procedures_callnoreturn",
+                                          "id": "activity_196",
+                                          "extraState": {
+                                            "name": "Exibir estado do motor"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "variables_set",
+                                              "id": "activity_197",
+                                              "fields": {
+                                                "VAR": {
+                                                  "id": "activity_var_pronto"
+                                                }
+                                              },
+                                              "inputs": {
+                                                "VALUE": {
+                                                  "shadow": {
+                                                    "type": "logic_boolean",
+                                                    "id": "activity_198",
+                                                    "fields": {
+                                                      "BOOL": "TRUE"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_ir_pair_changed",
+          "id": "activity_228",
+          "x": 760,
+          "y": 60,
+          "fields": {
+            "LEFT": "infravermelho-8",
+            "RIGHT": "infravermelho-9",
+            "STABLE_SECONDS": 0.05,
+            "SAMPLE_INTERVAL": 0.05
+          },
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "control_wait_until",
+                "id": "activity_201",
+                "inputs": {
+                  "COND": {
+                    "block": {
+                      "type": "variables_get",
+                      "id": "activity_200",
+                      "fields": {
+                        "VAR": {
+                          "id": "activity_var_pronto"
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "variables_set",
+                    "id": "activity_203",
+                    "fields": {
+                      "VAR": {
+                        "id": "activity_var_ir_esquerdo"
+                      }
+                    },
+                    "inputs": {
+                      "VALUE": {
+                        "block": {
+                          "type": "module_infrared",
+                          "id": "activity_202",
+                          "fields": {
+                            "ADDRESS": "infravermelho-8",
+                            "SAMPLE_SOURCE": "event",
+                            "CHANNEL": "0"
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "variables_set",
+                        "id": "activity_205",
+                        "fields": {
+                          "VAR": {
+                            "id": "activity_var_ir_direito"
+                          }
+                        },
+                        "inputs": {
+                          "VALUE": {
+                            "block": {
+                              "type": "module_infrared",
+                              "id": "activity_204",
+                              "fields": {
+                                "ADDRESS": "infravermelho-9",
+                                "SAMPLE_SOURCE": "event",
+                                "CHANNEL": "0"
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "control_if_else",
+                            "id": "activity_227",
+                            "inputs": {
+                              "COND": {
+                                "block": {
+                                  "type": "variables_get",
+                                  "id": "activity_206",
+                                  "fields": {
+                                    "VAR": {
+                                      "id": "activity_var_ir_esquerdo"
+                                    }
+                                  }
+                                }
+                              },
+                              "DO": {
+                                "block": {
+                                  "type": "control_if_else",
+                                  "id": "activity_216",
+                                  "inputs": {
+                                    "COND": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "id": "activity_207",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "activity_var_ir_direito"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "DO": {
+                                      "block": {
+                                        "type": "procedures_callnoreturn",
+                                        "id": "activity_208",
+                                        "extraState": {
+                                          "name": "Aplicar direção",
+                                          "params": [
+                                            "novo_lado",
+                                            "novo_sentido",
+                                            "novo_angulo"
+                                          ]
+                                        },
+                                        "inputs": {
+                                          "ARG0": {
+                                            "shadow": {
+                                              "type": "text",
+                                              "id": "activity_209",
+                                              "fields": {
+                                                "TEXT": "Ambos"
+                                              }
+                                            }
+                                          },
+                                          "ARG1": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "activity_210",
+                                              "fields": {
+                                                "NUM": 0
+                                              }
+                                            }
+                                          },
+                                          "ARG2": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "activity_211",
+                                              "fields": {
+                                                "NUM": 90
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "ELSE": {
+                                      "block": {
+                                        "type": "procedures_callnoreturn",
+                                        "id": "activity_212",
+                                        "extraState": {
+                                          "name": "Aplicar direção",
+                                          "params": [
+                                            "novo_lado",
+                                            "novo_sentido",
+                                            "novo_angulo"
+                                          ]
+                                        },
+                                        "inputs": {
+                                          "ARG0": {
+                                            "shadow": {
+                                              "type": "text",
+                                              "id": "activity_213",
+                                              "fields": {
+                                                "TEXT": "Esquerda"
+                                              }
+                                            }
+                                          },
+                                          "ARG1": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "activity_214",
+                                              "fields": {
+                                                "NUM": -1
+                                              }
+                                            }
+                                          },
+                                          "ARG2": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "activity_215",
+                                              "fields": {
+                                                "NUM": 150
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "ELSE": {
+                                "block": {
+                                  "type": "control_if_else",
+                                  "id": "activity_226",
+                                  "inputs": {
+                                    "COND": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "id": "activity_217",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "activity_var_ir_direito"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "DO": {
+                                      "block": {
+                                        "type": "procedures_callnoreturn",
+                                        "id": "activity_218",
+                                        "extraState": {
+                                          "name": "Aplicar direção",
+                                          "params": [
+                                            "novo_lado",
+                                            "novo_sentido",
+                                            "novo_angulo"
+                                          ]
+                                        },
+                                        "inputs": {
+                                          "ARG0": {
+                                            "shadow": {
+                                              "type": "text",
+                                              "id": "activity_219",
+                                              "fields": {
+                                                "TEXT": "Direita"
+                                              }
+                                            }
+                                          },
+                                          "ARG1": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "activity_220",
+                                              "fields": {
+                                                "NUM": 1
+                                              }
+                                            }
+                                          },
+                                          "ARG2": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "activity_221",
+                                              "fields": {
+                                                "NUM": 30
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "ELSE": {
+                                      "block": {
+                                        "type": "procedures_callnoreturn",
+                                        "id": "activity_222",
+                                        "extraState": {
+                                          "name": "Aplicar direção",
+                                          "params": [
+                                            "novo_lado",
+                                            "novo_sentido",
+                                            "novo_angulo"
+                                          ]
+                                        },
+                                        "inputs": {
+                                          "ARG0": {
+                                            "shadow": {
+                                              "type": "text",
+                                              "id": "activity_223",
+                                              "fields": {
+                                                "TEXT": "Nenhum"
+                                              }
+                                            }
+                                          },
+                                          "ARG1": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "activity_224",
+                                              "fields": {
+                                                "NUM": 0
+                                              }
+                                            }
+                                          },
+                                          "ARG2": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "activity_225",
+                                              "fields": {
+                                                "NUM": 90
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "procedures_defnoreturn",
+          "id": "activity_266",
+          "x": 1750,
+          "y": 50,
+          "extraState": {
+            "params": [
+              {
+                "name": "novo_lado",
+                "id": "activity_var_novo_lado"
+              },
+              {
+                "name": "novo_sentido",
+                "id": "activity_var_novo_sentido"
+              },
+              {
+                "name": "novo_angulo",
+                "id": "activity_var_novo_angulo"
+              }
+            ]
+          },
+          "icons": {
+            "comment": {
+              "text": "Descreva esta função...",
+              "pinned": false,
+              "height": 80,
+              "width": 160
+            }
+          },
+          "fields": {
+            "NAME": "Aplicar direção"
+          },
+          "inputs": {
+            "STACK": {
+              "block": {
+                "type": "variables_set",
+                "id": "activity_230",
+                "fields": {
+                  "VAR": {
+                    "id": "activity_var_lado"
+                  }
+                },
+                "inputs": {
+                  "VALUE": {
+                    "block": {
+                      "type": "variables_get",
+                      "id": "activity_229",
+                      "fields": {
+                        "VAR": {
+                          "id": "activity_var_novo_lado"
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "display_show_text",
+                    "id": "activity_234",
+                    "fields": {
+                      "POS": "center"
+                    },
+                    "inputs": {
+                      "TEXT": {
+                        "block": {
+                          "type": "text_join",
+                          "id": "activity_232",
+                          "extraState": {
+                            "itemCount": 2
+                          },
+                          "inputs": {
+                            "ADD0": {
+                              "shadow": {
+                                "type": "text",
+                                "id": "activity_233",
+                                "fields": {
+                                  "TEXT": "Presença: "
+                                }
+                              }
+                            },
+                            "ADD1": {
+                              "block": {
+                                "type": "variables_get",
+                                "id": "activity_231",
+                                "fields": {
+                                  "VAR": {
+                                    "id": "activity_var_lado"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "control_if",
+                        "id": "activity_257",
+                        "inputs": {
+                          "COND": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "activity_237",
+                              "fields": {
+                                "OP": "NEQ"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "variables_get",
+                                    "id": "activity_235",
+                                    "fields": {
+                                      "VAR": {
+                                        "id": "activity_var_novo_sentido"
+                                      }
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "variables_get",
+                                    "id": "activity_236",
+                                    "fields": {
+                                      "VAR": {
+                                        "id": "activity_var_sentido_motor"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "DO": {
+                            "block": {
+                              "type": "module_stepper_stop",
+                              "id": "activity_238",
+                              "fields": {
+                                "ADDRESS": "motor_de_passo-16"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "control_if",
+                                  "id": "activity_254",
+                                  "inputs": {
+                                    "COND": {
+                                      "block": {
+                                        "type": "logic_compare",
+                                        "id": "activity_240",
+                                        "fields": {
+                                          "OP": "NEQ"
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "variables_get",
+                                              "id": "activity_239",
+                                              "fields": {
+                                                "VAR": {
+                                                  "id": "activity_var_novo_sentido"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "activity_241",
+                                              "fields": {
+                                                "NUM": 0
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "DO": {
+                                      "block": {
+                                        "type": "control_if_else",
+                                        "id": "activity_253",
+                                        "inputs": {
+                                          "COND": {
+                                            "block": {
+                                              "type": "logic_compare",
+                                              "id": "activity_243",
+                                              "fields": {
+                                                "OP": "LT"
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "variables_get",
+                                                    "id": "activity_242",
+                                                    "fields": {
+                                                      "VAR": {
+                                                        "id": "activity_var_novo_sentido"
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "activity_244",
+                                                    "fields": {
+                                                      "NUM": 0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "DO": {
+                                            "block": {
+                                              "type": "module_stepper_run",
+                                              "id": "activity_245",
+                                              "fields": {
+                                                "ADDRESS": "motor_de_passo-16",
+                                                "MODE": "continuous",
+                                                "DIRECTION": "-1"
+                                              },
+                                              "inputs": {
+                                                "SECONDS": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "activity_246",
+                                                    "fields": {
+                                                      "NUM": 0
+                                                    }
+                                                  }
+                                                },
+                                                "SPEED": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "activity_247",
+                                                    "fields": {
+                                                      "NUM": 250
+                                                    }
+                                                  }
+                                                },
+                                                "ACCELERATION": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "activity_248",
+                                                    "fields": {
+                                                      "NUM": 500
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "ELSE": {
+                                            "block": {
+                                              "type": "module_stepper_run",
+                                              "id": "activity_249",
+                                              "fields": {
+                                                "ADDRESS": "motor_de_passo-16",
+                                                "MODE": "continuous",
+                                                "DIRECTION": "1"
+                                              },
+                                              "inputs": {
+                                                "SECONDS": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "activity_250",
+                                                    "fields": {
+                                                      "NUM": 0
+                                                    }
+                                                  }
+                                                },
+                                                "SPEED": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "activity_251",
+                                                    "fields": {
+                                                      "NUM": 250
+                                                    }
+                                                  }
+                                                },
+                                                "ACCELERATION": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "activity_252",
+                                                    "fields": {
+                                                      "NUM": 500
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "variables_set",
+                                      "id": "activity_256",
+                                      "fields": {
+                                        "VAR": {
+                                          "id": "activity_var_sentido_motor"
+                                        }
+                                      },
+                                      "inputs": {
+                                        "VALUE": {
+                                          "block": {
+                                            "type": "variables_get",
+                                            "id": "activity_255",
+                                            "fields": {
+                                              "VAR": {
+                                                "id": "activity_var_novo_sentido"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "control_if",
+                            "id": "activity_265",
+                            "inputs": {
+                              "COND": {
+                                "block": {
+                                  "type": "logic_compare",
+                                  "id": "activity_260",
+                                  "fields": {
+                                    "OP": "NEQ"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "id": "activity_258",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "activity_var_novo_angulo"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "id": "activity_259",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "activity_var_posicao_servo"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "DO": {
+                                "block": {
+                                  "type": "module_servo_position",
+                                  "id": "activity_262",
+                                  "fields": {
+                                    "ADDRESS": "servomotor-32",
+                                    "MODE": "angle",
+                                    "SIDE": "center"
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "id": "activity_261",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "activity_var_novo_angulo"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "variables_set",
+                                      "id": "activity_264",
+                                      "fields": {
+                                        "VAR": {
+                                          "id": "activity_var_posicao_servo"
+                                        }
+                                      },
+                                      "inputs": {
+                                        "VALUE": {
+                                          "block": {
+                                            "type": "variables_get",
+                                            "id": "activity_263",
+                                            "fields": {
+                                              "VAR": {
+                                                "id": "activity_var_novo_angulo"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_stepper_state",
+          "id": "activity_268",
+          "x": 1750,
+          "y": 1370,
+          "fields": {
+            "ADDRESS": "motor_de_passo-16",
+            "STATE": "changed",
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "procedures_callnoreturn",
+                "id": "activity_267",
+                "extraState": {
+                  "name": "Exibir estado do motor"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "procedures_defnoreturn",
+          "id": "activity_273",
+          "x": 1750,
+          "y": 1070,
+          "icons": {
+            "comment": {
+              "text": "Descreva esta função...",
+              "pinned": false,
+              "height": 80,
+              "width": 160
+            }
+          },
+          "fields": {
+            "NAME": "Exibir estado do motor"
+          },
+          "inputs": {
+            "STACK": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_272",
+                "fields": {
+                  "POS": "middle_right"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_270",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_271",
+                            "fields": {
+                              "TEXT": "Motor: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "module_stepper_read",
+                            "id": "activity_269",
+                            "fields": {
+                              "ADDRESS": "motor_de_passo-16",
+                              "METRIC": "state",
+                              "SAMPLE_SOURCE": "current"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_temperature",
+          "id": "activity_279",
+          "x": -390,
+          "y": 430,
+          "fields": {
+            "ADDRESS": "ambiental-3",
+            "COMPARE": "change",
+            "TRANSITION": "rising",
+            "STABLE_SECONDS": 0,
+            "SAMPLE_INTERVAL": 1,
+            "HYSTERESIS": 0
+          },
+          "inputs": {
+            "LIMIT": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_280",
+                "fields": {
+                  "NUM": 0.5
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_278",
+                "fields": {
+                  "POS": "top_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_275",
+                      "extraState": {
+                        "itemCount": 3
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_276",
+                            "fields": {
+                              "TEXT": "Temperatura: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "module_temperature",
+                            "id": "activity_274",
+                            "fields": {
+                              "ADDRESS": "ambiental-3",
+                              "SAMPLE_SOURCE": "event"
+                            }
+                          }
+                        },
+                        "ADD2": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_277",
+                            "fields": {
+                              "TEXT": " °C"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_humidity",
+          "id": "activity_286",
+          "x": -390,
+          "y": 790,
+          "fields": {
+            "ADDRESS": "ambiental-3",
+            "COMPARE": "change",
+            "TRANSITION": "rising",
+            "STABLE_SECONDS": 0,
+            "SAMPLE_INTERVAL": 1,
+            "HYSTERESIS": 0
+          },
+          "inputs": {
+            "LIMIT": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_287",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_285",
+                "fields": {
+                  "POS": "top_right"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_282",
+                      "extraState": {
+                        "itemCount": 3
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_283",
+                            "fields": {
+                              "TEXT": "Umidade: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "module_humidity",
+                            "id": "activity_281",
+                            "fields": {
+                              "ADDRESS": "ambiental-3",
+                              "SAMPLE_SOURCE": "event"
+                            }
+                          }
+                        },
+                        "ADD2": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_284",
+                            "fields": {
+                              "TEXT": " %"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_light",
+          "id": "activity_293",
+          "x": -390,
+          "y": 90,
+          "fields": {
+            "ADDRESS": "ambiental-3",
+            "LEVEL": "change",
+            "TRANSITION": "rising",
+            "STABLE_SECONDS": 0,
+            "SAMPLE_INTERVAL": 0.5,
+            "HYSTERESIS": 0
+          },
+          "inputs": {
+            "LIMIT": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_294",
+                "fields": {
+                  "NUM": 2
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_292",
+                "fields": {
+                  "POS": "middle_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_289",
+                      "extraState": {
+                        "itemCount": 3
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_290",
+                            "fields": {
+                              "TEXT": "Luz: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "module_light",
+                            "id": "activity_288",
+                            "fields": {
+                              "ADDRESS": "ambiental-3",
+                              "SAMPLE_SOURCE": "event"
+                            }
+                          }
+                        },
+                        "ADD2": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_291",
+                            "fields": {
+                              "TEXT": " %"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_imu_orientation_changed",
+          "id": "activity_300",
+          "x": -370,
+          "y": 1810,
+          "fields": {
+            "AXIS": "0",
+            "STABLE_SECONDS": 0,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "DELTA": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_301",
+                "fields": {
+                  "NUM": 2
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_299",
+                "fields": {
+                  "POS": "bottom_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_296",
+                      "extraState": {
+                        "itemCount": 3
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_297",
+                            "fields": {
+                              "TEXT": "Roll: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "native_imu_orientation",
+                            "id": "activity_295",
+                            "fields": {
+                              "SENSOR": "roll_deg",
+                              "SAMPLE_SOURCE": "event"
+                            }
+                          }
+                        },
+                        "ADD2": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_298",
+                            "fields": {
+                              "TEXT": " °"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_imu_acceleration_changed",
+          "id": "activity_307",
+          "x": -370,
+          "y": 1150,
+          "fields": {
+            "AXIS": "0",
+            "STABLE_SECONDS": 0,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "DELTA": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_308",
+                "fields": {
+                  "NUM": 0.2
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_306",
+                "fields": {
+                  "POS": "bottom_center"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_303",
+                      "extraState": {
+                        "itemCount": 3
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_304",
+                            "fields": {
+                              "TEXT": "Aceleração X: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "native_imu_acceleration",
+                            "id": "activity_302",
+                            "fields": {
+                              "AXIS": "0",
+                              "SAMPLE_SOURCE": "event"
+                            }
+                          }
+                        },
+                        "ADD2": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_305",
+                            "fields": {
+                              "TEXT": " m/s²"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_imu_gyroscope_changed",
+          "id": "activity_314",
+          "x": -370,
+          "y": 1470,
+          "fields": {
+            "AXIS": "2",
+            "STABLE_SECONDS": 0,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "DELTA": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_315",
+                "fields": {
+                  "NUM": 2
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_313",
+                "fields": {
+                  "POS": "bottom_right"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_310",
+                      "extraState": {
+                        "itemCount": 3
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_311",
+                            "fields": {
+                              "TEXT": "Giro Z: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "native_imu_gyroscope",
+                            "id": "activity_309",
+                            "fields": {
+                              "AXIS": "2",
+                              "SAMPLE_SOURCE": "event"
+                            }
+                          }
+                        },
+                        "ADD2": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_312",
+                            "fields": {
+                              "TEXT": " °/s"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_program_starts",
+          "id": "robot_background_music_start",
+          "x": 1450,
+          "y": 1510,
+          "next": {
+            "block": {
+              "type": "native_speaker_play",
+              "id": "robot_background_music",
+              "fields": {
+                "FILE": "fase-tigrun-qubodup.wav",
+                "LOOP": "TRUE"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "variables": [
+      {
+        "name": "pronto",
+        "id": "activity_var_pronto"
+      },
+      {
+        "name": "sentido_motor",
+        "id": "activity_var_sentido_motor"
+      },
+      {
+        "name": "posicao_servo",
+        "id": "activity_var_posicao_servo"
+      },
+      {
+        "name": "ir_esquerdo",
+        "id": "activity_var_ir_esquerdo"
+      },
+      {
+        "name": "ir_direito",
+        "id": "activity_var_ir_direito"
+      },
+      {
+        "name": "lado",
+        "id": "activity_var_lado"
+      },
+      {
+        "name": "novo_lado",
+        "id": "activity_var_novo_lado"
+      },
+      {
+        "name": "novo_sentido",
+        "id": "activity_var_novo_sentido"
+      },
+      {
+        "name": "novo_angulo",
+        "id": "activity_var_novo_angulo"
+      }
+    ],
+    "moduleResources": {
+      "version": 1,
+      "key": "921af01b-cc8f-43fc-bdcc-29dd44f4381e",
+      "items": [
+        {
+          "id": "motor_de_passo-16",
+          "name": "Motor de passo 1",
+          "kind": "motor_de_passo"
+        },
+        {
+          "id": "servomotor-32",
+          "name": "Servomotor 1",
+          "kind": "servomotor"
+        },
+        {
+          "id": "infravermelho-8",
+          "name": "IR esquerdo",
+          "kind": "infravermelho"
+        },
+        {
+          "id": "infravermelho-9",
+          "name": "IR direito",
+          "kind": "infravermelho"
+        },
+        {
+          "id": "ambiental-3",
+          "name": "Ambiental 1",
+          "kind": "ambiental"
+        }
+      ]
+    }
+  },
+  "generatedPython": "import asyncio\nimport json\nimport runtime.system as system\n\nasync def main():\n    await system.execute_program(json.loads(\"{\\\"version\\\":1,\\\"module_resources\\\":[{\\\"id\\\":\\\"motor_de_passo-16\\\",\\\"name\\\":\\\"Motor de passo 1\\\",\\\"kind\\\":\\\"motor_de_passo\\\"},{\\\"id\\\":\\\"servomotor-32\\\",\\\"name\\\":\\\"Servomotor 1\\\",\\\"kind\\\":\\\"servomotor\\\"},{\\\"id\\\":\\\"infravermelho-8\\\",\\\"name\\\":\\\"IR esquerdo\\\",\\\"kind\\\":\\\"infravermelho\\\"},{\\\"id\\\":\\\"infravermelho-9\\\",\\\"name\\\":\\\"IR direito\\\",\\\"kind\\\":\\\"infravermelho\\\"},{\\\"id\\\":\\\"ambiental-3\\\",\\\"name\\\":\\\"Ambiental 1\\\",\\\"kind\\\":\\\"ambiental\\\"}],\\\"module_mapping_key\\\":\\\"921af01b-cc8f-43fc-bdcc-29dd44f4381e\\\",\\\"variables\\\":[\\\"pronto\\\",\\\"sentido_motor\\\",\\\"posicao_servo\\\",\\\"ir_esquerdo\\\",\\\"ir_direito\\\",\\\"lado\\\",\\\"novo_lado\\\",\\\"novo_sentido\\\",\\\"novo_angulo\\\"],\\\"procedures\\\":[{\\\"name\\\":\\\"Aplicar direção\\\",\\\"block_id\\\":\\\"activity_266\\\",\\\"parameters\\\":[\\\"novo_lado\\\",\\\"novo_sentido\\\",\\\"novo_angulo\\\"],\\\"returns\\\":false,\\\"body\\\":[{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"lado\\\",\\\"value\\\":{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"novo_lado\\\",\\\"block_id\\\":\\\"activity_229\\\"},\\\"block_id\\\":\\\"activity_230\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Presença: \\\",{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"lado\\\",\\\"block_id\\\":\\\"activity_231\\\"}],\\\"block_id\\\":\\\"activity_232\\\"},\\\"block_id\\\":\\\"activity_234\\\"},{\\\"operation\\\":\\\"control.if\\\",\\\"condition\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"NEQ\\\",\\\"values\\\":[{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"novo_sentido\\\",\\\"block_id\\\":\\\"activity_235\\\"},{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"sentido_motor\\\",\\\"block_id\\\":\\\"activity_236\\\"}],\\\"block_id\\\":\\\"activity_237\\\"},\\\"body\\\":[{\\\"operation\\\":\\\"stepper.stop\\\",\\\"address\\\":\\\"motor_de_passo-16\\\",\\\"value\\\":0,\\\"block_id\\\":\\\"activity_238\\\"},{\\\"operation\\\":\\\"control.if\\\",\\\"condition\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"NEQ\\\",\\\"values\\\":[{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"novo_sentido\\\",\\\"block_id\\\":\\\"activity_239\\\"},0],\\\"block_id\\\":\\\"activity_240\\\"},\\\"body\\\":[{\\\"operation\\\":\\\"control.if\\\",\\\"condition\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"LT\\\",\\\"values\\\":[{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"novo_sentido\\\",\\\"block_id\\\":\\\"activity_242\\\"},0],\\\"block_id\\\":\\\"activity_243\\\"},\\\"body\\\":[{\\\"operation\\\":\\\"stepper.run\\\",\\\"address\\\":\\\"motor_de_passo-16\\\",\\\"mode\\\":\\\"continuous\\\",\\\"direction\\\":-1,\\\"duration\\\":0,\\\"speed\\\":250,\\\"acceleration\\\":500,\\\"block_id\\\":\\\"activity_245\\\"}],\\\"otherwise\\\":[{\\\"operation\\\":\\\"stepper.run\\\",\\\"address\\\":\\\"motor_de_passo-16\\\",\\\"mode\\\":\\\"continuous\\\",\\\"direction\\\":1,\\\"duration\\\":0,\\\"speed\\\":250,\\\"acceleration\\\":500,\\\"block_id\\\":\\\"activity_249\\\"}],\\\"block_id\\\":\\\"activity_253\\\"}],\\\"otherwise\\\":[],\\\"block_id\\\":\\\"activity_254\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"sentido_motor\\\",\\\"value\\\":{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"novo_sentido\\\",\\\"block_id\\\":\\\"activity_255\\\"},\\\"block_id\\\":\\\"activity_256\\\"}],\\\"otherwise\\\":[],\\\"block_id\\\":\\\"activity_257\\\"},{\\\"operation\\\":\\\"control.if\\\",\\\"condition\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"NEQ\\\",\\\"values\\\":[{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"novo_angulo\\\",\\\"block_id\\\":\\\"activity_258\\\"},{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"posicao_servo\\\",\\\"block_id\\\":\\\"activity_259\\\"}],\\\"block_id\\\":\\\"activity_260\\\"},\\\"body\\\":[{\\\"operation\\\":\\\"servo.position\\\",\\\"address\\\":\\\"servomotor-32\\\",\\\"value\\\":{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"novo_angulo\\\",\\\"block_id\\\":\\\"activity_261\\\"},\\\"block_id\\\":\\\"activity_262\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"posicao_servo\\\",\\\"value\\\":{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"novo_angulo\\\",\\\"block_id\\\":\\\"activity_263\\\"},\\\"block_id\\\":\\\"activity_264\\\"}],\\\"otherwise\\\":[],\\\"block_id\\\":\\\"activity_265\\\"}],\\\"return_value\\\":null},{\\\"name\\\":\\\"Exibir estado do motor\\\",\\\"block_id\\\":\\\"activity_273\\\",\\\"parameters\\\":[],\\\"returns\\\":false,\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Motor: \\\",{\\\"operation\\\":\\\"stepper.read\\\",\\\"address\\\":\\\"motor_de_passo-16\\\",\\\"metric\\\":\\\"state\\\",\\\"block_id\\\":\\\"activity_269\\\"}],\\\"block_id\\\":\\\"activity_270\\\"},\\\"position\\\":\\\"middle_right\\\",\\\"block_id\\\":\\\"activity_272\\\"}],\\\"return_value\\\":null}],\\\"events\\\":[{\\\"event\\\":\\\"start\\\",\\\"block_id\\\":\\\"activity_199\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_image\\\",\\\"file\\\":\\\"logo.png\\\",\\\"loop\\\":false,\\\"block_id\\\":\\\"robot_background_image\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"pronto\\\",\\\"value\\\":false,\\\"block_id\\\":\\\"activity_185\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"sentido_motor\\\",\\\"value\\\":0,\\\"block_id\\\":\\\"activity_187\\\"},{\\\"operation\\\":\\\"stepper.stop\\\",\\\"address\\\":\\\"motor_de_passo-16\\\",\\\"value\\\":0,\\\"block_id\\\":\\\"activity_189\\\"},{\\\"operation\\\":\\\"servo.position\\\",\\\"address\\\":\\\"servomotor-32\\\",\\\"value\\\":90,\\\"block_id\\\":\\\"activity_190\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"posicao_servo\\\",\\\"value\\\":90,\\\"block_id\\\":\\\"activity_192\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":\\\"Presença e ambiente\\\",\\\"position\\\":\\\"top_center\\\",\\\"block_id\\\":\\\"activity_194\\\"},{\\\"operation\\\":\\\"procedure.call\\\",\\\"name\\\":\\\"Exibir estado do motor\\\",\\\"arguments\\\":[],\\\"block_id\\\":\\\"activity_196\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"pronto\\\",\\\"value\\\":true,\\\"block_id\\\":\\\"activity_197\\\"}]},{\\\"event\\\":\\\"start\\\",\\\"block_id\\\":\\\"robot_background_music_start\\\",\\\"body\\\":[{\\\"operation\\\":\\\"audio.play\\\",\\\"file\\\":\\\"fase-tigrun-qubodup.wav\\\",\\\"loop\\\":true,\\\"block_id\\\":\\\"robot_background_music\\\"}]},{\\\"block_id\\\":\\\"activity_293\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Luz: \\\",{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"ambiental-3\\\",\\\"sensor\\\":\\\"light_percent\\\",\\\"channel\\\":0,\\\"block_id\\\":\\\"activity_288\\\",\\\"sample_source\\\":\\\"event\\\"},\\\" %\\\"],\\\"block_id\\\":\\\"activity_289\\\"},\\\"position\\\":\\\"middle_left\\\",\\\"block_id\\\":\\\"activity_292\\\"}],\\\"interval\\\":0.5,\\\"stable_seconds\\\":0,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"initial\\\":true,\\\"tolerance\\\":2,\\\"condition\\\":{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"ambiental-3\\\",\\\"sensor\\\":\\\"light_percent\\\"}},{\\\"block_id\\\":\\\"activity_228\\\",\\\"body\\\":[{\\\"operation\\\":\\\"control.wait_until\\\",\\\"condition\\\":{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"pronto\\\",\\\"block_id\\\":\\\"activity_200\\\"},\\\"block_id\\\":\\\"activity_201\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"ir_esquerdo\\\",\\\"value\\\":{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"infravermelho-8\\\",\\\"sensor\\\":\\\"infrared\\\",\\\"channel\\\":0,\\\"block_id\\\":\\\"activity_202\\\",\\\"sample_source\\\":\\\"event\\\"},\\\"block_id\\\":\\\"activity_203\\\"},{\\\"operation\\\":\\\"variable.set\\\",\\\"name\\\":\\\"ir_direito\\\",\\\"value\\\":{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"infravermelho-9\\\",\\\"sensor\\\":\\\"infrared\\\",\\\"channel\\\":0,\\\"block_id\\\":\\\"activity_204\\\",\\\"sample_source\\\":\\\"event\\\"},\\\"block_id\\\":\\\"activity_205\\\"},{\\\"operation\\\":\\\"control.if\\\",\\\"condition\\\":{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"ir_esquerdo\\\",\\\"block_id\\\":\\\"activity_206\\\"},\\\"body\\\":[{\\\"operation\\\":\\\"control.if\\\",\\\"condition\\\":{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"ir_direito\\\",\\\"block_id\\\":\\\"activity_207\\\"},\\\"body\\\":[{\\\"operation\\\":\\\"procedure.call\\\",\\\"name\\\":\\\"Aplicar direção\\\",\\\"arguments\\\":[\\\"Ambos\\\",0,90],\\\"block_id\\\":\\\"activity_208\\\"}],\\\"otherwise\\\":[{\\\"operation\\\":\\\"procedure.call\\\",\\\"name\\\":\\\"Aplicar direção\\\",\\\"arguments\\\":[\\\"Esquerda\\\",-1,150],\\\"block_id\\\":\\\"activity_212\\\"}],\\\"block_id\\\":\\\"activity_216\\\"}],\\\"otherwise\\\":[{\\\"operation\\\":\\\"control.if\\\",\\\"condition\\\":{\\\"operation\\\":\\\"variable.get\\\",\\\"name\\\":\\\"ir_direito\\\",\\\"block_id\\\":\\\"activity_217\\\"},\\\"body\\\":[{\\\"operation\\\":\\\"procedure.call\\\",\\\"name\\\":\\\"Aplicar direção\\\",\\\"arguments\\\":[\\\"Direita\\\",1,30],\\\"block_id\\\":\\\"activity_218\\\"}],\\\"otherwise\\\":[{\\\"operation\\\":\\\"procedure.call\\\",\\\"name\\\":\\\"Aplicar direção\\\",\\\"arguments\\\":[\\\"Nenhum\\\",0,90],\\\"block_id\\\":\\\"activity_222\\\"}],\\\"block_id\\\":\\\"activity_226\\\"}],\\\"block_id\\\":\\\"activity_227\\\"}],\\\"interval\\\":0.05,\\\"stable_seconds\\\":0.05,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"initial\\\":true,\\\"condition\\\":{\\\"operation\\\":\\\"event.source\\\",\\\"resource\\\":\\\"ir_pair\\\",\\\"address\\\":\\\"infravermelho-8\\\",\\\"right_address\\\":\\\"infravermelho-9\\\"}},{\\\"block_id\\\":\\\"activity_279\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Temperatura: \\\",{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"ambiental-3\\\",\\\"sensor\\\":\\\"temperature_c\\\",\\\"channel\\\":0,\\\"block_id\\\":\\\"activity_274\\\",\\\"sample_source\\\":\\\"event\\\"},\\\" °C\\\"],\\\"block_id\\\":\\\"activity_275\\\"},\\\"position\\\":\\\"top_left\\\",\\\"block_id\\\":\\\"activity_278\\\"}],\\\"interval\\\":1,\\\"stable_seconds\\\":0,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"initial\\\":true,\\\"tolerance\\\":0.5,\\\"condition\\\":{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"ambiental-3\\\",\\\"sensor\\\":\\\"temperature_c\\\"}},{\\\"block_id\\\":\\\"activity_286\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Umidade: \\\",{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"ambiental-3\\\",\\\"sensor\\\":\\\"humidity_percent\\\",\\\"channel\\\":0,\\\"block_id\\\":\\\"activity_281\\\",\\\"sample_source\\\":\\\"event\\\"},\\\" %\\\"],\\\"block_id\\\":\\\"activity_282\\\"},\\\"position\\\":\\\"top_right\\\",\\\"block_id\\\":\\\"activity_285\\\"}],\\\"interval\\\":1,\\\"stable_seconds\\\":0,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"initial\\\":true,\\\"tolerance\\\":1,\\\"condition\\\":{\\\"operation\\\":\\\"module.read\\\",\\\"address\\\":\\\"ambiental-3\\\",\\\"sensor\\\":\\\"humidity_percent\\\"}},{\\\"block_id\\\":\\\"activity_307\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Aceleração X: \\\",{\\\"operation\\\":\\\"native.read\\\",\\\"sensor\\\":\\\"acceleration_m_s2\\\",\\\"axis\\\":0,\\\"block_id\\\":\\\"activity_302\\\",\\\"sample_source\\\":\\\"event\\\"},\\\" m/s²\\\"],\\\"block_id\\\":\\\"activity_303\\\"},\\\"position\\\":\\\"bottom_center\\\",\\\"block_id\\\":\\\"activity_306\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"tolerance\\\":0.2,\\\"initial\\\":true,\\\"condition\\\":{\\\"operation\\\":\\\"native.read\\\",\\\"sensor\\\":\\\"acceleration_m_s2\\\",\\\"axis\\\":0}},{\\\"block_id\\\":\\\"activity_314\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Giro Z: \\\",{\\\"operation\\\":\\\"native.read\\\",\\\"sensor\\\":\\\"gyroscope_deg_s\\\",\\\"axis\\\":2,\\\"block_id\\\":\\\"activity_309\\\",\\\"sample_source\\\":\\\"event\\\"},\\\" °/s\\\"],\\\"block_id\\\":\\\"activity_310\\\"},\\\"position\\\":\\\"bottom_right\\\",\\\"block_id\\\":\\\"activity_313\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"tolerance\\\":2,\\\"initial\\\":true,\\\"condition\\\":{\\\"operation\\\":\\\"native.read\\\",\\\"sensor\\\":\\\"gyroscope_deg_s\\\",\\\"axis\\\":2}},{\\\"block_id\\\":\\\"activity_268\\\",\\\"body\\\":[{\\\"operation\\\":\\\"procedure.call\\\",\\\"name\\\":\\\"Exibir estado do motor\\\",\\\"arguments\\\":[],\\\"block_id\\\":\\\"activity_267\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"initial\\\":false,\\\"condition\\\":{\\\"operation\\\":\\\"event.source\\\",\\\"resource\\\":\\\"stepper\\\",\\\"address\\\":\\\"motor_de_passo-16\\\",\\\"state\\\":\\\"changed\\\",\\\"channel\\\":\\\"\\\"}},{\\\"block_id\\\":\\\"activity_300\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Roll: \\\",{\\\"operation\\\":\\\"native.read\\\",\\\"sensor\\\":\\\"roll_deg\\\",\\\"axis\\\":0,\\\"block_id\\\":\\\"activity_295\\\",\\\"sample_source\\\":\\\"event\\\"},\\\" °\\\"],\\\"block_id\\\":\\\"activity_296\\\"},\\\"position\\\":\\\"bottom_left\\\",\\\"block_id\\\":\\\"activity_299\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0,\\\"hysteresis\\\":0,\\\"event\\\":\\\"change\\\",\\\"tolerance\\\":2,\\\"initial\\\":true,\\\"condition\\\":{\\\"operation\\\":\\\"native.read\\\",\\\"sensor\\\":\\\"roll_deg\\\",\\\"axis\\\":0}}]}\"))\n\nasyncio.run(main())\n",
+  "targetRuntimeVersion": "0.1.0",
+  "notes": "Usa logo.png e fase-tigrun-qubodup.wav, incluídos por padrão no SER. EMITE SOM. A imagem fica ao fundo do painel; a música repete até parar pelo SPW. IR8=esquerda, IR9=direita, ambiental3, passo16 e servo32; confirme a montagem. Painel por eventos: temperatura varia ≥0,5 °C, umidade ≥1 ponto percentual, luz ≥2 pontos, roll/giro ≥2 e aceleração ≥0,2 m/s². Primeira leitura automática; aquisição ambiental a cada 0,5–1 s e IMU a cada 0,1 s. Aplicar direção envia comandos apenas quando o sentido/ângulo mudam. IR esquerdo inicia giro contínuo anti-horário; direito, horário; 250 meios-passos/s e aceleração de 500 meios-passos/s². Inverter o lado primeiro para e depois inicia o novo sentido. Ambos/nenhum param imediatamente após o evento estabilizar e centralizam o servo em 90°; laterais esquerda 150° e direita 30° (abertura de 60° em relação ao centro). O evento estado mudou consulta a telemetria do motor e atualiza a tela por uma função compartilhada. Não há laço de trechos, espera entre passos ou renovação manual em blocos: o executor mantém a autorização enquanto executa. Contagem/comando aceito não comprovam movimento físico sem encoder. Presença: aquisição solicitada a cada 0,05 s e estabilidade de 0,05 s; a cadência real depende do barramento. Pare no SPW.",
+  "assets": [],
+  "visionMode": "conventional"
+}

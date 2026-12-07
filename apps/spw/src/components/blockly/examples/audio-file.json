@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "ca000010-0000-4000-8000-000000000010",
+  "name": "Áudio: reproduzir arquivo WAV",
+  "createdAt": "2026-12-09T23:17:15.456Z",
+  "updatedAt": "2026-12-10T22:23:30.238Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_when_program_starts",
+          "id": "activity_333",
+          "x": 60,
+          "y": 60,
+          "next": {
+            "block": {
+              "type": "native_speaker_play",
+              "id": "activity_332",
+              "fields": {
+                "FILE": "fase-tigrun-qubodup.wav"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "moduleResources": {
+      "version": 1,
+      "key": "7b20483e-b58c-4be5-9955-7f3022086f9c",
+      "items": []
+    }
+  },
+  "generatedPython": "import asyncio\n\nimport runtime.system as system\nimport runtime.native.speaker as speaker\n\nasync def on_start_1():\n    await system.invoke(speaker.play_file, \"fase-tigrun-qubodup.wav\")\n\n\nasync def main():\n    system.prepare()\n    await asyncio.gather(\n        on_start_1(),\n    )\n\nif __name__ == \"__main__\":\n    try:\n        asyncio.run(main())\n    except (KeyboardInterrupt, system.StopProgram):\n        pass\n    finally:\n        system.cleanup()\n",
+  "targetRuntimeVersion": "0.1.0",
+  "notes": "EMITE SOM. Importe um arquivo WAV e selecione-o no bloco. O evento de conclusão encerra a sequência, independentemente da duração. Execute somente quando puder produzir áudio.",
+  "assets": [],
+  "visionMode": "conventional"
+}

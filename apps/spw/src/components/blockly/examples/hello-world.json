@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ca000001-0000-4000-8000-000000000001",
+  "name": "Primeiros passos: texto e tempo",
+  "createdAt": "2026-12-09T23:17:15.173Z",
+  "updatedAt": "2026-12-10T23:54:21.818Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_when_program_starts",
+          "id": "activity_6",
+          "x": 60,
+          "y": 60,
+          "next": {
+            "block": {
+              "type": "display_show_text",
+              "id": "activity_1",
+              "fields": {
+                "POS": "center"
+              },
+              "inputs": {
+                "TEXT": {
+                  "shadow": {
+                    "type": "text",
+                    "id": "activity_2",
+                    "fields": {
+                      "TEXT": "Olá! Este é o SER."
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "control_wait",
+                  "id": "activity_3",
+                  "inputs": {
+                    "DURATION": {
+                      "shadow": {
+                        "type": "math_number",
+                        "id": "activity_4",
+                        "fields": {
+                          "NUM": 5
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_clear",
+                      "id": "activity_5",
+                      "fields": {
+                        "SCOPE": "all",
+                        "KEY": ""
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "moduleResources": {
+      "version": 1,
+      "key": "253c6159-1c28-4162-bc87-b528bedcd905",
+      "items": []
+    }
+  },
+  "generatedPython": "import asyncio\n\nimport runtime.system as system\nimport runtime.native.display as display\n\nasync def on_start_1():\n    await system.invoke(display.show_text, 'Olá! Este é o SER.', position=\"center\", key=\"activity_1\")\n    await system.wait(5)\n    await system.invoke(display.clear, \"all\", \"\")\n\n\nasync def main():\n    system.prepare()\n    await asyncio.gather(\n        on_start_1(),\n    )\n\nif __name__ == \"__main__\":\n    try:\n        asyncio.run(main())\n    except (KeyboardInterrupt, system.StopProgram):\n        pass\n    finally:\n        system.cleanup()\n",
+  "targetRuntimeVersion": "0.1.0",
+  "notes": "Mostra uma mensagem, espera cinco segundos e limpa a tela. Sem câmera, motores ou som.",
+  "assets": [],
+  "visionMode": "conventional"
+}

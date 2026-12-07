@@ -1,0 +1,27 @@
+menu "RobotVASF módulos SER"
+config ROBOTVASF_MODULE_LAYOUT
+    string "Módulos lógicos (tipo:endereço separados por vírgula)"
+    default "ambiental:3"
+    help
+        Até cinco endereços: um ambiental, dois infravermelhos, um motor de passo
+        e um servomotor. Os tipos e faixas vêm de shared/modules/catalog.json.
+config ROBOTVASF_LDR_MIN
+    int "ADC LDR mínimo calibrado"
+    range 0 4094
+    default 0
+config ROBOTVASF_LDR_MAX
+    int "ADC LDR máximo calibrado"
+    range 1 4095
+    default 4095
+config ROBOTVASF_IR_ACTIVE_LOW
+    bool "Sensores IR detectam em nível baixo"
+    default y
+config ROBOTVASF_SERVO_MIN_US
+    int "Pulso mínimo do servo em microssegundos"
+    range 500 1500
+    default 1000
+config ROBOTVASF_SERVO_MAX_US
+    int "Pulso máximo do servo em microssegundos"
+    range 1500 2500
+    default 2000
+endmenu

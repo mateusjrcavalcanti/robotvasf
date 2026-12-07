@@ -1,0 +1,5 @@
+# Instalar como /etc/pam.d/robotvasf-ser-kiosk.
+# Sessão local do usuário do SER, aberta pelo serviço systemd.
+auth required pam_unix.so
+@include common-account
+@include common-session

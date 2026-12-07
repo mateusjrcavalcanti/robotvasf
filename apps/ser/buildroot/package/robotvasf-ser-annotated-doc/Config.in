@@ -1,0 +1,5 @@
+config BR2_PACKAGE_ROBOTVASF_SER_ANNOTATED_DOC
+	bool "annotated-doc para FastAPI do SER"
+	depends on BR2_PACKAGE_PYTHON3
+	help
+	  Dependência do FastAPI 0.121.3 usado pelo SER com Starlette 0.50.

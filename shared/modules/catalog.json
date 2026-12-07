@@ -1,0 +1,15 @@
+{
+  "spiProtocolVersion": 4,
+  "capabilityBits": {
+    "ambiental": 1,
+    "infravermelho": 2,
+    "motor_de_passo": 4,
+    "servomotor": 8
+  },
+  "types": [
+    {"key": "ambiental", "name": "Ambiental", "typeId": 2, "firstAddress": 3, "lastAddress": 6, "capabilities": ["ambiental"], "infraredChannels": 0, "maxPerBoard": 1},
+    {"key": "infravermelho", "name": "Infravermelho", "typeId": 3, "firstAddress": 8, "lastAddress": 11, "capabilities": ["infravermelho"], "infraredChannels": 1, "maxPerBoard": 2},
+    {"key": "motor_de_passo", "name": "Motor de passo", "typeId": 4, "firstAddress": 16, "lastAddress": 31, "capabilities": ["motor_de_passo"], "infraredChannels": 0, "maxPerBoard": 1},
+    {"key": "servomotor", "name": "Servomotor", "typeId": 5, "firstAddress": 32, "lastAddress": 47, "capabilities": ["servomotor"], "infraredChannels": 0, "maxPerBoard": 1}
+  ]
+}

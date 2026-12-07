@@ -1,8 +1,9 @@
-import { Save } from "lucide-react";
+import { Save, FileWarning, X } from "lucide-react";
 import { Button } from "./ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogBody,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -54,7 +55,7 @@ export function CloseTabDialog({
           }
         }}
       >
-        <DialogHeader>
+        <DialogHeader icon={FileWarning}>
           <DialogTitle>Salvar alterações antes de fechar?</DialogTitle>
           <DialogDescription>
             {pendingClose?.name.trim()
@@ -64,12 +65,14 @@ export function CloseTabDialog({
           </DialogDescription>
         </DialogHeader>
         <form
-          className="grid gap-4"
+          className="flex min-h-0 flex-1 flex-col"
           onSubmit={(event) => {
             event.preventDefault();
             void saveAndCloseTab();
           }}
         >
+          <DialogBody className="space-y-4">
+          <div className="rounded-lg border border-amber-500/25 bg-amber-500/8 p-4 text-sm">Salve para manter as alterações deste projeto. Fechar sem salvar descarta as alterações da aba.</div>
           {pendingClose && !pendingClose.name.trim() && (
             <label className="grid gap-1.5 text-sm">
               Nome do projeto
@@ -85,6 +88,7 @@ export function CloseTabDialog({
               {closeError}
             </p>
           )}
+          </DialogBody>
           <DialogFooter>
             <Button type="button" variant="outline" disabled={saving} onClick={() => onCancel()}>
               Cancelar
@@ -98,11 +102,11 @@ export function CloseTabDialog({
                 onCancel();
               }}
             >
-              Fechar sem salvar
+              <X />Fechar sem salvar
             </Button>
             <Button type="submit" disabled={saving || !closeProjectName.trim()}>
               <Save />
-              {saving ? "Salvando…" : "Salvar e fechar"}
+              {saving ? "Salvando" : "Salvar e fechar"}
             </Button>
           </DialogFooter>
         </form>

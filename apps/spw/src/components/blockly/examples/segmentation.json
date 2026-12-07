@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "id": "ca000004-0000-4000-8000-000000000004",
+  "name": "IA: máscaras e áreas",
+  "createdAt": "2026-12-09T23:17:15.274Z",
+  "updatedAt": "2026-12-11T00:02:29.388Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_when_program_starts",
+          "id": "activity_68",
+          "x": 750,
+          "y": -90,
+          "next": {
+            "block": {
+              "type": "display_show_camera",
+              "id": "activity_66",
+              "fields": {
+                "ACTION": "show",
+                "OVERLAY": true
+              },
+              "inputs": {
+                "MIN_CONF": {
+                  "shadow": {
+                    "type": "math_number",
+                    "id": "activity_67",
+                    "fields": {
+                      "NUM": 50
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_every_interval",
+          "id": "activity_89",
+          "x": 760,
+          "y": 60,
+          "fields": {
+            "INITIAL": true,
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1
+          },
+          "inputs": {
+            "INTERVAL": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_90",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_76",
+                "fields": {
+                  "POS": "top_left"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_74",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_75",
+                            "fields": {
+                              "TEXT": "Pessoa na máscara (%): "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "vision_segment_region",
+                            "id": "activity_69",
+                            "fields": {
+                              "CLASS": "15",
+                              "METRIC": "area_percent",
+                              "SAMPLE_SOURCE": "current"
+                            },
+                            "inputs": {
+                              "X": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_70",
+                                  "fields": {
+                                    "NUM": 0
+                                  }
+                                }
+                              },
+                              "Y": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_71",
+                                  "fields": {
+                                    "NUM": 0
+                                  }
+                                }
+                              },
+                              "WIDTH": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_72",
+                                  "fields": {
+                                    "NUM": 100
+                                  }
+                                }
+                              },
+                              "HEIGHT": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_73",
+                                  "fields": {
+                                    "NUM": 100
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "display_show_text",
+                    "id": "activity_80",
+                    "fields": {
+                      "POS": "top_right"
+                    },
+                    "inputs": {
+                      "TEXT": {
+                        "block": {
+                          "type": "text_join",
+                          "id": "activity_78",
+                          "extraState": {
+                            "itemCount": 2
+                          },
+                          "inputs": {
+                            "ADD0": {
+                              "shadow": {
+                                "type": "text",
+                                "id": "activity_79",
+                                "fields": {
+                                  "TEXT": "Classe dominante: "
+                                }
+                              }
+                            },
+                            "ADD1": {
+                              "block": {
+                                "type": "vision_segment_dominant",
+                                "id": "activity_77",
+                                "fields": {
+                                  "SAMPLE_SOURCE": "current"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "display_show_text",
+                        "id": "activity_88",
+                        "fields": {
+                          "POS": "bottom_left"
+                        },
+                        "inputs": {
+                          "TEXT": {
+                            "block": {
+                              "type": "text_join",
+                              "id": "activity_86",
+                              "extraState": {
+                                "itemCount": 2
+                              },
+                              "inputs": {
+                                "ADD0": {
+                                  "shadow": {
+                                    "type": "text",
+                                    "id": "activity_87",
+                                    "fields": {
+                                      "TEXT": "Centro X (%): "
+                                    }
+                                  }
+                                },
+                                "ADD1": {
+                                  "block": {
+                                    "type": "vision_segment_region",
+                                    "id": "activity_81",
+                                    "fields": {
+                                      "CLASS": "15",
+                                      "METRIC": "x",
+                                      "SAMPLE_SOURCE": "current"
+                                    },
+                                    "inputs": {
+                                      "X": {
+                                        "shadow": {
+                                          "type": "math_number",
+                                          "id": "activity_82",
+                                          "fields": {
+                                            "NUM": 0
+                                          }
+                                        }
+                                      },
+                                      "Y": {
+                                        "shadow": {
+                                          "type": "math_number",
+                                          "id": "activity_83",
+                                          "fields": {
+                                            "NUM": 0
+                                          }
+                                        }
+                                      },
+                                      "WIDTH": {
+                                        "shadow": {
+                                          "type": "math_number",
+                                          "id": "activity_84",
+                                          "fields": {
+                                            "NUM": 100
+                                          }
+                                        }
+                                      },
+                                      "HEIGHT": {
+                                        "shadow": {
+                                          "type": "math_number",
+                                          "id": "activity_85",
+                                          "fields": {
+                                            "NUM": 100
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_when_segment_area",
+          "id": "activity_101",
+          "x": 750,
+          "y": 630,
+          "fields": {
+            "CLASS": "15",
+            "TRANSITION": "change",
+            "STABLE_SECONDS": 0.1,
+            "SAMPLE_INTERVAL": 0.1,
+            "HYSTERESIS": 2
+          },
+          "inputs": {
+            "LIMIT": {
+              "shadow": {
+                "type": "math_number",
+                "id": "activity_102",
+                "fields": {
+                  "NUM": 20
+                }
+              }
+            },
+            "DO": {
+              "block": {
+                "type": "display_show_text",
+                "id": "activity_100",
+                "fields": {
+                  "POS": "bottom_right"
+                },
+                "inputs": {
+                  "TEXT": {
+                    "block": {
+                      "type": "text_join",
+                      "id": "activity_98",
+                      "extraState": {
+                        "itemCount": 2
+                      },
+                      "inputs": {
+                        "ADD0": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "activity_99",
+                            "fields": {
+                              "TEXT": "Pessoa ocupa mais de 20%: "
+                            }
+                          }
+                        },
+                        "ADD1": {
+                          "block": {
+                            "type": "logic_compare",
+                            "id": "activity_96",
+                            "fields": {
+                              "OP": "GT"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "vision_segment_region",
+                                  "id": "activity_91",
+                                  "fields": {
+                                    "CLASS": "15",
+                                    "METRIC": "area_percent",
+                                    "SAMPLE_SOURCE": "event"
+                                  },
+                                  "inputs": {
+                                    "X": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "id": "activity_92",
+                                        "fields": {
+                                          "NUM": 0
+                                        }
+                                      }
+                                    },
+                                    "Y": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "id": "activity_93",
+                                        "fields": {
+                                          "NUM": 0
+                                        }
+                                      }
+                                    },
+                                    "WIDTH": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "id": "activity_94",
+                                        "fields": {
+                                          "NUM": 100
+                                        }
+                                      }
+                                    },
+                                    "HEIGHT": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "id": "activity_95",
+                                        "fields": {
+                                          "NUM": 100
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "activity_97",
+                                  "fields": {
+                                    "NUM": 20
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "moduleResources": {
+      "version": 1,
+      "key": "df5a3ac1-8502-4e94-b883-1ddbf867abc1",
+      "items": []
+    }
+  },
+  "generatedPython": "import asyncio\nimport json\nimport runtime.system as system\n\nasync def main():\n    await system.execute_program(json.loads(\"{\\\"version\\\":1,\\\"vision\\\":{\\\"mode\\\":\\\"segmentation\\\"},\\\"events\\\":[{\\\"event\\\":\\\"start\\\",\\\"block_id\\\":\\\"activity_68\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_camera\\\",\\\"overlay\\\":true,\\\"min_confidence\\\":50,\\\"block_id\\\":\\\"activity_66\\\"}]},{\\\"block_id\\\":\\\"activity_89\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Pessoa na máscara (%): \\\",{\\\"operation\\\":\\\"vision.segment.metric\\\",\\\"class_id\\\":15,\\\"metric\\\":\\\"area_percent\\\",\\\"x\\\":0,\\\"y\\\":0,\\\"width\\\":100,\\\"height\\\":100,\\\"block_id\\\":\\\"activity_69\\\"}],\\\"block_id\\\":\\\"activity_74\\\"},\\\"position\\\":\\\"top_left\\\",\\\"block_id\\\":\\\"activity_76\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Classe dominante: \\\",{\\\"operation\\\":\\\"vision.segment.dominant\\\",\\\"block_id\\\":\\\"activity_77\\\"}],\\\"block_id\\\":\\\"activity_78\\\"},\\\"position\\\":\\\"top_right\\\",\\\"block_id\\\":\\\"activity_80\\\"},{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Centro X (%): \\\",{\\\"operation\\\":\\\"vision.segment.metric\\\",\\\"class_id\\\":15,\\\"metric\\\":\\\"x\\\",\\\"x\\\":0,\\\"y\\\":0,\\\"width\\\":100,\\\"height\\\":100,\\\"block_id\\\":\\\"activity_81\\\"}],\\\"block_id\\\":\\\"activity_86\\\"},\\\"position\\\":\\\"bottom_left\\\",\\\"block_id\\\":\\\"activity_88\\\"}],\\\"interval\\\":1,\\\"stable_seconds\\\":0.1,\\\"hysteresis\\\":0,\\\"event\\\":\\\"periodic\\\",\\\"initial\\\":true},{\\\"block_id\\\":\\\"activity_101\\\",\\\"body\\\":[{\\\"operation\\\":\\\"display.show_text\\\",\\\"text\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"JOIN\\\",\\\"values\\\":[\\\"Pessoa ocupa mais de 20%: \\\",{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"GT\\\",\\\"values\\\":[{\\\"operation\\\":\\\"vision.segment.metric\\\",\\\"class_id\\\":15,\\\"metric\\\":\\\"area_percent\\\",\\\"x\\\":0,\\\"y\\\":0,\\\"width\\\":100,\\\"height\\\":100,\\\"block_id\\\":\\\"activity_91\\\",\\\"sample_source\\\":\\\"event\\\"},20],\\\"block_id\\\":\\\"activity_96\\\"}],\\\"block_id\\\":\\\"activity_98\\\"},\\\"position\\\":\\\"bottom_right\\\",\\\"block_id\\\":\\\"activity_100\\\"}],\\\"interval\\\":0.1,\\\"stable_seconds\\\":0.1,\\\"hysteresis\\\":2,\\\"event\\\":\\\"condition\\\",\\\"transition\\\":\\\"change\\\",\\\"condition\\\":{\\\"operation\\\":\\\"operator\\\",\\\"function\\\":\\\"GT\\\",\\\"values\\\":[{\\\"operation\\\":\\\"vision.segment.metric\\\",\\\"class_id\\\":15,\\\"metric\\\":\\\"area_percent\\\"},20]}}]}\"))\n\nasyncio.run(main())\n",
+  "targetRuntimeVersion": "0.1.0",
+  "notes": "Máscara VOC, cobertura e centro de pessoa, classe dominante e evento de cobertura >20% com histerese de 2 pontos percentuais. Centro ausente é -1. Atualiza a cada 1 s. Pare pelo SPW.",
+  "assets": [],
+  "visionMode": "segmentation"
+}

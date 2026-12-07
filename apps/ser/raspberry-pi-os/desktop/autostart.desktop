@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=RobotVASF SER
+Exec=/bin/sh -c "systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_RUNTIME_DIR; systemctl --user start robotvasf-ser-ui.service"
+Terminal=false
