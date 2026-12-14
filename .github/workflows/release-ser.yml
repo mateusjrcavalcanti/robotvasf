@@ -1,0 +1,50 @@
+name: Publicar pacote SER
+
+on:
+  push:
+    branches: ['ser-release/v*']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ser-public-release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'mateusjrcavalcanti/robotvasf' && !github.event.deleted
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Publish the verified package and refresh Pages
+        working-directory: ser-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          tag=${RELEASE_BRANCH#ser-release/}
+          [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          version=${tag#v}
+          package="robotvasf-ser-$version.tar.gz"
+          digest=$(sha256sum -- "$package" | cut -d ' ' -f 1)
+          size=$(stat -c %s -- "$package")
+          url="https://github.com/$GH_REPO/releases/download/$tag/$package"
+          jq -e --arg version "$version" --arg url "$url" --arg digest "$digest" --argjson size "$size" \
+            '.version == $version and .url == $url and .sha256 == $digest and .size == $size and .schemaVersion == 1 and .protocolVersion == 1' \
+            manifest.json > /dev/null
+          printf '%s  %s\n' "$digest" "$package" | cmp - "$package.sha256"
+
+          if gh release view "$tag" --json tagName > /dev/null 2>&1; then
+            gh release download "$tag" --pattern manifest.json --output "$RUNNER_TEMP/existing-manifest.json"
+            cmp manifest.json "$RUNNER_TEMP/existing-manifest.json"
+          else
+            gh release create "$tag" "$package" "$package.sha256" manifest.json \
+              --target main --title "RobotVASF SER $tag" --notes "Pacote de atualização da aplicação SER $tag."
+          fi
+          gh workflow run pages.yml --ref main

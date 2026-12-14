@@ -1,0 +1,40 @@
+name: RobotVASF GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml', '.github/scripts/ser-manifest.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: robotvasf-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'mateusjrcavalcanti/robotvasf' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Include the latest public SER release manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROBOTVASF_REPOSITORY: ${{ github.repository }}
+        run: python3 .github/scripts/ser-manifest.py --destination site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
